@@ -7,27 +7,27 @@
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        /* Global Mining Themes with Persistent Yellow Haul Truck & Open-Pit Iron Ore Backdrop */
+        /* Embedded High-Detail Open-Pit Iron Ore Mine & Yellow Komatsu Haul Truck Backdrop */
         :root, [data-theme="iron-pit-pro"] {
-            --bg-overlay: linear-gradient(135deg, rgba(6, 11, 24, 0.80), rgba(12, 20, 38, 0.88));
-            --hero-overlay: linear-gradient(90deg, rgba(6, 11, 24, 0.90) 30%, rgba(6, 11, 24, 0.35) 100%);
+            --bg-overlay: linear-gradient(135deg, rgba(6, 11, 24, 0.76), rgba(12, 20, 38, 0.84));
+            --hero-overlay: linear-gradient(90deg, rgba(6, 11, 24, 0.88) 32%, rgba(6, 11, 24, 0.25) 100%);
             --bg-card: rgba(15, 23, 42, 0.84);
             --bg-sidebar: rgba(8, 13, 26, 0.92);
             --bg-input: rgba(30, 41, 59, 0.88);
             --text-primary: #f8fafc;
             --text-secondary: #cbd5e1;
-            --accent-primary: #10b981;      /* Safety Emerald */
-            --accent-secondary: #06b6d4;    /* Command Turquoise */
-            --accent-mining: #f59e0b;       /* Komatsu Yellow / Amber */
+            --accent-primary: #10b981;
+            --accent-secondary: #06b6d4;
+            --accent-mining: #f59e0b;
             --accent-red: #ef4444;
-            --border-color: rgba(245, 158, 11, 0.30);
+            --border-color: rgba(245, 158, 11, 0.35);
             --shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
-            --pit-bg-image: url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1920&q=85');
+            --pit-bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b192c'/%3E%3Cstop offset='55%25' stop-color='%231e3a5f'/%3E%3Cstop offset='100%25' stop-color='%23b45309'/%3E%3C/linearGradient%3E%3ClinearGradient id='ore1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23451a03'/%3E%3Cstop offset='100%25' stop-color='%2378350f'/%3E%3C/linearGradient%3E%3ClinearGradient id='ore2' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%2329150b'/%3E%3Cstop offset='100%25' stop-color='%235c260c'/%3E%3C/linearGradient%3E%3ClinearGradient id='komatsu' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fbbf24'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23sky)'/%3E%3C!-- Open Pit Benches (Iron Ore Terraces) --%3E%3Cpolygon points='0,360 420,330 880,410 1350,340 1600,370 1600,900 0,900' fill='%233b1708'/%3E%3Cpolygon points='0,440 350,415 790,495 1240,425 1600,455 1600,900 0,900' fill='url(%23ore1)'/%3E%3Cpolygon points='0,530 480,510 960,585 1420,515 1600,535 1600,900 0,900' fill='url(%23ore2)'/%3E%3Cpolygon points='0,625 560,605 1120,665 1600,610 1600,900 0,900' fill='%231c0d06'/%3E%3C!-- Haul Road & Safety Berm --%3E%3Cpolygon points='0,720 1600,675 1600,900 0,900' fill='%231e293b'/%3E%3Cpolyline points='0,720 1600,675' stroke='%2392400e' stroke-width='14' fill='none'/%3E%3Cpolyline points='0,715 1600,670' stroke='%23f59e0b' stroke-width='3' stroke-dasharray='28,22' fill='none'/%3E%3C!-- Yellow Komatsu Heavy Mining Haul Truck --%3E%3Cg transform='translate(940, 465) scale(1.18)'%3E%3C!-- Iron Ore Load in Dump Body --%3E%3Cpolygon points='85,55 165,15 310,20 355,60' fill='%23475569'/%3E%3Cpolygon points='115,48 185,12 290,18 330,52' fill='%2364748b'/%3E%3C!-- Dump Body (Yellow) --%3E%3Cpolygon points='10,45 95,45 360,58 345,148 75,148' fill='url(%23komatsu)' stroke='%2378350f' stroke-width='3'/%3E%3Cline x1='130' y1='50' x2='120' y2='146' stroke='%23b45309' stroke-width='5'/%3E%3Cline x1='200' y1='53' x2='190' y2='146' stroke='%23b45309' stroke-width='5'/%3E%3Cline x1='270' y1='56' x2='260' y2='146' stroke='%23b45309' stroke-width='5'/%3E%3C!-- Operator Cab & Canopy --%3E%3Crect x='35' y='62' width='58' height='55' rx='5' fill='%23fbbf24' stroke='%2378350f' stroke-width='3'/%3E%3Crect x='42' y='70' width='36' height='28' rx='3' fill='%230f172a'/%3E%3C!-- Radiator Grille --%3E%3Crect x='25' y='118' width='68' height='55' rx='4' fill='%231e293b' stroke='%23f59e0b' stroke-width='3'/%3E%3Cline x1='35' y1='126' x2='35' y2='165' stroke='%2394a3b8' stroke-width='3'/%3E%3Cline x1='48' y1='126' x2='48' y2='165' stroke='%2394a3b8' stroke-width='3'/%3E%3Cline x1='61' y1='126' x2='61' y2='165' stroke='%2394a3b8' stroke-width='3'/%3E%3C!-- Chassis --%3E%3Crect x='60' y='152' width='265' height='26' fill='%230f172a'/%3E%3C!-- Giant Mining Tires --%3E%3Ccircle cx='115' cy='182' r='54' fill='%23090d16' stroke='%23334155' stroke-width='6'/%3E%3Ccircle cx='115' cy='182' r='26' fill='%23f59e0b'/%3E%3Ccircle cx='115' cy='182' r='12' fill='%231e293b'/%3E%3Ccircle cx='285' cy='182' r='54' fill='%23090d16' stroke='%23334155' stroke-width='6'/%3E%3Ccircle cx='285' cy='182' r='26' fill='%23f59e0b'/%3E%3Ccircle cx='285' cy='182' r='12' fill='%231e293b'/%3E%3C!-- Safety Beacon & Headlights --%3E%3Ccircle cx='55' cy='40' r='6' fill='%23f59e0b'/%3E%3Ccircle cx='22' cy='135' r='6' fill='%23fef08a'/%3E%3C/g%3E%3C/svg%3E");
         }
 
         [data-theme="command-center"] {
-            --bg-overlay: linear-gradient(135deg, rgba(2, 8, 23, 0.82), rgba(7, 25, 48, 0.88));
-            --hero-overlay: linear-gradient(90deg, rgba(2, 8, 23, 0.90) 30%, rgba(4, 24, 48, 0.35) 100%);
+            --bg-overlay: linear-gradient(135deg, rgba(2, 8, 23, 0.78), rgba(7, 25, 48, 0.85));
+            --hero-overlay: linear-gradient(90deg, rgba(2, 8, 23, 0.88) 32%, rgba(4, 24, 48, 0.25) 100%);
             --bg-card: rgba(10, 25, 47, 0.85);
             --bg-sidebar: rgba(4, 13, 33, 0.93);
             --bg-input: rgba(17, 34, 64, 0.90);
@@ -42,8 +42,8 @@
         }
 
         [data-theme="light"] {
-            --bg-overlay: linear-gradient(135deg, rgba(241, 245, 249, 0.82), rgba(226, 232, 240, 0.88));
-            --hero-overlay: linear-gradient(90deg, rgba(15, 23, 42, 0.88) 35%, rgba(15, 23, 42, 0.35) 100%);
+            --bg-overlay: linear-gradient(135deg, rgba(241, 245, 249, 0.78), rgba(226, 232, 240, 0.84));
+            --hero-overlay: linear-gradient(90deg, rgba(15, 23, 42, 0.86) 35%, rgba(15, 23, 42, 0.22) 100%);
             --bg-card: rgba(255, 255, 255, 0.88);
             --bg-sidebar: rgba(15, 23, 42, 0.94);
             --bg-input: rgba(248, 250, 252, 0.95);
@@ -72,17 +72,17 @@
             transition: background 0.35s ease, color 0.3s ease;
         }
 
-        /* Login Screen with Yellow Haul Truck & Open-Pit Iron Ore Backdrop */
+        /* Login Screen */
         #login-screen {
             position: fixed; inset: 0;
-            background-image: linear-gradient(135deg, rgba(6, 11, 24, 0.72), rgba(15, 23, 42, 0.85)), var(--pit-bg-image);
+            background-image: linear-gradient(135deg, rgba(6, 11, 24, 0.65), rgba(15, 23, 42, 0.80)), var(--pit-bg-image);
             background-size: cover;
             background-position: center;
             z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px;
         }
 
         .login-box {
-            background: rgba(15, 23, 42, 0.85);
+            background: rgba(15, 23, 42, 0.86);
             backdrop-filter: blur(14px);
             border: 1px solid rgba(245, 158, 11, 0.45);
             border-radius: 18px;
@@ -213,17 +213,18 @@
         .module-section.active { display: block; animation: fadeIn 0.25s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Hero Mining Banner with Clear View of Yellow Komatsu Haul Truck & Pit */
+        /* Hero Mining Banner with Clear View of Komatsu Haul Truck & Pit */
         .mining-hero {
             position: relative;
             border-radius: 14px;
             overflow: hidden;
             margin-bottom: 20px;
-            border: 1px solid rgba(245, 158, 11, 0.5);
+            border: 1px solid rgba(245, 158, 11, 0.55);
             box-shadow: var(--shadow);
             background-image: var(--hero-overlay), var(--pit-bg-image);
             background-size: cover;
-            background-position: center 45%;
+            background-position: left center;
+            min-height: 155px;
             padding: 24px 26px;
             display: flex;
             justify-content: space-between;
@@ -232,10 +233,10 @@
             gap: 18px;
         }
 
-        .mining-hero-content { max-width: 680px; }
+        .mining-hero-content { max-width: 620px; }
         .mining-hero-tag {
             display: inline-flex; align-items: center; gap: 6px;
-            background: rgba(245, 158, 11, 0.25); border: 1px solid rgba(245, 158, 11, 0.5);
+            background: rgba(245, 158, 11, 0.25); border: 1px solid rgba(245, 158, 11, 0.55);
             color: #fbbf24; padding: 4px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; margin-bottom: 8px;
         }
         .mining-hero h3 { color: #ffffff; font-size: 18px; margin-bottom: 6px; }
@@ -367,7 +368,7 @@
                 <span class="user-badge" id="current-user-badge">مدیر ارشد HSE</span>
             </div>
             <div class="toolbar-actions">
-                <button class="btn btn-mining" onclick="cycleTheme()">🎨 تغییر تم (پس‌زمینه معدن ثابت)</button>
+                <button class="btn btn-mining" onclick="cycleTheme()">🎨 تغییر تم</button>
                 <button class="btn" onclick="exportToCSV()">📥 خروجی اکسل</button>
                 <button class="btn" onclick="backupJSON()">💾 بکاپ</button>
                 <label class="btn" style="cursor: pointer;">
@@ -714,14 +715,14 @@
                                 <input type="text" id="set-logo-url" class="form-control" placeholder="https://...">
                             </div>
                             <div class="form-group" style="margin-bottom: 12px;">
-                                <label>تصویر پس‌زمینه معدن روباز و دامپتراک (لینک یا انتخاب فایل از گوشی/کامپیوتر)</label>
-                                <input type="text" id="set-bg-url" class="form-control" placeholder="لینک تصویر اینترنتی">
+                                <label>تصویر پس‌زمینه معدن روباز و دامپتراک کوماتسو</label>
+                                <input type="text" id="set-bg-url" class="form-control" placeholder="لینک تصویر اینترنتی (اختیاری)">
                                 <div style="display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap;">
                                     <label class="btn btn-mining" style="cursor: pointer;">
-                                        🖼️ انتخاب عکس دامپتراک از گالری/کامپیوتر
+                                        🖼️ انتخاب عکس واقعی از گالری/کامپیوتر
                                         <input type="file" accept="image/*" style="display: none;" onchange="uploadBgImage(event)">
                                     </label>
-                                    <button type="button" class="btn" onclick="resetBgImage()">🔄 بازگشت به تصویر پیش‌فرض معدن</button>
+                                    <button type="button" class="btn" onclick="resetBgImage()">🔄 تصویر پیش‌فرض دامپتراک و معدن</button>
                                 </div>
                             </div>
                             <div class="form-grid">
@@ -781,15 +782,14 @@
     </div>
 
     <script>
-        // High-contrast Yellow Mining Haul Truck in Open-Pit Mine Backdrop
-        const defaultPitImage = 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1920&q=85';
+        const builtInPitSvg = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b192c'/%3E%3Cstop offset='55%25' stop-color='%231e3a5f'/%3E%3Cstop offset='100%25' stop-color='%23b45309'/%3E%3C/linearGradient%3E%3ClinearGradient id='ore1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23451a03'/%3E%3Cstop offset='100%25' stop-color='%2378350f'/%3E%3C/linearGradient%3E%3ClinearGradient id='ore2' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%2329150b'/%3E%3Cstop offset='100%25' stop-color='%235c260c'/%3E%3C/linearGradient%3E%3ClinearGradient id='komatsu' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fbbf24'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23sky)'/%3E%3Cpolygon points='0,360 420,330 880,410 1350,340 1600,370 1600,900 0,900' fill='%233b1708'/%3E%3Cpolygon points='0,440 350,415 790,495 1240,425 1600,455 1600,900 0,900' fill='url(%23ore1)'/%3E%3Cpolygon points='0,530 480,510 960,585 1420,515 1600,535 1600,900 0,900' fill='url(%23ore2)'/%3E%3Cpolygon points='0,625 560,605 1120,665 1600,610 1600,900 0,900' fill='%231c0d06'/%3E%3Cpolygon points='0,720 1600,675 1600,900 0,900' fill='%231e293b'/%3E%3Cpolyline points='0,720 1600,675' stroke='%2392400e' stroke-width='14' fill='none'/%3E%3Cpolyline points='0,715 1600,670' stroke='%23f59e0b' stroke-width='3' stroke-dasharray='28,22' fill='none'/%3E%3Cg transform='translate(940, 465) scale(1.18)'%3E%3Cpolygon points='85,55 165,15 310,20 355,60' fill='%23475569'/%3E%3Cpolygon points='115,48 185,12 290,18 330,52' fill='%2364748b'/%3E%3Cpolygon points='10,45 95,45 360,58 345,148 75,148' fill='url(%23komatsu)' stroke='%2378350f' stroke-width='3'/%3E%3Cline x1='130' y1='50' x2='120' y2='146' stroke='%23b45309' stroke-width='5'/%3E%3Cline x1='200' y1='53' x2='190' y2='146' stroke='%23b45309' stroke-width='5'/%3E%3Cline x1='270' y1='56' x2='260' y2='146' stroke='%23b45309' stroke-width='5'/%3E%3Crect x='35' y='62' width='58' height='55' rx='5' fill='%23fbbf24' stroke='%2378350f' stroke-width='3'/%3E%3Crect x='42' y='70' width='36' height='28' rx='3' fill='%230f172a'/%3E%3Crect x='25' y='118' width='68' height='55' rx='4' fill='%231e293b' stroke='%23f59e0b' stroke-width='3'/%3E%3Cline x1='35' y1='126' x2='35' y2='165' stroke='%2394a3b8' stroke-width='3'/%3E%3Cline x1='48' y1='126' x2='48' y2='165' stroke='%2394a3b8' stroke-width='3'/%3E%3Cline x1='61' y1='126' x2='61' y2='165' stroke='%2394a3b8' stroke-width='3'/%3E%3Crect x='60' y='152' width='265' height='26' fill='%230f172a'/%3E%3Ccircle cx='115' cy='182' r='54' fill='%23090d16' stroke='%23334155' stroke-width='6'/%3E%3Ccircle cx='115' cy='182' r='26' fill='%23f59e0b'/%3E%3Ccircle cx='115' cy='182' r='12' fill='%231e293b'/%3E%3Ccircle cx='285' cy='182' r='54' fill='%23090d16' stroke='%23334155' stroke-width='6'/%3E%3Ccircle cx='285' cy='182' r='26' fill='%23f59e0b'/%3E%3Ccircle cx='285' cy='182' r='12' fill='%231e293b'/%3E%3Ccircle cx='55' cy='40' r='6' fill='%23f59e0b'/%3E%3Ccircle cx='22' cy='135' r='6' fill='%23fef08a'/%3E%3C/g%3E%3C/svg%3E`;
 
         const initialState = {
             settings: {
                 orgName: 'شرکت معدنی و صنعتی گهر پویش گام (معدن شماره ۲)',
                 subName: 'عملیات استخراج روباز سنگ آهن و ناوگان دامپتراک کوماتسو',
                 logoUrl: '',
-                bgUrl: defaultPitImage,
+                bgUrl: '',
                 frVal: 0.38,
                 frTarget: 0.50,
                 theme: 'iron-pit-pro',
@@ -829,14 +829,17 @@
         };
 
         let db = JSON.parse(localStorage.getItem('openpit_hse_enterprise_v1')) || initialState;
-        if (!db.settings.bgUrl) db.settings.bgUrl = defaultPitImage;
-        if (db.settings.theme === 'dark-pro') db.settings.theme = 'iron-pit-pro';
+        // Clear old broken unsplash link if stored previously
+        if (db.settings.bgUrl && db.settings.bgUrl.includes('unsplash.com')) {
+            db.settings.bgUrl = '';
+            localStorage.setItem('openpit_hse_enterprise_v1', JSON.stringify(db));
+        }
 
         function saveDB() {
             try {
                 localStorage.setItem('openpit_hse_enterprise_v1', JSON.stringify(db));
             } catch (e) {
-                alert('حجم تصویر انتخاب‌شده زیاد است؛ لطفاً از عکس کم‌حجم‌تر یا لینک تصویر استفاده کنید.');
+                alert('حجم تصویر انتخاب‌شده زیاد است؛ لطفاً از عکس کم‌حجم‌تر استفاده کنید.');
             }
             renderAll();
         }
@@ -884,7 +887,6 @@
             saveDB();
         }
 
-        // Upload Local Photo of Komatsu / Mine Pit
         function uploadBgImage(e) {
             const file = e.target.files[0];
             if (!file) return;
@@ -898,7 +900,7 @@
         }
 
         function resetBgImage() {
-            db.settings.bgUrl = defaultPitImage;
+            db.settings.bgUrl = '';
             saveDB();
         }
 
@@ -1072,8 +1074,8 @@
 
         function renderAll() {
             document.documentElement.setAttribute('data-theme', db.settings.theme);
-            const pitImg = db.settings.bgUrl || defaultPitImage;
-            document.documentElement.style.setProperty('--pit-bg-image', `url('${pitImg}')`);
+            const activeBg = db.settings.bgUrl ? db.settings.bgUrl : builtInPitSvg;
+            document.documentElement.style.setProperty('--pit-bg-image', `url("${activeBg}")`);
 
             document.getElementById('sidebar-org-name').innerText = db.settings.orgName;
             document.getElementById('sidebar-sub-name').innerText = db.settings.subName;
@@ -1085,7 +1087,7 @@
             document.getElementById('set-org-name').value = db.settings.orgName;
             document.getElementById('set-sub-name').value = db.settings.subName;
             document.getElementById('set-logo-url').value = db.settings.logoUrl;
-            document.getElementById('set-bg-url').value = pitImg.startsWith('data:') ? '' : pitImg;
+            document.getElementById('set-bg-url').value = (db.settings.bgUrl && !db.settings.bgUrl.startsWith('data:')) ? db.settings.bgUrl : '';
             document.getElementById('set-fr-val').value = db.settings.frVal;
             document.getElementById('set-fr-target').value = db.settings.frTarget;
             document.getElementById('set-theme').value = db.settings.theme;
