@@ -7,88 +7,84 @@
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        /* Global Mining Themes: Iron Ore Pit Pro, Command Center, Light */
+        /* Global Mining Themes with Persistent Yellow Haul Truck & Open-Pit Iron Ore Backdrop */
         :root, [data-theme="iron-pit-pro"] {
-            --bg-main: #070d19;
-            --bg-card: rgba(15, 23, 42, 0.88);
-            --bg-sidebar: rgba(9, 14, 28, 0.95);
-            --bg-input: rgba(30, 41, 59, 0.9);
+            --bg-overlay: linear-gradient(135deg, rgba(6, 11, 24, 0.80), rgba(12, 20, 38, 0.88));
+            --hero-overlay: linear-gradient(90deg, rgba(6, 11, 24, 0.90) 30%, rgba(6, 11, 24, 0.35) 100%);
+            --bg-card: rgba(15, 23, 42, 0.84);
+            --bg-sidebar: rgba(8, 13, 26, 0.92);
+            --bg-input: rgba(30, 41, 59, 0.88);
             --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
+            --text-secondary: #cbd5e1;
             --accent-primary: #10b981;      /* Safety Emerald */
             --accent-secondary: #06b6d4;    /* Command Turquoise */
-            --accent-mining: #f59e0b;       /* Heavy Machinery Amber/Gold */
-            --accent-iron: #c2410c;         /* Iron Ore Oxide Accent */
+            --accent-mining: #f59e0b;       /* Komatsu Yellow / Amber */
             --accent-red: #ef4444;
-            --border-color: rgba(245, 158, 11, 0.22);
+            --border-color: rgba(245, 158, 11, 0.30);
             --shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
-            --pit-bg-image: url('https://images.unsplash.com/photo-1578319439584-104c94d37305?auto=format&fit=crop&w=1920&q=80');
+            --pit-bg-image: url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1920&q=85');
         }
 
         [data-theme="command-center"] {
-            --bg-main: #020617;
-            --bg-card: rgba(10, 25, 47, 0.92);
-            --bg-sidebar: rgba(4, 13, 33, 0.96);
-            --bg-input: #112240;
+            --bg-overlay: linear-gradient(135deg, rgba(2, 8, 23, 0.82), rgba(7, 25, 48, 0.88));
+            --hero-overlay: linear-gradient(90deg, rgba(2, 8, 23, 0.90) 30%, rgba(4, 24, 48, 0.35) 100%);
+            --bg-card: rgba(10, 25, 47, 0.85);
+            --bg-sidebar: rgba(4, 13, 33, 0.93);
+            --bg-input: rgba(17, 34, 64, 0.90);
             --text-primary: #e6f1ff;
-            --text-secondary: #8892b0;
+            --text-secondary: #94a3b8;
             --accent-primary: #00f5d4;
             --accent-secondary: #38bdf8;
             --accent-mining: #fbbf24;
-            --accent-iron: #ea580c;
             --accent-red: #f43f5e;
-            --border-color: rgba(0, 245, 212, 0.2);
-            --shadow: 0 8px 32px rgba(0, 245, 212, 0.1);
-            --pit-bg-image: url('https://images.unsplash.com/photo-1578319439584-104c94d37305?auto=format&fit=crop&w=1920&q=80');
+            --border-color: rgba(0, 245, 212, 0.28);
+            --shadow: 0 8px 32px rgba(0, 245, 212, 0.12);
         }
 
         [data-theme="light"] {
-            --bg-main: #f1f5f9;
-            --bg-card: rgba(255, 255, 255, 0.95);
-            --bg-sidebar: #0f172a;
-            --bg-input: #f8fafc;
+            --bg-overlay: linear-gradient(135deg, rgba(241, 245, 249, 0.82), rgba(226, 232, 240, 0.88));
+            --hero-overlay: linear-gradient(90deg, rgba(15, 23, 42, 0.88) 35%, rgba(15, 23, 42, 0.35) 100%);
+            --bg-card: rgba(255, 255, 255, 0.88);
+            --bg-sidebar: rgba(15, 23, 42, 0.94);
+            --bg-input: rgba(248, 250, 252, 0.95);
             --text-primary: #0f172a;
-            --text-secondary: #475569;
+            --text-secondary: #334155;
             --accent-primary: #059669;
             --accent-secondary: #0284c7;
             --accent-mining: #d97706;
-            --accent-iron: #b45309;
             --accent-red: #dc2626;
-            --border-color: #cbd5e1;
-            --shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
-            --pit-bg-image: none;
+            --border-color: rgba(217, 119, 6, 0.35);
+            --shadow: 0 6px 24px rgba(15, 23, 42, 0.12);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
 
         body {
-            background-color: var(--bg-main);
-            background-image: linear-gradient(to bottom, rgba(7, 13, 25, 0.86), rgba(7, 13, 25, 0.96)), var(--pit-bg-image);
+            background-color: #070d19;
+            background-image: var(--bg-overlay), var(--pit-bg-image);
             background-size: cover;
-            background-position: center;
+            background-position: center center;
             background-attachment: fixed;
+            background-repeat: no-repeat;
             color: var(--text-primary);
             display: flex;
             min-height: 100vh;
-            transition: 0.3s;
+            transition: background 0.35s ease, color 0.3s ease;
         }
 
-        [data-theme="light"] body {
-            background-image: none;
-        }
-
-        /* Login Screen with Open-Pit Haul Truck Backdrop */
+        /* Login Screen with Yellow Haul Truck & Open-Pit Iron Ore Backdrop */
         #login-screen {
             position: fixed; inset: 0;
-            background: linear-gradient(135deg, rgba(6, 11, 25, 0.82), rgba(15, 23, 42, 0.92)),
-                        url('https://images.unsplash.com/photo-1578319439584-104c94d37305?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            background-image: linear-gradient(135deg, rgba(6, 11, 24, 0.72), rgba(15, 23, 42, 0.85)), var(--pit-bg-image);
+            background-size: cover;
+            background-position: center;
             z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px;
         }
 
         .login-box {
-            background: rgba(15, 23, 42, 0.88);
+            background: rgba(15, 23, 42, 0.85);
             backdrop-filter: blur(14px);
-            border: 1px solid rgba(245, 158, 11, 0.35);
+            border: 1px solid rgba(245, 158, 11, 0.45);
             border-radius: 18px;
             padding: 34px;
             width: 100%;
@@ -99,18 +95,18 @@
 
         .mining-badge {
             display: inline-block;
-            background: rgba(245, 158, 11, 0.16);
+            background: rgba(245, 158, 11, 0.2);
             border: 1px solid #f59e0b;
             color: #fbbf24;
             font-size: 11px;
             padding: 4px 12px;
             border-radius: 20px;
             margin-bottom: 14px;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .login-box h2 { color: #f8fafc; margin-bottom: 6px; font-size: 19px; }
-        .login-box p { color: #94a3b8; font-size: 13px; margin-bottom: 22px; }
+        .login-box p { color: #cbd5e1; font-size: 13px; margin-bottom: 22px; }
 
         /* Sidebar */
         .sidebar {
@@ -126,11 +122,11 @@
 
         .brand {
             padding: 18px;
-            border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+            border-bottom: 1px solid rgba(245, 158, 11, 0.25);
             display: flex;
             align-items: center;
             gap: 12px;
-            background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), transparent);
+            background: linear-gradient(180deg, rgba(245, 158, 11, 0.12), transparent);
         }
 
         .brand-logo {
@@ -140,7 +136,7 @@
             display: flex; align-items: center; justify-content: center;
             font-weight: 900; font-size: 16px; color: #060b19;
             overflow: hidden; flex-shrink: 0;
-            box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.35);
         }
 
         .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
@@ -150,17 +146,17 @@
         .nav-menu { list-style: none; padding: 12px 10px; flex-grow: 1; overflow-y: auto; }
         .nav-category {
             font-size: 11px; color: #f59e0b; padding: 10px 12px 4px;
-            font-weight: 700; letter-spacing: 0.3px; opacity: 0.85;
+            font-weight: 700; letter-spacing: 0.3px;
         }
 
         .nav-item {
             padding: 10px 12px; margin-bottom: 4px; border-radius: 8px; cursor: pointer;
-            display: flex; align-items: center; gap: 10px; font-size: 13px; color: #cbd5e1; transition: 0.2s;
+            display: flex; align-items: center; gap: 10px; font-size: 13px; color: #e2e8f0; transition: 0.2s;
         }
 
-        .nav-item:hover { background-color: rgba(245, 158, 11, 0.12); color: #ffffff; }
+        .nav-item:hover { background-color: rgba(245, 158, 11, 0.16); color: #ffffff; }
         .nav-item.active {
-            background: linear-gradient(90deg, rgba(16, 185, 129, 0.22), rgba(245, 158, 11, 0.12));
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.24), rgba(245, 158, 11, 0.15));
             color: #10b981;
             border-right: 3px solid #f59e0b;
             font-weight: 700;
@@ -170,7 +166,7 @@
         .main-wrapper { flex-grow: 1; display: flex; flex-direction: column; overflow-x: hidden; }
         .topbar {
             background-color: var(--bg-card);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-color);
             padding: 14px 24px;
             display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
@@ -179,11 +175,12 @@
         .page-title { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
         .user-badge {
             font-size: 11px;
-            background: rgba(245, 158, 11, 0.16);
-            border: 1px solid rgba(245, 158, 11, 0.4);
+            background: rgba(245, 158, 11, 0.18);
+            border: 1px solid rgba(245, 158, 11, 0.45);
             color: var(--accent-mining);
             padding: 4px 10px;
             border-radius: 20px;
+            font-weight: 600;
         }
 
         .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -206,9 +203,9 @@
             color: #ffffff; border: none; font-weight: 600;
         }
         .btn-danger {
-            background-color: rgba(239, 68, 68, 0.15);
+            background-color: rgba(239, 68, 68, 0.16);
             color: var(--accent-red);
-            border-color: rgba(239, 68, 68, 0.35);
+            border-color: rgba(239, 68, 68, 0.4);
         }
 
         .content-area { padding: 22px; flex-grow: 1; }
@@ -216,17 +213,18 @@
         .module-section.active { display: block; animation: fadeIn 0.25s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Hero Mining Banner inside Dashboard */
+        /* Hero Mining Banner with Clear View of Yellow Komatsu Haul Truck & Pit */
         .mining-hero {
             position: relative;
             border-radius: 14px;
             overflow: hidden;
             margin-bottom: 20px;
-            border: 1px solid rgba(245, 158, 11, 0.4);
+            border: 1px solid rgba(245, 158, 11, 0.5);
             box-shadow: var(--shadow);
-            background: linear-gradient(90deg, rgba(6, 11, 25, 0.94) 35%, rgba(6, 11, 25, 0.55) 100%),
-                        url('https://images.unsplash.com/photo-1578319439584-104c94d37305?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-            padding: 22px 26px;
+            background-image: var(--hero-overlay), var(--pit-bg-image);
+            background-size: cover;
+            background-position: center 45%;
+            padding: 24px 26px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -237,17 +235,17 @@
         .mining-hero-content { max-width: 680px; }
         .mining-hero-tag {
             display: inline-flex; align-items: center; gap: 6px;
-            background: rgba(245, 158, 11, 0.2); color: #fbbf24;
-            padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; margin-bottom: 8px;
+            background: rgba(245, 158, 11, 0.25); border: 1px solid rgba(245, 158, 11, 0.5);
+            color: #fbbf24; padding: 4px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; margin-bottom: 8px;
         }
         .mining-hero h3 { color: #ffffff; font-size: 18px; margin-bottom: 6px; }
-        .mining-hero p { color: #cbd5e1; font-size: 13px; line-height: 1.7; }
+        .mining-hero p { color: #e2e8f0; font-size: 13px; line-height: 1.7; }
 
         /* KPI Cards */
         .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 16px; margin-bottom: 22px; }
         .kpi-card {
             background-color: var(--bg-card);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
             border: 1px solid var(--border-color);
             border-radius: 12px; padding: 18px; box-shadow: var(--shadow); position: relative;
         }
@@ -255,15 +253,15 @@
         .kpi-card.warn::before { background: var(--accent-mining); }
         .kpi-card.info::before { background: var(--accent-secondary); }
         .kpi-card.danger::before { background: var(--accent-red); }
-        .kpi-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+        .kpi-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; font-weight: 600; }
         .kpi-value { font-size: 26px; font-weight: 800; margin-bottom: 4px; }
-        .kpi-sub { font-size: 11px; color: var(--accent-mining); }
+        .kpi-sub { font-size: 11px; color: var(--accent-mining); font-weight: 600; }
 
         /* Panels & Forms */
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; margin-bottom: 20px; }
         .panel {
             background-color: var(--bg-card);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
             border: 1px solid var(--border-color);
             border-radius: 12px; padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px;
         }
@@ -275,7 +273,7 @@
 
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 15px; }
         .form-group { display: flex; flex-direction: column; gap: 6px; }
-        .form-group label { font-size: 12px; color: var(--text-secondary); }
+        .form-group label { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
         .form-control {
             padding: 10px 12px; border-radius: 7px; border: 1px solid var(--border-color);
             background-color: var(--bg-input); color: var(--text-primary); font-size: 13px; width: 100%;
@@ -286,15 +284,16 @@
         .table-responsive { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; font-size: 13px; }
         th, td { padding: 11px 14px; text-align: right; border-bottom: 1px solid var(--border-color); }
-        th { background-color: rgba(245, 158, 11, 0.1); color: var(--accent-mining); font-weight: 600; white-space: nowrap; }
-        .badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+        th { background-color: rgba(245, 158, 11, 0.14); color: var(--accent-mining); font-weight: 700; white-space: nowrap; }
+        .badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
         .badge-high { background: rgba(239, 68, 68, 0.18); color: #ef4444; }
-        .badge-med { background: rgba(245, 158, 11, 0.18); color: #f59e0b; }
+        .badge-med { background: rgba(245, 158, 11, 0.2); color: #d97706; }
+        [data-theme="iron-pit-pro"] .badge-med, [data-theme="command-center"] .badge-med { color: #fbbf24; }
         .badge-low { background: rgba(16, 185, 129, 0.18); color: #10b981; }
 
         /* AI Output Box */
         .ai-result-box {
-            background: rgba(15, 23, 42, 0.85); border: 1px dashed var(--accent-mining);
+            background: rgba(15, 23, 42, 0.9); color: #f8fafc; border: 1px dashed var(--accent-mining);
             border-radius: 10px; padding: 18px; margin-top: 15px; font-size: 13px; line-height: 1.9; white-space: pre-line; display: none;
         }
 
@@ -313,17 +312,17 @@
     <!-- LOGIN SCREEN -->
     <div id="login-screen">
         <div class="login-box">
-            <div class="mining-badge">🚜 OPEN-PIT IRON ORE HSE COMMAND CENTER</div>
+            <div class="mining-badge">🚜 KOMATSU HAULAGE & OPEN-PIT IRON ORE HSE</div>
             <h2 id="login-org-title">شرکت معدنی و صنعتی گهر پویش گام (معدن شماره ۲)</h2>
             <p>سامانه هوشمند مدیریت ایمنی، بهداشت و محیط زیست عملیات استخراج سنگ آهن</p>
             <form onsubmit="handleLogin(event)">
                 <div class="form-group" style="text-align: right; margin-bottom: 12px;">
-                    <label>نام کاربری</label>
-                    <input type="text" id="login-user" class="form-control" value="admin" required>
+                    <label style="color: #cbd5e1;">نام کاربری</label>
+                    <input type="text" id="login-user" class="form-control" style="background: rgba(30,41,59,0.9); color: #fff;" value="admin" required>
                 </div>
                 <div class="form-group" style="text-align: right; margin-bottom: 18px;">
-                    <label>رمز عبور (پیش‌فرض: 1234)</label>
-                    <input type="password" id="login-pass" class="form-control" value="1234" required>
+                    <label style="color: #cbd5e1;">رمز عبور (پیش‌فرض: 1234)</label>
+                    <input type="password" id="login-pass" class="form-control" style="background: rgba(30,41,59,0.9); color: #fff;" value="1234" required>
                 </div>
                 <button type="submit" class="btn btn-mining" style="width: 100%; justify-content: center; padding: 12px; font-size: 14px;">🔐 ورود به مرکز فرماندهی معدن</button>
             </form>
@@ -336,7 +335,7 @@
             <div class="brand-logo" id="sidebar-logo">HSE</div>
             <div class="brand-text">
                 <h2 id="sidebar-org-name">معدن سنگ آهن شماره ۲</h2>
-                <span id="sidebar-sub-name">عملیات استخراج روباز و ماشین‌آلات سنگین</span>
+                <span id="sidebar-sub-name">عملیات استخراج روباز و ناوگان دامپتراک</span>
             </div>
         </div>
         <ul class="nav-menu">
@@ -355,8 +354,8 @@
             <li class="nav-item" onclick="switchTab('emergency', this)">🚒 واکنش اضطراری و سناریوی مانور</li>
 
             <div class="nav-category">تجهیزات، پیمانکاران و تنظیمات</div>
-            <li class="nav-item" onclick="switchTab('contractors', this)">🚜 دامپتراک، ماشین‌آلات و پیمانکاران</li>
-            <li class="nav-item" onclick="switchTab('settings', this)">⚙️ سفارشی‌سازی، تم و API</li>
+            <li class="nav-item" onclick="switchTab('contractors', this)">🚜 دامپتراک کوماتسو و پیمانکاران</li>
+            <li class="nav-item" onclick="switchTab('settings', this)">⚙️ سفارشی‌سازی، تصویر معدن و API</li>
         </ul>
     </aside>
 
@@ -368,7 +367,7 @@
                 <span class="user-badge" id="current-user-badge">مدیر ارشد HSE</span>
             </div>
             <div class="toolbar-actions">
-                <button class="btn" onclick="cycleTheme()">🎨 تغییر تم</button>
+                <button class="btn btn-mining" onclick="cycleTheme()">🎨 تغییر تم (پس‌زمینه معدن ثابت)</button>
                 <button class="btn" onclick="exportToCSV()">📥 خروجی اکسل</button>
                 <button class="btn" onclick="backupJSON()">💾 بکاپ</button>
                 <label class="btn" style="cursor: pointer;">
@@ -383,11 +382,10 @@
 
             <!-- 1. DASHBOARD -->
             <section id="dashboard" class="module-section active">
-                <!-- Mining Hero Banner with Haul Truck Backdrop -->
                 <div class="mining-hero" id="dashboard-hero-banner">
                     <div class="mining-hero-content">
-                        <div class="mining-hero-tag">🚜 پایش لحظه‌ای عملیات استخراج سنگ آهن و ناوگان دامپتراک</div>
-                        <h3>وضعیت هوش مصنوعی و ایمنی عملیاتی معدن</h3>
+                        <div class="mining-hero-tag">🚜 ناوگان دامپتراک کوماتسو و جبهه‌های استخراج روباز</div>
+                        <h3>مرکز پایش هوشمند ایمنی و عملیات معدن سنگ آهن</h3>
                         <p id="smart-insight-text">در حال تحلیل شاخص‌های عملیاتی جبهه‌های استخراج، جاده‌های معدنی و ماشین‌آلات...</p>
                     </div>
                     <button class="btn btn-mining" onclick="switchTab('ai-assistant', document.querySelectorAll('.nav-item')[1])">📑 تولید گزارش ویژه مدیرعامل ⬅️</button>
@@ -498,7 +496,7 @@
                     <div class="panel-header"><span class="panel-title">🎀 ثبت ارزیابی ریسک شغلی و فرآیندی به روش Bow Tie</span></div>
                     <form onsubmit="addBowTie(event)">
                         <div class="form-grid">
-                            <div class="form-group"><label>شغل / فرآیند معدنی</label><input type="text" id="bt-job" class="form-control" placeholder="مثلاً: اپراتور دامپتراک / آتشکاری" required></div>
+                            <div class="form-group"><label>شغل / فرآیند معدنی</label><input type="text" id="bt-job" class="form-control" placeholder="مثلاً: اپراتور دامپتراک کوماتسو / آتشکاری" required></div>
                             <div class="form-group"><label>رویداد محوری (Top Event)</label><input type="text" id="bt-event" class="form-control" placeholder="مثلاً: واژگونی یا خروج از مسیر" required></div>
                             <div class="form-group"><label>موانع پیشگیرانه (Preventive)</label><input type="text" id="bt-prev" class="form-control" placeholder="تست خستگی، محدودیت سرعت، چک‌لیست ترمز" required></div>
                             <div class="form-group"><label>موانع کاهنده (Mitigative)</label><input type="text" id="bt-mit" class="form-control" placeholder="خاکریز استاندارد، کمربند، کابین ROPS" required></div>
@@ -668,10 +666,10 @@
             <!-- 9. CONTRACTORS & MACHINERY -->
             <section id="contractors" class="module-section">
                 <div class="panel">
-                    <div class="panel-header"><span class="panel-title">🚜 بازرسی فنی ناوگان دامپتراک، ماشین‌آلات سنگین و ارزیابی پیمانکاران</span></div>
+                    <div class="panel-header"><span class="panel-title">🚜 بازرسی فنی ناوگان دامپتراک کوماتسو، ماشین‌آلات و پیمانکاران</span></div>
                     <form onsubmit="addContractor(event)">
                         <div class="form-grid">
-                            <div class="form-group"><label>نام پیمانکار / کد ماشین</label><input type="text" id="con-name" class="form-control" placeholder="دامپتراک DT-105 / پیمانکار حفاری" required></div>
+                            <div class="form-group"><label>نام پیمانکار / کد ماشین</label><input type="text" id="con-name" class="form-control" placeholder="دامپتراک کوماتسو HD785 - DT-105" required></div>
                             <div class="form-group">
                                 <label>حوزه ارزیابی</label>
                                 <select id="con-area" class="form-control">
@@ -701,7 +699,7 @@
             <section id="settings" class="module-section">
                 <div class="grid-2">
                     <div class="panel">
-                        <div class="panel-header"><span class="panel-title">⚙️ سفارشی‌سازی تم معدن، تصویر پس‌زمینه، هویت سازمان و API</span></div>
+                        <div class="panel-header"><span class="panel-title">⚙️ سفارشی‌سازی تصویر پس‌زمینه معدن، تم، هویت سازمان و API</span></div>
                         <form onsubmit="saveSettings(event)">
                             <div class="form-group" style="margin-bottom: 12px;">
                                 <label>نام شرکت / معدن</label>
@@ -716,8 +714,15 @@
                                 <input type="text" id="set-logo-url" class="form-control" placeholder="https://...">
                             </div>
                             <div class="form-group" style="margin-bottom: 12px;">
-                                <label>لینک تصویر پس‌زمینه معدن / دامپتراک (اختیاری)</label>
-                                <input type="text" id="set-bg-url" class="form-control" placeholder="پیش‌فرض: تصویر معدن روباز و دامپتراک">
+                                <label>تصویر پس‌زمینه معدن روباز و دامپتراک (لینک یا انتخاب فایل از گوشی/کامپیوتر)</label>
+                                <input type="text" id="set-bg-url" class="form-control" placeholder="لینک تصویر اینترنتی">
+                                <div style="display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap;">
+                                    <label class="btn btn-mining" style="cursor: pointer;">
+                                        🖼️ انتخاب عکس دامپتراک از گالری/کامپیوتر
+                                        <input type="file" accept="image/*" style="display: none;" onchange="uploadBgImage(event)">
+                                    </label>
+                                    <button type="button" class="btn" onclick="resetBgImage()">🔄 بازگشت به تصویر پیش‌فرض معدن</button>
+                                </div>
                             </div>
                             <div class="form-grid">
                                 <div class="form-group">
@@ -730,11 +735,11 @@
                                 </div>
                             </div>
                             <div class="form-group" style="margin-bottom: 12px;">
-                                <label>انتخاب تم گرافیکی</label>
+                                <label>انتخاب تم گرافیکی (تصویر معدن و دامپتراک روی همه تم‌ها فعال است)</label>
                                 <select id="set-theme" class="form-control">
-                                    <option value="iron-pit-pro">Iron Ore Pit Pro (معدن سنگ آهن و دامپتراک)</option>
-                                    <option value="command-center">Command Center (فیروزه‌ای فرماندهی)</option>
-                                    <option value="light">Light Theme (روشن اداری)</option>
+                                    <option value="iron-pit-pro">Iron Ore Pit Pro (تیره صنعتی + طلایی کوماتسو)</option>
+                                    <option value="command-center">Command Center (سرمه‌ای و فیروزه‌ای فرماندهی)</option>
+                                    <option value="light">Light Theme (روشن اداری + پس‌زمینه معدن)</option>
                                 </select>
                             </div>
                             <div class="form-group" style="margin-bottom: 15px;">
@@ -776,12 +781,13 @@
     </div>
 
     <script>
-        const defaultPitImage = 'https://images.unsplash.com/photo-1578319439584-104c94d37305?auto=format&fit=crop&w=1920&q=80';
+        // High-contrast Yellow Mining Haul Truck in Open-Pit Mine Backdrop
+        const defaultPitImage = 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1920&q=85';
 
         const initialState = {
             settings: {
                 orgName: 'شرکت معدنی و صنعتی گهر پویش گام (معدن شماره ۲)',
-                subName: 'عملیات استخراج روباز سنگ آهن و ناوگان دامپتراک',
+                subName: 'عملیات استخراج روباز سنگ آهن و ناوگان دامپتراک کوماتسو',
                 logoUrl: '',
                 bgUrl: defaultPitImage,
                 frVal: 0.38,
@@ -794,11 +800,11 @@
                 { username: 'ceo', password: '1234', role: 'مدیریت ارشد / مدیرعامل' }
             ],
             mineOps: [
-                { zone: 'جبهه استخراجی شمالی - پله ۱۱۲۰', type: 'ارتفاع و استحکام خاکریز ایمنی (Berm)', desc: 'ارتفاع خاکریز ۱.۹ متر (مطابق با نصف قطر چرخ دامپتراک ۱۰۰ تنی)', status: 'ایمن و مطابق استاندارد' },
+                { zone: 'جبهه استخراجی شمالی - پله ۱۱۲۰', type: 'ارتفاع و استحکام خاکریز ایمنی (Berm)', desc: 'ارتفاع خاکریز ۱.۹ متر (مطابق با نصف قطر چرخ دامپتراک کوماتسو HD785)', status: 'ایمن و مطابق استاندارد' },
                 { zone: 'رمپ خروجی سنگ‌شکن اولیه', type: 'روشنایی برج‌های نوری و دید در شب', desc: 'خاموشی دو پروژکتور برج نوری شماره ۳ در شیفت شب', status: 'نیازمند اصلاح فوری' }
             ],
             bowtie: [
-                { job: 'حمل بایت با دامپتراک سنگین', event: 'خروج از جاده یا سقوط از لبه پله', prev: 'تست هوشیاری اپراتور، محدودیت سرعت ۳۰ کیلومتر، علائم ترافیکی', mit: 'خاکریز ایمنی استاندارد، کابین ROPS، کمربند ایمنی', level: 'بالا' },
+                { job: 'حمل بایت با دامپتراک کوماتسو', event: 'خروج از جاده یا سقوط از لبه پله', prev: 'تست هوشیاری اپراتور، محدودیت سرعت ۳۰ کیلومتر، علائم ترافیکی', mit: 'خاکریز ایمنی استاندارد، کابین ROPS، کمربند ایمنی', level: 'بالا' },
                 { job: 'عملیات حفاری و آتشکاری', event: 'پرتاب سنگ (Flyrock) و موج انفجار', prev: 'محاسبه خرج ویژه، تخلیه شعاع ۵۰۰ متری، کنترل مسیر باد', mit: 'پناهگاه انفجار، آژیر هشدار، تیم واکنش اضطراری', level: 'متوسط' }
             ],
             ptw: [
@@ -807,7 +813,7 @@
             ],
             incidents: [
                 { type: 'شبه‌حادثه (Near-Miss)', desc: 'نزدیک شدن بیش از حد لودر به حریم چال‌های خرج‌گذاری شده', rca: 'عدم نصب نوار خطر و پرچم‌های هشدار در محدوده بلوک انفجاری', capa: 'الزام به فنس‌کشی رنگی بلوک آتشکاری و ابلاغ درس‌آموخته در TBM', status: 'انجام و تایید شده' },
-                { type: 'ناهنجاری / شرایط ناایمن', desc: 'نشتی روغن هیدرولیک در جک بالابر دامپتراک کد DT-12', rca: 'فرسودگی شیلنگ فشار قوی در بازرسی پیش از حرکت', capa: 'توقف دستگاه و تعویض شیلنگ در تعمیرگاه', status: 'در حال پیگیری' }
+                { type: 'ناهنجاری / شرایط ناایمن', desc: 'نشتی روغن هیدرولیک در جک بالابر دامپتراک کوماتسو کد DT-12', rca: 'فرسودگی شیلنگ فشار قوی در بازرسی پیش از حرکت', capa: 'توقف دستگاه و تعویض شیلنگ در تعمیرگاه', status: 'در حال پیگیری' }
             ],
             health: [
                 { name: 'اپراتوران دستگاه‌های حفاری (۸ نفر)', factor: 'گردوغبار آزاد سیلیس و اکسید آهن', result: 'اسپیرومتری نرمال - الزام استفاده از ماسک FFP3 و کابین ایزوله', status: 'بلامانع' },
@@ -827,7 +833,11 @@
         if (db.settings.theme === 'dark-pro') db.settings.theme = 'iron-pit-pro';
 
         function saveDB() {
-            localStorage.setItem('openpit_hse_enterprise_v1', JSON.stringify(db));
+            try {
+                localStorage.setItem('openpit_hse_enterprise_v1', JSON.stringify(db));
+            } catch (e) {
+                alert('حجم تصویر انتخاب‌شده زیاد است؛ لطفاً از عکس کم‌حجم‌تر یا لینک تصویر استفاده کنید.');
+            }
             renderAll();
         }
 
@@ -871,6 +881,24 @@
             const themes = ['iron-pit-pro', 'command-center', 'light'];
             const idx = (themes.indexOf(db.settings.theme) + 1) % themes.length;
             db.settings.theme = themes[idx];
+            saveDB();
+        }
+
+        // Upload Local Photo of Komatsu / Mine Pit
+        function uploadBgImage(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                db.settings.bgUrl = ev.target.result;
+                saveDB();
+                alert('تصویر اختصاصی معدن و دامپتراک روی پس‌زمینه تمام تم‌ها اعمال شد.');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetBgImage() {
+            db.settings.bgUrl = defaultPitImage;
             saveDB();
         }
 
@@ -969,13 +997,14 @@
             db.settings.orgName = document.getElementById('set-org-name').value;
             db.settings.subName = document.getElementById('set-sub-name').value;
             db.settings.logoUrl = document.getElementById('set-logo-url').value;
-            db.settings.bgUrl = document.getElementById('set-bg-url').value.trim() || defaultPitImage;
+            const bgInput = document.getElementById('set-bg-url').value.trim();
+            if (bgInput) db.settings.bgUrl = bgInput;
             db.settings.frVal = parseFloat(document.getElementById('set-fr-val').value);
             db.settings.frTarget = parseFloat(document.getElementById('set-fr-target').value);
             db.settings.theme = document.getElementById('set-theme').value;
             db.settings.apiKey = document.getElementById('set-api-key').value.trim();
             saveDB();
-            alert('تنظیمات و تم معدن با موفقیت ذخیره شد.');
+            alert('تنظیمات و پس‌زمینه معدن روی همه تم‌ها ذخیره شد.');
         }
 
         function delRow(key, idx) {
@@ -1001,11 +1030,11 @@
                     `۲. ریسک‌های بحرانی (Bow Tie): تعداد ${highRisks.length} فرآیند با ریسک بالا شناسایی شده است (اولویت اول: ${highRisks[0] ? highRisks[0].job : 'عملیات استخراج'}).\n` +
                     `۳. وضعیت جاده‌های معدنی و عملیات: ${openMine.length} مورد نقص میدانی باز وجود دارد (${openMine.map(x => x.zone + ' - ' + x.type).join(' | ') || 'بدون نقص بحرانی'}).\n` +
                     `۴. اقدامات اصلاحی (CAPA): تعداد ${openInc.length} اقدام اصلاحی در حال پیگیری است.\n` +
-                    `۵. پیشنهاد اجرایی: تمرکز بازرسان شیفت شب بر روشنایی رمپ‌ها و کنترل سیستم اطفاء حریق ناوگان دامپتراک توصیه می‌شود.`;
+                    `۵. پیشنهاد اجرایی: تمرکز بازرسان شیفت شب بر روشنایی رمپ‌ها و کنترل سیستم اطفاء حریق ناوگان دامپتراک کوماتسو توصیه می‌شود.`;
             } else if (mode === 'drill') {
                 localAnalysis = `🚒 سناریوی پیشنهادی مانور عملیاتی در معدن روباز سنگ آهن\n` +
                     `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
-                    `• عنوان سناریو: برخورد دامپتراک ۱۰۰ تنی با خاکریز ایمنی در رمپ خروجی هنگام شیفت شب و نشت سوخت/حریق موتور\n` +
+                    `• عنوان سناریو: برخورد دامپتراک کوماتسو با خاکریز ایمنی در رمپ خروجی هنگام شیفت شب و نشت سوخت/حریق موتور\n` +
                     `• اهداف ارزیابی: سنجش زمان رسیدن تیم آتش‌نشانی و امداد (هدف زیر ۵ دقیقه)، قطع ترافیک جاده معدنی و تخلیه مصدوم.\n` +
                     `• مراحل اجرا:\n` +
                     `  ۱. اعلام وضعیت اضطراری از طریق کانال بی‌سیم توسط اپراتور.\n` +
@@ -1045,10 +1074,6 @@
             document.documentElement.setAttribute('data-theme', db.settings.theme);
             const pitImg = db.settings.bgUrl || defaultPitImage;
             document.documentElement.style.setProperty('--pit-bg-image', `url('${pitImg}')`);
-            document.getElementById('login-screen').style.backgroundImage =
-                `linear-gradient(135deg, rgba(6, 11, 25, 0.82), rgba(15, 23, 42, 0.92)), url('${pitImg}')`;
-            document.getElementById('dashboard-hero-banner').style.backgroundImage =
-                `linear-gradient(90deg, rgba(6, 11, 25, 0.94) 35%, rgba(6, 11, 25, 0.55) 100%), url('${pitImg}')`;
 
             document.getElementById('sidebar-org-name').innerText = db.settings.orgName;
             document.getElementById('sidebar-sub-name').innerText = db.settings.subName;
@@ -1060,7 +1085,7 @@
             document.getElementById('set-org-name').value = db.settings.orgName;
             document.getElementById('set-sub-name').value = db.settings.subName;
             document.getElementById('set-logo-url').value = db.settings.logoUrl;
-            document.getElementById('set-bg-url').value = db.settings.bgUrl;
+            document.getElementById('set-bg-url').value = pitImg.startsWith('data:') ? '' : pitImg;
             document.getElementById('set-fr-val').value = db.settings.frVal;
             document.getElementById('set-fr-target').value = db.settings.frTarget;
             document.getElementById('set-theme').value = db.settings.theme;
@@ -1145,6 +1170,7 @@
         }
 
         function updateCharts() {
+            const labelColor = db.settings.theme === 'light' ? '#334155' : '#cbd5e1';
             const ctx1 = document.getElementById('trendChart').getContext('2d');
             if (trendChart) trendChart.destroy();
             trendChart = new Chart(ctx1, {
@@ -1152,11 +1178,11 @@
                 data: {
                     labels: ['تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر'],
                     datasets: [
-                        { label: 'گزارش‌های ایمنی و شبه‌حادثه', data: [18, 22, 19, 25, 21, 28], borderColor: '#f59e0b', backgroundColor: 'rgba(245, 158, 11, 0.15)', fill: true, tension: 0.4 },
-                        { label: 'اقدامات اصلاحی بسته‌شده', data: [16, 20, 18, 23, 20, 26], borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.15)', fill: true, tension: 0.4 }
+                        { label: 'گزارش‌های ایمنی و شبه‌حادثه', data: [18, 22, 19, 25, 21, 28], borderColor: '#f59e0b', backgroundColor: 'rgba(245, 158, 11, 0.18)', fill: true, tension: 0.4 },
+                        { label: 'اقدامات اصلاحی بسته‌شده', data: [16, 20, 18, 23, 20, 26], borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.18)', fill: true, tension: 0.4 }
                     ]
                 },
-                options: { responsive: true, plugins: { legend: { labels: { color: '#cbd5e1', font: { family: 'Vazirmatn' } } } } }
+                options: { responsive: true, plugins: { legend: { labels: { color: labelColor, font: { family: 'Vazirmatn' } } } } }
             });
 
             const h = db.bowtie.filter(b => b.level === 'بالا').length;
@@ -1171,7 +1197,7 @@
                     labels: ['ریسک بالا (High)', 'ریسک متوسط (Medium)', 'ریسک پایین (Low)'],
                     datasets: [{ data: [h, m, l], backgroundColor: ['#ef4444', '#f59e0b', '#10b981'], borderWidth: 0 }]
                 },
-                options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { family: 'Vazirmatn' } } } } }
+                options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { color: labelColor, font: { family: 'Vazirmatn' } } } } }
             });
         }
 
