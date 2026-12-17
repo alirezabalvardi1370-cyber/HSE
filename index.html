@@ -6,6 +6,8 @@
     <title>مرکز فرماندهی هوشمند HSE معدن روباز سنگ آهن</title>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- اتصال به کتابخانه ابری Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         /* Embedded High-Detail Open-Pit Iron Ore Mine & Yellow Komatsu Haul Truck Backdrop */
         :root, [data-theme="iron-pit-pro"] {
@@ -172,12 +174,21 @@
             display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
         }
 
-        .page-title { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+        .page-title { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         .user-badge {
             font-size: 11px;
             background: rgba(245, 158, 11, 0.18);
             border: 1px solid rgba(245, 158, 11, 0.45);
             color: var(--accent-mining);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .cloud-badge {
+            font-size: 11px;
+            background: rgba(16, 185, 129, 0.18);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            color: #10b981;
             padding: 4px 10px;
             border-radius: 20px;
             font-weight: 600;
@@ -366,8 +377,10 @@
             <div class="page-title">
                 <span id="header-title">داشبورد مدیریتی و شاخص‌های کلیدی عملکرد (KPI)</span>
                 <span class="user-badge" id="current-user-badge">مدیر ارشد HSE</span>
+                <span class="cloud-badge" id="cloud-sync-badge">🟢 متصل به Supabase</span>
             </div>
             <div class="toolbar-actions">
+                <button class="btn btn-primary" onclick="syncIncidentsFromCloud()">🔄 همگام‌سازی ابری</button>
                 <button class="btn btn-mining" onclick="cycleTheme()">🎨 تغییر تم</button>
                 <button class="btn" onclick="exportToCSV()">📥 خروجی اکسل</button>
                 <button class="btn" onclick="backupJSON()">💾 بکاپ</button>
@@ -565,7 +578,7 @@
             <!-- 6. INCIDENTS & RCA -->
             <section id="incidents" class="module-section">
                 <div class="panel">
-                    <div class="panel-header"><span class="panel-title">⚠️ ثبت حادثه، شبه‌حادثه (Near-Miss)، ریشه‌یابی (RCA) و درس‌آموخته‌ها</span></div>
+                    <div class="panel-header"><span class="panel-title">⚠️ ثبت حادثه، شبه‌حادثه (Near-Miss)، ریشه‌یابی (RCA) و درس‌آموخته‌ها (متصل به Supabase)</span></div>
                     <form onsubmit="addIncident(event)">
                         <div class="form-grid">
                             <div class="form-group">
@@ -586,7 +599,7 @@
                                 <select id="inc-status" class="form-control"><option value="در حال پیگیری">در حال پیگیری</option><option value="انجام و تایید شده">انجام و تایید شده</option></select>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary">➕ ثبت در بانک حوادث و درس‌آموخته‌ها</button>
+                        <button type="submit" class="btn btn-primary">➕ ثبت زنده در بانک حوادث و Supabase</button>
                     </form>
                 </div>
                 <div class="panel">
@@ -782,6 +795,82 @@
     </div>
 
     <script>
+        // ================= تنظیمات اتصال زنده به Supabase =================
+        const SUPABASE_URL = 'https://kymqhixelmknhpzffkdh.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt5bXFoaXhlbG1rbmhwemZma2RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0OTcwODIsImV4cCI6MjExMzA3MzA4Mn0.rMoFgYQcXKHaj-zOjlRu-kH7T28YJqQxkumt5xBakFA';
+
+        let hseDb = null;
+        try {
+            if (window.supabase) {
+                hseDb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+            }
+        } catch (e) {
+            console.warn('Supabase init warning:', e);
+        }
+
+        async function saveIncidentToCloud(incident) {
+            if (!hseDb) {
+                console.warn('کتابخانه Supabase بارگذاری نشده است.');
+                return { success: false, error: 'کتابخانه Supabase بارگذاری نشده' };
+            }
+            try {
+                const { data, error } = await hseDb
+                    .from('hse_incidents')
+                    .insert([{
+                        event_date: incident.date || new Date().toISOString().split('T')[0],
+                        event_type: incident.type || 'شبه‌حادثه (Near-Miss)',
+                        risk_level: incident.risk || 'متوسط',
+                        zone: incident.zone || 'ثبت نشده',
+                        unit: incident.unit || 'عمومی',
+                        description: incident.desc || '',
+                        rca: incident.rca || 'در دست بررسی',
+                        capa: incident.capa || 'تعریف نشده',
+                        owner: incident.owner || 'واحد HSE',
+                        status: incident.status || 'در حال پیگیری'
+                    }])
+                    .select();
+
+                if (error) throw error;
+                console.log('✅ گزارش با موفقیت در Supabase ذخیره شد:', data);
+                return { success: true, data };
+            } catch (err) {
+                console.error('❌ خطا در ذخیره گزارش ابری:', err.message);
+                return { success: false, error: err.message };
+            }
+        }
+
+        async function syncIncidentsFromCloud() {
+            const badge = document.getElementById('cloud-sync-badge');
+            if (!hseDb) {
+                if (badge) badge.innerText = '🟠 خطا در بارگذاری کتابخانه';
+                return;
+            }
+            try {
+                if (badge) badge.innerText = '⏳ در حال همگام‌سازی...';
+                const { data, error } = await hseDb
+                    .from('hse_incidents')
+                    .select('*')
+                    .order('id', { ascending: false });
+
+                if (error) throw error;
+                if (data && data.length > 0) {
+                    db.incidents = data.map(item => ({
+                        type: item.event_type || 'شبه‌حادثه (Near-Miss)',
+                        desc: item.description || '',
+                        rca: item.rca || '',
+                        capa: item.capa || '',
+                        status: item.status || 'در حال پیگیری'
+                    }));
+                    saveDB();
+                }
+                if (badge) badge.innerText = `🟢 همگام با Supabase (${data.length})`;
+            } catch (err) {
+                console.error('❌ خطا در دریافت داده‌ها:', err.message);
+                if (badge) badge.innerText = '🔴 خطا در اتصال ابری';
+            }
+        }
+        // =================================================================
+
         const builtInPitSvg = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b192c'/%3E%3Cstop offset='55%25' stop-color='%231e3a5f'/%3E%3Cstop offset='100%25' stop-color='%23b45309'/%3E%3C/linearGradient%3E%3ClinearGradient id='ore1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23451a03'/%3E%3Cstop offset='100%25' stop-color='%2378350f'/%3E%3C/linearGradient%3E%3ClinearGradient id='ore2' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%2329150b'/%3E%3Cstop offset='100%25' stop-color='%235c260c'/%3E%3C/linearGradient%3E%3ClinearGradient id='komatsu' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fbbf24'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23sky)'/%3E%3Cpolygon points='0,360 420,330 880,410 1350,340 1600,370 1600,900 0,900' fill='%233b1708'/%3E%3Cpolygon points='0,440 350,415 790,495 1240,425 1600,455 1600,900 0,900' fill='url(%23ore1)'/%3E%3Cpolygon points='0,530 480,510 960,585 1420,515 1600,535 1600,900 0,900' fill='url(%23ore2)'/%3E%3Cpolygon points='0,625 560,605 1120,665 1600,610 1600,900 0,900' fill='%231c0d06'/%3E%3Cpolygon points='0,720 1600,675 1600,900 0,900' fill='%231e293b'/%3E%3Cpolyline points='0,720 1600,675' stroke='%2392400e' stroke-width='14' fill='none'/%3E%3Cpolyline points='0,715 1600,670' stroke='%23f59e0b' stroke-width='3' stroke-dasharray='28,22' fill='none'/%3E%3Cg transform='translate(940, 465) scale(1.18)'%3E%3Cpolygon points='85,55 165,15 310,20 355,60' fill='%23475569'/%3E%3Cpolygon points='115,48 185,12 290,18 330,52' fill='%2364748b'/%3E%3Cpolygon points='10,45 95,45 360,58 345,148 75,148' fill='url(%23komatsu)' stroke='%2378350f' stroke-width='3'/%3E%3Cline x1='130' y1='50' x2='120' y2='146' stroke='%23b45309' stroke-width='5'/%3E%3Cline x1='200' y1='53' x2='190' y2='146' stroke='%23b45309' stroke-width='5'/%3E%3Cline x1='270' y1='56' x2='260' y2='146' stroke='%23b45309' stroke-width='5'/%3E%3Crect x='35' y='62' width='58' height='55' rx='5' fill='%23fbbf24' stroke='%2378350f' stroke-width='3'/%3E%3Crect x='42' y='70' width='36' height='28' rx='3' fill='%230f172a'/%3E%3Crect x='25' y='118' width='68' height='55' rx='4' fill='%231e293b' stroke='%23f59e0b' stroke-width='3'/%3E%3Cline x1='35' y1='126' x2='35' y2='165' stroke='%2394a3b8' stroke-width='3'/%3E%3Cline x1='48' y1='126' x2='48' y2='165' stroke='%2394a3b8' stroke-width='3'/%3E%3Cline x1='61' y1='126' x2='61' y2='165' stroke='%2394a3b8' stroke-width='3'/%3E%3Crect x='60' y='152' width='265' height='26' fill='%230f172a'/%3E%3Ccircle cx='115' cy='182' r='54' fill='%23090d16' stroke='%23334155' stroke-width='6'/%3E%3Ccircle cx='115' cy='182' r='26' fill='%23f59e0b'/%3E%3Ccircle cx='115' cy='182' r='12' fill='%231e293b'/%3E%3Ccircle cx='285' cy='182' r='54' fill='%23090d16' stroke='%23334155' stroke-width='6'/%3E%3Ccircle cx='285' cy='182' r='26' fill='%23f59e0b'/%3E%3Ccircle cx='285' cy='182' r='12' fill='%231e293b'/%3E%3Ccircle cx='55' cy='40' r='6' fill='%23f59e0b'/%3E%3Ccircle cx='22' cy='135' r='6' fill='%23fef08a'/%3E%3C/g%3E%3C/svg%3E`;
 
         const initialState = {
@@ -829,7 +918,6 @@
         };
 
         let db = JSON.parse(localStorage.getItem('openpit_hse_enterprise_v1')) || initialState;
-        // Clear old broken unsplash link if stored previously
         if (db.settings.bgUrl && db.settings.bgUrl.includes('unsplash.com')) {
             db.settings.bgUrl = '';
             localStorage.setItem('openpit_hse_enterprise_v1', JSON.stringify(db));
@@ -854,6 +942,7 @@
                 document.getElementById('login-screen').style.display = 'none';
                 document.getElementById('current-user-badge').innerText = `${found.username} (${found.role})`;
                 renderAll();
+                syncIncidentsFromCloud();
             } else {
                 alert('نام کاربری یا رمز عبور اشتباه است.');
             }
@@ -939,16 +1028,24 @@
             e.target.reset(); saveDB();
         }
 
-        function addIncident(e) {
+        async function addIncident(e) {
             e.preventDefault();
-            db.incidents.unshift({
+            const newInc = {
                 type: document.getElementById('inc-type').value,
                 desc: document.getElementById('inc-desc').value,
                 rca: document.getElementById('inc-rca').value,
                 capa: document.getElementById('inc-capa').value,
                 status: document.getElementById('inc-status').value
-            });
-            e.target.reset(); saveDB();
+            };
+            db.incidents.unshift(newInc);
+            e.target.reset();
+            saveDB();
+
+            // ذخیره همزمان در دیتابیس مرکزی Supabase
+            const res = await saveIncidentToCloud(newInc);
+            if (res.success) {
+                alert('✅ گزارش با موفقیت در داشبورد و دیتابیس ابری Supabase ثبت شد!');
+            }
         }
 
         function addHealth(e) {
@@ -1241,6 +1338,7 @@
         }
 
         renderAll();
+        syncIncidentsFromCloud();
     </script>
 </body>
 </html>
