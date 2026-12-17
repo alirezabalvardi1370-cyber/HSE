@@ -1,300 +1,229 @@
 import streamlit as st
 import pandas as pd
+import plotly.express as px
 from io import BytesIO
 from datetime import date
 from supabase import create_client, Client
 
-# ------------------ تنظیمات صفحه و استایل سازمانی RTL ------------------
+# ---------------- تنظیمات صفحه و استایل راست‌به‌چپ (RTL) ----------------
 st.set_page_config(
-    page_title="سامانه تحلیلی HSE معدن روباز سنگ آهن",
+    page_title="مرکز فرماندهی HSE معدن روباز سنگ آهن",
     page_icon="🚜",
     layout="wide",
-    initial_sidebar_state="collapsed",
+    initial_sidebar_state="expanded"
 )
 
 st.markdown("""
 <style>
     @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
-
     html, body, [class*="css"] {
         font-family: 'Vazirmatn', sans-serif !important;
+        direction: rtl !important;
+        text-align: right !important;
     }
-
-    .main .block-container {
-        direction: rtl;
-        text-align: right;
-        padding-top: 1.2rem;
-        padding-bottom: 2rem;
-    }
-
-    .hse-header {
-        background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #b45309 100%);
-        color: #f8fafc;
-        padding: 1.3rem 1.5rem;
-        border-radius: 14px;
-        border-right: 6px solid #f59e0b;
-        margin-bottom: 1.2rem;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-    }
-    .hse-header h1 {
-        color: #ffffff;
-        font-size: 1.35rem;
-        margin: 0 0 0.35rem 0;
-        font-weight: 800;
-        line-height: 1.6;
-    }
-    .hse-header p {
-        color: #e2e8f0;
-        font-size: 0.85rem;
-        margin: 0;
-        line-height: 1.6;
-    }
-
-    div[data-testid="metric-container"] {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-right: 5px solid #f59e0b;
-        padding: 14px 16px;
-        border-radius: 10px;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-        direction: rtl;
-        text-align: right;
-    }
-
-    .stButton > button, .stDownloadButton > button {
-        border-radius: 8px;
-        font-weight: 700;
-        width: 100%;
-    }
-
-    section[data-testid="stSidebar"] {
-        direction: ltr;
-    }
-    section[data-testid="stSidebar"] .stMarkdown,
-    section[data-testid="stSidebar"] label,
-    section[data-testid="stSidebar"] .stRadio,
-    section[data-testid="stSidebar"] .stMultiSelect {
-        direction: rtl;
-        text-align: right;
-    }
-
     .stTabs [data-baseweb="tab-list"] {
         gap: 8px;
-        overflow-x: auto;
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
     }
     .stTabs [data-baseweb="tab"] {
-        white-space: nowrap;
+        background-color: rgba(30, 41, 59, 0.08);
+        border-radius: 8px 8px 0 0;
+        padding: 8px 14px;
+        font-weight: 600;
+    }
+    .hero-banner {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #b45309 100%);
+        padding: 22px 26px;
+        border-radius: 14px;
+        border-right: 6px solid #f59e0b;
+        color: #f8fafc;
+        margin-bottom: 20px;
+    }
+    .hero-banner h2 {
+        margin: 0 0 6px 0;
+        color: #fbbf24;
+        font-size: 22px;
+    }
+    .hero-banner p {
+        margin: 0;
+        color: #e2e8f0;
+        font-size: 14px;
     }
 </style>
 """, unsafe_allow_html=True)
 
-# ------------------ اتصال به Supabase ------------------
+# ---------------- اتصال زنده به دیتابیس ابری Supabase ----------------
 @st.cache_resource
-def init_supabase() -> Client:
-    url = st.secrets["SUPABASE_URL"]
-    key = st.secrets["SUPABASE_KEY"]
-    return create_client(url, key)
-
-try:
-    supabase = init_supabase()
-    db_connected = True
-except Exception as e:
-    supabase = None
-    db_connected = False
-    st.error(f"خطا در اتصال به دیتابیس ابری Supabase: {e}")
-
-# نگاشت نام ستون‌های دیتابیس (انگلیسی) به فارسی
-COL_MAP = {
-    "id": "شناسه",
-    "event_date": "تاریخ",
-    "event_type": "نوع رویداد",
-    "risk_level": "سطح ریسک",
-    "zone": "بخش / پله",
-    "unit": "پیمانکار / واحد",
-    "description": "شرح رویداد",
-    "rca": "علت ریشه‌ای (RCA)",
-    "capa": "اقدام اصلاحی (CAPA)",
-    "owner": "مسئول پیگیری",
-    "status": "وضعیت",
-}
-
-def load_data_from_db():
-    if not db_connected:
-        return pd.DataFrame(columns=list(COL_MAP.values()))
+def init_supabase() -> Client | None:
     try:
-        res = supabase.table("hse_incidents").select("*").order("id", desc=True).execute()
-        if res.data:
-            df = pd.DataFrame(res.data)
-            keep_cols = [c for c in COL_MAP.keys() if c in df.columns]
-            df = df[keep_cols].rename(columns=COL_MAP)
-            return df
-        return pd.DataFrame(columns=list(COL_MAP.values()))
+        url = st.secrets["SUPABASE_URL"]
+        key = st.secrets["SUPABASE_KEY"]
+        return create_client(url, key)
     except Exception as e:
-        st.warning(f"خطا در دریافت اطلاعات از دیتابیس: {e}")
-        return pd.DataFrame(columns=list(COL_MAP.values()))
+        st.error(f"خطا در اتصال به دیتابیس ابری Supabase: {e}")
+        return None
 
-# ------------------ هدر اصلی ------------------
-status_badge = "🟢 متصل به دیتابیس زنده" if db_connected else "🔴 آفلاین"
+supabase = init_supabase()
+
+def fetch_table(table_name: str) -> pd.DataFrame:
+    if not supabase:
+        return pd.DataFrame()
+    try:
+        res = supabase.table(table_name).select("*").order("id", desc=True).execute()
+        return pd.DataFrame(res.data) if res.data else pd.DataFrame()
+    except Exception as e:
+        st.warning(f"خطا در دریافت جدول `{table_name}`: {e}")
+        return pd.DataFrame()
+
+def to_excel_bytes(df: pd.DataFrame, sheet_name: str = "Report") -> bytes:
+    output = BytesIO()
+    with pd.ExcelWriter(output, engine="openpyxl") as writer:
+        df.to_excel(writer, index=False, sheet_name=sheet_name[:31])
+    return output.getvalue()
+
+# ---------------- هدر اصلی ----------------
+status_badge = "🟢 متصل به دیتابیس زنده" if supabase else "🔴 آفلاین"
 st.markdown(f"""
-<div class="hse-header">
-    <h1>🚜 مرکز فرماندهی و تحلیل هوشمند HSE معدن روباز سنگ آهن</h1>
+<div class="hero-banner">
+    <h2>🚜 مرکز فرماندهی و تحلیل HSE معدن روباز سنگ آهن</h2>
     <p>شرکت معدنی و صنعتی گهر پویش گام (معدن شماره ۲) | {status_badge}</p>
 </div>
 """, unsafe_allow_html=True)
 
-# بارگذاری داده‌ها از Supabase
-df_all = load_data_from_db()
+# دریافت زنده همه ۷ جدول از Supabase
+df_inc = fetch_table("hse_incidents")
+df_mo = fetch_table("hse_mine_ops")
+df_bt = fetch_table("hse_bowtie")
+df_ptw = fetch_table("hse_ptw")
+df_hl = fetch_table("hse_health")
+df_em = fetch_table("hse_emergency")
+df_con = fetch_table("hse_contractors")
 
-# ------------------ نوار کناری (Sidebar) ------------------
-with st.sidebar:
-    st.markdown("### 🔄 همگام‌سازی زنده")
-    if st.button("🔄 دریافت آخرین داده‌ها از دیتابیس"):
-        st.cache_data.clear()
-        st.rerun()
-
-    st.divider()
-    st.markdown("### 🔍 فیلترهای تحلیلی")
-    type_options = sorted(df_all["نوع رویداد"].dropna().unique().tolist()) if "نوع رویداد" in df_all.columns and not df_all.empty else []
-    selected_types = st.multiselect("نوع رویداد:", type_options, default=type_options)
-
-    status_options = sorted(df_all["وضعیت"].dropna().unique().tolist()) if "وضعیت" in df_all.columns and not df_all.empty else []
-    selected_status = st.multiselect("وضعیت اقدام اصلاحی:", status_options, default=status_options)
-
-    unit_options = sorted(df_all["پیمانکار / واحد"].dropna().unique().tolist()) if "پیمانکار / واحد" in df_all.columns and not df_all.empty else []
-    selected_units = st.multiselect("پیمانکار / واحد:", unit_options, default=unit_options)
-
-    st.divider()
-    def to_excel_bytes(dataframe):
-        output = BytesIO()
-        with pd.ExcelWriter(output, engine="openpyxl") as writer:
-            dataframe.to_excel(writer, index=False, sheet_name="گزارش_HSE")
-        return output.getvalue()
-
-    st.download_button(
-        label="📥 دانلود گزارش کامل اکسل (.xlsx)",
-        data=to_excel_bytes(df_all),
-        file_name=f"HSE_Mining_Cloud_{date.today().isoformat()}.xlsx",
-        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-    )
-
-# اعمال فیلترها
-filtered_df = df_all.copy()
-if not filtered_df.empty:
-    if "نوع رویداد" in filtered_df.columns and selected_types:
-        filtered_df = filtered_df[filtered_df["نوع رویداد"].isin(selected_types)]
-    if "وضعیت" in filtered_df.columns and selected_status:
-        filtered_df = filtered_df[filtered_df["وضعیت"].isin(selected_status)]
-    if "پیمانکار / واحد" in filtered_df.columns and selected_units:
-        filtered_df = filtered_df[filtered_df["پیمانکار / واحد"].isin(selected_units)]
-
-# ------------------ تب‌های اصلی نرم‌افزار ------------------
-tab_dash, tab_add, tab_table = st.tabs([
+# ---------------- تب‌های ۷ ماژول + داشبورد ----------------
+tabs = st.tabs([
     "📊 داشبورد تحلیلی و KPI",
-    "➕ ثبت حادثه / شبه‌حادثه جدید",
-    "🗂️ جدول جامع و خروجی",
+    "⚠️ حوادث و RCA",
+    "📋 مجوز کار (PTW/LOTO)",
+    "🏔️ خاکریز و جاده معدنی",
+    "🎀 ارزیابی ریسک (Bow Tie)",
+    "🩺 طب کار",
+    "🚒 واکنش اضطراری و مانور",
+    "🚜 دامپتراک و پیمانکاران"
 ])
 
-# === تب ۱: داشبورد تحلیلی ===
-with tab_dash:
-    total_events = len(filtered_df)
-    open_events = len(filtered_df[filtered_df["وضعیت"] == "در حال پیگیری"]) if "وضعیت" in filtered_df.columns and not filtered_df.empty else 0
-    closed_events = len(filtered_df[filtered_df["وضعیت"] == "انجام و تایید شده"]) if "وضعیت" in filtered_df.columns and not filtered_df.empty else 0
-    high_risk = len(filtered_df[filtered_df["سطح ریسک"] == "بالا"]) if "سطح ریسک" in filtered_df.columns and not filtered_df.empty else 0
-    capa_rate = round((closed_events / total_events) * 100) if total_events > 0 else 0
+# ============== تب ۱: داشبورد تحلیلی و KPI ==============
+with tabs[0]:
+    col1, col2, col3, col4 = st.columns(4)
+    total_inc = len(df_inc)
+    open_capa = len(df_inc[df_inc["status"] != "انجام و تایید شده"]) if not df_inc.empty and "status" in df_inc.columns else 0
+    active_ptw = len(df_ptw[df_ptw["status"] == "فعال"]) if not df_ptw.empty and "status" in df_ptw.columns else 0
+    open_mo = len(df_mo[df_mo["status"] != "ایمن و مطابق استاندارد"]) if not df_mo.empty and "status" in df_mo.columns else 0
 
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric("کل رویدادهای ثبت‌شده", f"{total_events} مورد")
-    c2.metric("اقدامات اصلاحی باز", f"{open_events} مورد", delta_color="inverse")
-    c3.metric("نرخ بسته‌شدن CAPA", f"{capa_rate}%")
-    c4.metric("رویدادهای با ریسک بالا", f"{high_risk} مورد", delta_color="inverse")
+    col1.metric("کل رویدادهای ثبت‌شده", f"{total_inc} مورد")
+    col2.metric("اقدامات اصلاحی باز (CAPA)", f"{open_capa} مورد")
+    col3.metric("مجوزهای کار فعال (PTW)", f"{active_ptw} مورد")
+    col4.metric("نواقص باز جاده و خاکریز", f"{open_mo} مورد")
 
-    st.markdown("---")
+    st.divider()
+    c1, c2 = st.columns(2)
+    with c1:
+        st.subheader("🎯 توزیع نوع حوادث و شبه‌حوادث")
+        if not df_inc.empty and "event_type" in df_inc.columns:
+            fig = px.pie(df_inc, names="event_type", hole=0.45, color_discrete_sequence=px.colors.sequential.Amber)
+            st.plotly_chart(fig, use_container_width=True)
+        else:
+            st.info("هنوز گزارشی در جدول حوادث ثبت نشده است.")
 
-    if filtered_df.empty:
-        st.info("هنوز هیچ گزارشی در دیتابیس ابری ثبت نشده است. از تب «ثبت حادثه جدید» اولین گزارش را اضافه کنید تا هم در اینجا و هم در نسخه HTML نمایش داده شود.")
+    with c2:
+        st.subheader("🎀 توزیع سطح ریسک (Bow Tie)")
+        if not df_bt.empty and "risk_level" in df_bt.columns:
+            fig2 = px.bar(df_bt["risk_level"].value_counts().reset_index(), x="risk_level", y="count",
+                          labels={"risk_level": "سطح ریسک", "count": "تعداد"},
+                          color="risk_level", color_discrete_map={"بالا": "#ef4444", "متوسط": "#f59e0b", "پایین": "#10b981"})
+            st.plotly_chart(fig2, use_container_width=True)
+        else:
+            st.info("هنوز ارزیابی ریسکی در جدول Bow Tie ثبت نشده است.")
+
+# ============== تب ۲: حوادث، شبه‌حادثه و RCA ==============
+with tabs[1]:
+    with st.expander("➕ ثبت حادثه / شبه‌حادثه جدید در Supabase", expanded=False):
+        with st.form("form_inc", clear_on_submit=True):
+            fc1, fc2, fc3 = st.columns(3)
+            ev_date = fc1.date_input("تاریخ رویداد", value=date.today())
+            ev_type = fc2.selectbox("نوع رویداد", ["شبه‌حادثه (Near-Miss)", "ناهنجاری / شرایط ناایمن", "عمل ناایمن (Unsafe Act)", "حادثه خسارتی تجهیزات", "حادثه انسانی"])
+            risk = fc3.selectbox("سطح ریسک", ["بالا", "متوسط", "پایین"], index=1)
+            zone = fc1.text_input("بخش / پله استخراجی", placeholder="مثلاً: رمپ خروجی")
+            unit = fc2.text_input("واحد / ناوگان", placeholder="مثلاً: دامپتراک کوماتسو")
+            status = fc3.selectbox("وضعیت", ["در حال پیگیری", "انجام و تایید شده"])
+            desc = st.text_area("شرح رویداد")
+            rca = st.text_input("علت ریشه‌ای (RCA)")
+            capa = st.text_input("اقدام اصلاحی (CAPA) و درس‌آموخته")
+            if st.form_submit_button("💾 ثبت زنده در Supabase"):
+                supabase.table("hse_incidents").insert({
+                    "event_date": str(ev_date), "event_type": ev_type, "risk_level": risk,
+                    "zone": zone, "unit": unit, "description": desc, "rca": rca,
+                    "capa": capa, "owner": "واحد HSE", "status": status
+                }).execute()
+                st.success("✅ گزارش با موفقیت ثبت شد!")
+                st.rerun()
+
+    st.subheader("📂 جدول جامع حوادث و شبه‌حوادث")
+    if not df_inc.empty:
+        st.dataframe(df_inc, use_container_width=True)
+        st.download_button("📥 دانلود اکسل حوادث (.xlsx)", to_excel_bytes(df_inc, "Incidents"), "hse_incidents.xlsx")
     else:
-        col_chart1, col_chart2 = st.columns(2)
-        with col_chart1:
-            st.subheader("📌 تفکیک بر اساس نوع رویداد")
-            st.bar_chart(filtered_df["نوع رویداد"].value_counts(), color="#f59e0b")
+        st.info("داده‌ای موجود نیست.")
 
-        with col_chart2:
-            st.subheader("🚦 وضعیت اقدامات اصلاحی (CAPA)")
-            st.bar_chart(filtered_df["وضعیت"].value_counts(), color="#10b981")
+# ============== تب ۳: مجوز کار (PTW / LOTO) ==============
+with tabs[2]:
+    st.subheader("📋 دفتر ثبت مجوزهای کار (PTW / LOTO) و جلسات TBM")
+    if not df_ptw.empty:
+        st.dataframe(df_ptw, use_container_width=True)
+        st.download_button("📥 دانلود اکسل مجوزهای کار (.xlsx)", to_excel_bytes(df_ptw, "PTW"), "hse_ptw.xlsx")
+    else:
+        st.info("هنوز مجوز کاری در دیتابیس ابری ثبت نشده است.")
 
-        col_chart3, col_chart4 = st.columns(2)
-        with col_chart3:
-            st.subheader("🚜 عملکرد و توزیع بر اساس پیمانکار / واحد")
-            st.bar_chart(filtered_df["پیمانکار / واحد"].value_counts(), color="#06b6d4")
+# ============== تب ۴: خاکریز، جاده معدنی و شب‌کاری ==============
+with tabs[3]:
+    st.subheader("🏔️ پایش خاکریزها (Berms)، جاده‌های معدنی و روشنایی شب")
+    if not df_mo.empty:
+        st.dataframe(df_mo, use_container_width=True)
+        st.download_button("📥 دانلود اکسل پایش معدن (.xlsx)", to_excel_bytes(df_mo, "MineOps"), "hse_mine_ops.xlsx")
+    else:
+        st.info("هنوز گزارش پایش میدانی ثبت نشده است.")
 
-        with col_chart4:
-            st.subheader("⚠️ توزیع سطح ریسک رویدادها")
-            st.bar_chart(filtered_df["سطح ریسک"].value_counts(), color="#ef4444")
+# ============== تب ۵: ارزیابی ریسک (Bow Tie) ==============
+with tabs[4]:
+    st.subheader("🎀 ماتریس ارزیابی ریسک فرآیندی به روش Bow Tie")
+    if not df_bt.empty:
+        st.dataframe(df_bt, use_container_width=True)
+        st.download_button("📥 دانلود اکسل Bow Tie (.xlsx)", to_excel_bytes(df_bt, "BowTie"), "hse_bowtie.xlsx")
+    else:
+        st.info("هنوز ارزیابی ریسکی ثبت نشده است.")
 
-# === تب ۲: فرم ثبت حادثه مستقیم در دیتابیس مرکزی ===
-with tab_add:
-    st.subheader("📝 ثبت حادثه، شبه‌حادثه یا شرایط ناایمن جدید در دیتابیس مرکزی")
-    st.caption("گزارش‌های ثبت‌شده در اینجا بلافاصله در Supabase ذخیره شده و در داشبورد HTML هم در دسترس خواهند بود.")
+# ============== تب ۶: طب کار ==============
+with tabs[5]:
+    st.subheader("🩺 پایش معاینات طب کار و عوامل زیان‌آور")
+    if not df_hl.empty:
+        st.dataframe(df_hl, use_container_width=True)
+        st.download_button("📥 دانلود اکسل طب کار (.xlsx)", to_excel_bytes(df_hl, "Health"), "hse_health.xlsx")
+    else:
+        st.info("هنوز پرونده طب کاری ثبت نشده است.")
 
-    with st.form("enterprise_incident_form", clear_on_submit=True):
-        f1, f2, f3 = st.columns(3)
-        with f1:
-            inc_date = st.date_input("تاریخ وقوع", value=date.today())
-            inc_type = st.selectbox(
-                "نوع رویداد",
-                ["شبه‌حادثه (Near-Miss)", "شرایط ناایمن", "عمل ناایمن", "حادثه تجهیزات", "حادثه انسانی"],
-            )
-        with f2:
-            inc_risk = st.selectbox("سطح ریسک", ["بالا", "متوسط", "پایین"], index=1)
-            inc_zone = st.text_input("بخش / پله استخراجی", placeholder="مثلاً: پله ۱۱۴۰ - رمپ خروجی")
-        with f3:
-            inc_unit = st.text_input("پیمانکار / واحد", placeholder="مثلاً: ناوگان دامپتراک کوماتسو")
-            inc_status = st.selectbox("وضعیت اقدام اصلاحی", ["در حال پیگیری", "انجام و تایید شده"])
+# ============== تب ۷: واکنش اضطراری و مانور ==============
+with tabs[6]:
+    st.subheader("🚒 سوابق مانورها و آمادگی واکنش اضطراری")
+    if not df_em.empty:
+        st.dataframe(df_em, use_container_width=True)
+        st.download_button("📥 دانلود اکسل مانورها (.xlsx)", to_excel_bytes(df_em, "Emergency"), "hse_emergency.xlsx")
+    else:
+        st.info("هنوز گزارش مانوری ثبت نشده است.")
 
-        inc_desc = st.text_area("شرح دقیق رویداد")
-        f4, f5, f6 = st.columns(3)
-        with f4:
-            inc_rca = st.text_input("علت ریشه‌ای (RCA)", placeholder="تحلیل ۵ چرا / علت سیستمی")
-        with f5:
-            inc_capa = st.text_input("اقدام اصلاحی (CAPA)", placeholder="اقدام پیشگیرانه ابلاغ‌شده")
-        with f6:
-            inc_owner = st.text_input("مسئول پیگیری", placeholder="نام واحد یا سرپرست")
-
-        submitted = st.form_submit_button("💾 ثبت زنده در دیتابیس مرکزی")
-        if submitted:
-            if not db_connected:
-                st.error("اتصال به دیتابیس برقرار نیست.")
-            elif not inc_desc.strip():
-                st.warning("لطفاً شرح رویداد را وارد کنید.")
-            else:
-                try:
-                    payload = {
-                        "event_date": inc_date.isoformat(),
-                        "event_type": inc_type,
-                        "risk_level": inc_risk,
-                        "zone": inc_zone or "ثبت نشده",
-                        "unit": inc_unit or "عمومی",
-                        "description": inc_desc,
-                        "rca": inc_rca or "در دست بررسی",
-                        "capa": inc_capa or "تعریف نشده",
-                        "owner": inc_owner or "واحد HSE",
-                        "status": inc_status,
-                    }
-                    supabase.table("hse_incidents").insert(payload).execute()
-                    st.success("✅ گزارش با موفقیت در دیتابیس ابری ذخیره شد!")
-                    st.rerun()
-                except Exception as e:
-                    st.error(f"خطا در ثبت اطلاعات: {e}")
-
-# === تب ۳: جدول جامع ===
-with tab_table:
-    st.subheader("🗂️ جدول جامع گزارش‌های زنده از Supabase")
-    st.dataframe(filtered_df, use_container_width=True, hide_index=True)
-
-    st.download_button(
-        label="📥 دانلود همین جدول به صورت اکسل (.xlsx)",
-        data=to_excel_bytes(filtered_df),
-        file_name=f"HSE_Filtered_{date.today().isoformat()}.xlsx",
-        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-    )
+# ============== تب ۸: دامپتراک کوماتسو و پیمانکاران ==============
+with tabs[7]:
+    st.subheader("🚜 ارزیابی فنی ناوگان دامپتراک کوماتسو و پیمانکاران")
+    if not df_con.empty:
+        st.dataframe(df_con, use_container_width=True)
+        st.download_button("📥 دانلود اکسل پیمانکاران (.xlsx)", to_excel_bytes(df_con, "Contractors"), "hse_contractors.xlsx")
+    else:
+        st.info("هنوز ارزیابی پیمانکار/ماشین‌آلاتی ثبت نشده است.")
