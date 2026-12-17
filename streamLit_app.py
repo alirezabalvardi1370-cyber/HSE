@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 from io import BytesIO
 from datetime import date
+from supabase import create_client, Client
 
 # ------------------ تنظیمات صفحه و استایل سازمانی RTL ------------------
 st.set_page_config(
@@ -19,7 +20,6 @@ st.markdown("""
         font-family: 'Vazirmatn', sans-serif !important;
     }
 
-    /* راست‌چین کردن فقط محتوای اصلی (بدون آسیب به منوی کناری و نمودارها) */
     .main .block-container {
         direction: rtl;
         text-align: right;
@@ -27,7 +27,6 @@ st.markdown("""
         padding-bottom: 2rem;
     }
 
-    /* هدر سازمانی */
     .hse-header {
         background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #b45309 100%);
         color: #f8fafc;
@@ -51,7 +50,6 @@ st.markdown("""
         line-height: 1.6;
     }
 
-    /* کارت‌های KPI */
     div[data-testid="metric-container"] {
         background: #ffffff;
         border: 1px solid #e2e8f0;
@@ -63,14 +61,12 @@ st.markdown("""
         text-align: right;
     }
 
-    /* دکمه‌ها */
     .stButton > button, .stDownloadButton > button {
         border-radius: 8px;
         font-weight: 700;
         width: 100%;
     }
 
-    /* اصلاح نمایش نوار کناری در موبایل */
     section[data-testid="stSidebar"] {
         direction: ltr;
     }
@@ -82,7 +78,6 @@ st.markdown("""
         text-align: right;
     }
 
-    /* جلوگیری از به‌هم‌ریختگی تب‌ها در موبایل */
     .stTabs [data-baseweb="tab-list"] {
         gap: 8px;
         overflow-x: auto;
@@ -94,116 +89,82 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ------------------ داده‌های پیش‌فرض اولیه ------------------
-def get_default_data():
-    return pd.DataFrame([
-        {
-            "تاریخ": "2026-12-10",
-            "نوع رویداد": "شبه‌حادثه (Near-Miss)",
-            "سطح ریسک": "بالا",
-            "بخش / پله": "پله ۱۱۲۰ - جبهه شمالی",
-            "پیمانکار / واحد": "ناوگان دامپتراک کوماتسو",
-            "شرح رویداد": "خروج جزئی چرخ عقب دامپتراک DT-08 از شانه جاده بر اثر دید کم شبانه",
-            "علت ریشه‌ای (RCA)": "خاموشی دو پروژکتور برج نوری رمپ خروجی",
-            "اقدام اصلاحی (CAPA)": "تعمیر فوری برج نوری و نصب چشم‌گربه‌ای در مسیر رمپ",
-            "مسئول پیگیری": "واحد برق و تاسیسات",
-            "وضعیت": "انجام و تایید شده",
-        },
-        {
-            "تاریخ": "2026-12-12",
-            "نوع رویداد": "شرایط ناایمن",
-            "سطح ریسک": "متوسط",
-            "بخش / پله": "رمپ سنگ‌شکن اولیه",
-            "پیمانکار / واحد": "پیمانکار استخراج و بارگیری",
-            "شرح رویداد": "ارتفاع خاکریز ایمنی (Berm) کمتر از استاندارد نصف قطر چرخ",
-            "علت ریشه‌ای (RCA)": "ریزش خاکریز بر اثر تردد و عدم ترمیم شیفت قبل",
-            "اقدام اصلاحی (CAPA)": "ترمیم خاکریز تا ارتفاع ۱.۹ متر با بلدوزر",
-            "مسئول پیگیری": "سرپرست عملیات معدن",
-            "وضعیت": "در حال پیگیری",
-        },
-        {
-            "تاریخ": "2026-12-14",
-            "نوع رویداد": "حادثه تجهیزات",
-            "سطح ریسک": "بالا",
-            "بخش / پله": "تعمیرگاه مرکزی",
-            "پیمانکار / واحد": "تعمیر و نگهداری ماشین‌آلات",
-            "شرح رویداد": "نشتی روغن هیدرولیک فشار قوی در جک بالابر دامپتراک DT-12",
-            "علت ریشه‌ای (RCA)": "فرسودگی شیلنگ در بازرسی پیش از حرکت",
-            "اقدام اصلاحی (CAPA)": "توقف دستگاه و تعویض کامل شیلنگ‌های معیوب",
-            "مسئول پیگیری": "واحد مکانیک سنگین",
-            "وضعیت": "در حال پیگیری",
-        },
-        {
-            "تاریخ": "2026-12-15",
-            "نوع رویداد": "عمل ناایمن",
-            "سطح ریسک": "متوسط",
-            "بخش / پله": "بلوک انفجاری ۳",
-            "پیمانکار / واحد": "واحد حفاری و آتشکاری",
-            "شرح رویداد": "ورود اپراتور لودر به حریم چال‌های خرج‌گذاری شده بدون هماهنگی",
-            "علت ریشه‌ای (RCA)": "نصب ناقص نوار خطر و پرچم‌های هشدار",
-            "اقدام اصلاحی (CAPA)": "فنس‌کشی رنگی بلوک آتشکاری و برگزاری TBM مجدد",
-            "مسئول پیگیری": "افسر ایمنی شیفت",
-            "وضعیت": "انجام و تایید شده",
-        },
-    ])
+# ------------------ اتصال به Supabase ------------------
+@st.cache_resource
+def init_supabase() -> Client:
+    url = st.secrets["SUPABASE_URL"]
+    key = st.secrets["SUPABASE_KEY"]
+    return create_client(url, key)
 
-if "hse_df" not in st.session_state:
-    st.session_state.hse_df = get_default_data()
+try:
+    supabase = init_supabase()
+    db_connected = True
+except Exception as e:
+    supabase = None
+    db_connected = False
+    st.error(f"خطا در اتصال به دیتابیس ابری Supabase: {e}")
+
+# نگاشت نام ستون‌های دیتابیس (انگلیسی) به فارسی
+COL_MAP = {
+    "id": "شناسه",
+    "event_date": "تاریخ",
+    "event_type": "نوع رویداد",
+    "risk_level": "سطح ریسک",
+    "zone": "بخش / پله",
+    "unit": "پیمانکار / واحد",
+    "description": "شرح رویداد",
+    "rca": "علت ریشه‌ای (RCA)",
+    "capa": "اقدام اصلاحی (CAPA)",
+    "owner": "مسئول پیگیری",
+    "status": "وضعیت",
+}
+
+def load_data_from_db():
+    if not db_connected:
+        return pd.DataFrame(columns=list(COL_MAP.values()))
+    try:
+        res = supabase.table("hse_incidents").select("*").order("id", desc=True).execute()
+        if res.data:
+            df = pd.DataFrame(res.data)
+            keep_cols = [c for c in COL_MAP.keys() if c in df.columns]
+            df = df[keep_cols].rename(columns=COL_MAP)
+            return df
+        return pd.DataFrame(columns=list(COL_MAP.values()))
+    except Exception as e:
+        st.warning(f"خطا در دریافت اطلاعات از دیتابیس: {e}")
+        return pd.DataFrame(columns=list(COL_MAP.values()))
 
 # ------------------ هدر اصلی ------------------
-st.markdown("""
+status_badge = "🟢 متصل به دیتابیس زنده" if db_connected else "🔴 آفلاین"
+st.markdown(f"""
 <div class="hse-header">
     <h1>🚜 مرکز فرماندهی و تحلیل هوشمند HSE معدن روباز سنگ آهن</h1>
-    <p>شرکت معدنی و صنعتی گهر پویش گام (معدن شماره ۲) | پایش اکسل، تحلیل ریسک، گزارش‌دهی مدیریتی و ثبت حوادث</p>
+    <p>شرکت معدنی و صنعتی گهر پویش گام (معدن شماره ۲) | {status_badge}</p>
 </div>
 """, unsafe_allow_html=True)
 
+# بارگذاری داده‌ها از Supabase
+df_all = load_data_from_db()
+
 # ------------------ نوار کناری (Sidebar) ------------------
 with st.sidebar:
-    st.markdown("### 📂 مدیریت فایل اکسل")
-    uploaded_file = st.file_uploader(
-        "بارگذاری فایل اکسل یا CSV گزارش‌های HSE",
-        type=["xlsx", "csv"],
-        help="فایل خود را بارگذاری کنید تا با داده‌های سامانه ترکیب یا جایگزین شود."
-    )
-
-    if uploaded_file is not None:
-        load_mode = st.radio(
-            "نحوه اعمال فایل:",
-            ["جایگزینی با داده‌های فعلی", "افزودن به انتهای داده‌های فعلی"]
-        )
-        if st.button("✅ اعمال فایل بارگذاری‌شده"):
-            try:
-                new_df = (
-                    pd.read_csv(uploaded_file)
-                    if uploaded_file.name.endswith(".csv")
-                    else pd.read_excel(uploaded_file)
-                )
-                if load_mode == "جایگزینی با داده‌های فعلی":
-                    st.session_state.hse_df = new_df
-                else:
-                    st.session_state.hse_df = pd.concat(
-                        [st.session_state.hse_df, new_df], ignore_index=True
-                    )
-                st.success(f"فایل «{uploaded_file.name}» با {len(new_df)} ردیف اعمال شد.")
-            except Exception as e:
-                st.error(f"خطا در خواندن فایل: {e}")
+    st.markdown("### 🔄 همگام‌سازی زنده")
+    if st.button("🔄 دریافت آخرین داده‌ها از دیتابیس"):
+        st.cache_data.clear()
+        st.rerun()
 
     st.divider()
     st.markdown("### 🔍 فیلترهای تحلیلی")
-    df_all = st.session_state.hse_df
-
-    type_options = sorted(df_all["نوع رویداد"].dropna().unique().tolist()) if "نوع رویداد" in df_all.columns else []
+    type_options = sorted(df_all["نوع رویداد"].dropna().unique().tolist()) if "نوع رویداد" in df_all.columns and not df_all.empty else []
     selected_types = st.multiselect("نوع رویداد:", type_options, default=type_options)
 
-    status_options = sorted(df_all["وضعیت"].dropna().unique().tolist()) if "وضعیت" in df_all.columns else []
+    status_options = sorted(df_all["وضعیت"].dropna().unique().tolist()) if "وضعیت" in df_all.columns and not df_all.empty else []
     selected_status = st.multiselect("وضعیت اقدام اصلاحی:", status_options, default=status_options)
 
-    unit_options = sorted(df_all["پیمانکار / واحد"].dropna().unique().tolist()) if "پیمانکار / واحد" in df_all.columns else []
+    unit_options = sorted(df_all["پیمانکار / واحد"].dropna().unique().tolist()) if "پیمانکار / واحد" in df_all.columns and not df_all.empty else []
     selected_units = st.multiselect("پیمانکار / واحد:", unit_options, default=unit_options)
 
     st.divider()
-    # تابع تولید خروجی اکسل
     def to_excel_bytes(dataframe):
         output = BytesIO()
         with pd.ExcelWriter(output, engine="openpyxl") as writer:
@@ -211,34 +172,35 @@ with st.sidebar:
         return output.getvalue()
 
     st.download_button(
-        label="📥 دانلود فایل اکسل به‌روزشده (.xlsx)",
-        data=to_excel_bytes(st.session_state.hse_df),
-        file_name=f"HSE_Mining_Report_{date.today().isoformat()}.xlsx",
+        label="📥 دانلود گزارش کامل اکسل (.xlsx)",
+        data=to_excel_bytes(df_all),
+        file_name=f"HSE_Mining_Cloud_{date.today().isoformat()}.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     )
 
 # اعمال فیلترها
 filtered_df = df_all.copy()
-if "نوع رویداد" in filtered_df.columns and selected_types:
-    filtered_df = filtered_df[filtered_df["نوع رویداد"].isin(selected_types)]
-if "وضعیت" in filtered_df.columns and selected_status:
-    filtered_df = filtered_df[filtered_df["وضعیت"].isin(selected_status)]
-if "پیمانکار / واحد" in filtered_df.columns and selected_units:
-    filtered_df = filtered_df[filtered_df["پیمانکار / واحد"].isin(selected_units)]
+if not filtered_df.empty:
+    if "نوع رویداد" in filtered_df.columns and selected_types:
+        filtered_df = filtered_df[filtered_df["نوع رویداد"].isin(selected_types)]
+    if "وضعیت" in filtered_df.columns and selected_status:
+        filtered_df = filtered_df[filtered_df["وضعیت"].isin(selected_status)]
+    if "پیمانکار / واحد" in filtered_df.columns and selected_units:
+        filtered_df = filtered_df[filtered_df["پیمانکار / واحد"].isin(selected_units)]
 
 # ------------------ تب‌های اصلی نرم‌افزار ------------------
 tab_dash, tab_add, tab_table = st.tabs([
     "📊 داشبورد تحلیلی و KPI",
     "➕ ثبت حادثه / شبه‌حادثه جدید",
-    "🗂️ جدول جامع، ویرایش و خروجی",
+    "🗂️ جدول جامع و خروجی",
 ])
 
 # === تب ۱: داشبورد تحلیلی ===
 with tab_dash:
     total_events = len(filtered_df)
-    open_events = len(filtered_df[filtered_df["وضعیت"] == "در حال پیگیری"]) if "وضعیت" in filtered_df.columns else 0
-    closed_events = len(filtered_df[filtered_df["وضعیت"] == "انجام و تایید شده"]) if "وضعیت" in filtered_df.columns else 0
-    high_risk = len(filtered_df[filtered_df["سطح ریسک"] == "بالا"]) if "سطح ریسک" in filtered_df.columns else 0
+    open_events = len(filtered_df[filtered_df["وضعیت"] == "در حال پیگیری"]) if "وضعیت" in filtered_df.columns and not filtered_df.empty else 0
+    closed_events = len(filtered_df[filtered_df["وضعیت"] == "انجام و تایید شده"]) if "وضعیت" in filtered_df.columns and not filtered_df.empty else 0
+    high_risk = len(filtered_df[filtered_df["سطح ریسک"] == "بالا"]) if "سطح ریسک" in filtered_df.columns and not filtered_df.empty else 0
     capa_rate = round((closed_events / total_events) * 100) if total_events > 0 else 0
 
     c1, c2, c3, c4 = st.columns(4)
@@ -249,40 +211,31 @@ with tab_dash:
 
     st.markdown("---")
 
-    col_chart1, col_chart2 = st.columns(2)
-    with col_chart1:
-        st.subheader("📌 تفکیک بر اساس نوع رویداد")
-        if "نوع رویداد" in filtered_df.columns and not filtered_df.empty:
+    if filtered_df.empty:
+        st.info("هنوز هیچ گزارشی در دیتابیس ابری ثبت نشده است. از تب «ثبت حادثه جدید» اولین گزارش را اضافه کنید تا هم در اینجا و هم در نسخه HTML نمایش داده شود.")
+    else:
+        col_chart1, col_chart2 = st.columns(2)
+        with col_chart1:
+            st.subheader("📌 تفکیک بر اساس نوع رویداد")
             st.bar_chart(filtered_df["نوع رویداد"].value_counts(), color="#f59e0b")
-        else:
-            st.info("داده‌ای برای نمایش وجود ندارد.")
 
-    with col_chart2:
-        st.subheader("🚦 وضعیت اقدامات اصلاحی (CAPA)")
-        if "وضعیت" in filtered_df.columns and not filtered_df.empty:
+        with col_chart2:
+            st.subheader("🚦 وضعیت اقدامات اصلاحی (CAPA)")
             st.bar_chart(filtered_df["وضعیت"].value_counts(), color="#10b981")
-        else:
-            st.info("داده‌ای برای نمایش وجود ندارد.")
 
-    col_chart3, col_chart4 = st.columns(2)
-    with col_chart3:
-        st.subheader("🚜 عملکرد و توزیع بر اساس پیمانکار / واحد")
-        if "پیمانکار / واحد" in filtered_df.columns and not filtered_df.empty:
+        col_chart3, col_chart4 = st.columns(2)
+        with col_chart3:
+            st.subheader("🚜 عملکرد و توزیع بر اساس پیمانکار / واحد")
             st.bar_chart(filtered_df["پیمانکار / واحد"].value_counts(), color="#06b6d4")
-        else:
-            st.info("داده‌ای برای نمایش وجود ندارد.")
 
-    with col_chart4:
-        st.subheader("⚠️ توزیع سطح ریسک رویدادها")
-        if "سطح ریسک" in filtered_df.columns and not filtered_df.empty:
+        with col_chart4:
+            st.subheader("⚠️ توزیع سطح ریسک رویدادها")
             st.bar_chart(filtered_df["سطح ریسک"].value_counts(), color="#ef4444")
-        else:
-            st.info("داده‌ای برای نمایش وجود ندارد.")
 
-# === تب ۲: فرم تعاملی ثبت حادثه جدید ===
+# === تب ۲: فرم ثبت حادثه مستقیم در دیتابیس مرکزی ===
 with tab_add:
-    st.subheader("📝 ثبت حادثه، شبه‌حادثه یا شرایط ناایمن جدید")
-    st.caption("با ثبت هر گزارش، ردیف جدید بلافاصله به جدول، نمودارها و فایل اکسل قابل دانلود اضافه می‌شود.")
+    st.subheader("📝 ثبت حادثه، شبه‌حادثه یا شرایط ناایمن جدید در دیتابیس مرکزی")
+    st.caption("گزارش‌های ثبت‌شده در اینجا بلافاصله در Supabase ذخیره شده و در داشبورد HTML هم در دسترس خواهند بود.")
 
     with st.form("enterprise_incident_form", clear_on_submit=True):
         f1, f2, f3 = st.columns(3)
@@ -308,50 +261,40 @@ with tab_add:
         with f6:
             inc_owner = st.text_input("مسئول پیگیری", placeholder="نام واحد یا سرپرست")
 
-        submitted = st.form_submit_button("💾 ثبت در سامانه و به‌روزرسانی اکسل")
+        submitted = st.form_submit_button("💾 ثبت زنده در دیتابیس مرکزی")
         if submitted:
-            if not inc_desc.strip():
+            if not db_connected:
+                st.error("اتصال به دیتابیس برقرار نیست.")
+            elif not inc_desc.strip():
                 st.warning("لطفاً شرح رویداد را وارد کنید.")
             else:
-                new_row = pd.DataFrame([{
-                    "تاریخ": inc_date.isoformat(),
-                    "نوع رویداد": inc_type,
-                    "سطح ریسک": inc_risk,
-                    "بخش / پله": inc_zone or "ثبت نشده",
-                    "پیمانکار / واحد": inc_unit or "عمومی",
-                    "شرح رویداد": inc_desc,
-                    "علت ریشه‌ای (RCA)": inc_rca or "در دست بررسی",
-                    "اقدام اصلاحی (CAPA)": inc_capa or "تعریف نشده",
-                    "مسئول پیگیری": inc_owner or "واحد HSE",
-                    "وضعیت": inc_status,
-                }])
-                st.session_state.hse_df = pd.concat(
-                    [new_row, st.session_state.hse_df], ignore_index=True
-                )
-                st.success("✅ گزارش جدید با موفقیت ثبت شد! می‌توانید از منوی کناری اکسل به‌روزشده را دانلود کنید.")
-                st.rerun()
+                try:
+                    payload = {
+                        "event_date": inc_date.isoformat(),
+                        "event_type": inc_type,
+                        "risk_level": inc_risk,
+                        "zone": inc_zone or "ثبت نشده",
+                        "unit": inc_unit or "عمومی",
+                        "description": inc_desc,
+                        "rca": inc_rca or "در دست بررسی",
+                        "capa": inc_capa or "تعریف نشده",
+                        "owner": inc_owner or "واحد HSE",
+                        "status": inc_status,
+                    }
+                    supabase.table("hse_incidents").insert(payload).execute()
+                    st.success("✅ گزارش با موفقیت در دیتابیس ابری ذخیره شد!")
+                    st.rerun()
+                except Exception as e:
+                    st.error(f"خطا در ثبت اطلاعات: {e}")
 
-# === تب ۳: جدول جامع و ویرایش ===
+# === تب ۳: جدول جامع ===
 with tab_table:
-    st.subheader("🗂️ جدول جامع و قابل ویرایش گزارش‌های HSE")
-    st.caption("می‌توانید مقادیر هر سلول (مثلاً تغییر وضعیت از «در حال پیگیری» به «انجام و تایید شده») را مستقیم ویرایش کنید.")
+    st.subheader("🗂️ جدول جامع گزارش‌های زنده از Supabase")
+    st.dataframe(filtered_df, use_container_width=True, hide_index=True)
 
-    edited_df = st.data_editor(
-        filtered_df,
-        use_container_width=True,
-        num_rows="dynamic",
-        key="hse_data_editor",
+    st.download_button(
+        label="📥 دانلود همین جدول به صورت اکسل (.xlsx)",
+        data=to_excel_bytes(filtered_df),
+        file_name=f"HSE_Filtered_{date.today().isoformat()}.xlsx",
+        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     )
-
-    col_save, col_dl = st.columns(2)
-    with col_save:
-        if st.button("💾 ذخیره تغییرات ویرایش‌شده جدول"):
-            st.session_state.hse_df = edited_df.copy()
-            st.success("تغییرات جدول ذخیره شد.")
-    with col_dl:
-        st.download_button(
-            label="📥 دانلود همین جدول به صورت اکسل (.xlsx)",
-            data=to_excel_bytes(edited_df),
-            file_name=f"HSE_Filtered_{date.today().isoformat()}.xlsx",
-            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        )
