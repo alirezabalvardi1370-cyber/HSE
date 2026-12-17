@@ -129,7 +129,8 @@ with tabs[0]:
     with c1:
         st.subheader("🎯 توزیع نوع حوادث و شبه‌حوادث")
         if not df_inc.empty and "event_type" in df_inc.columns:
-            fig = px.pie(df_inc, names="event_type", hole=0.45, color_discrete_sequence=px.colors.sequential.Amber)
+        fig = px.pie(df_inc, names="event_type", hole=0.45, color_discrete_sequence=["#f59e0b", "#d97706", "#fbbf24", "#10b981", "#06b6d4"])
+
             st.plotly_chart(fig, use_container_width=True)
         else:
             st.info("هنوز گزارشی در جدول حوادث ثبت نشده است.")
