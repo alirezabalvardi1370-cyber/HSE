@@ -8,7 +8,7 @@ st.set_page_config(
     page_title="سامانه تحلیلی HSE معدن روباز سنگ آهن",
     page_icon="🚜",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 st.markdown("""
@@ -17,12 +17,13 @@ st.markdown("""
 
     html, body, [class*="css"] {
         font-family: 'Vazirmatn', sans-serif !important;
-        direction: rtl;
-        text-align: right;
     }
 
+    /* راست‌چین کردن فقط محتوای اصلی (بدون آسیب به منوی کناری و نمودارها) */
     .main .block-container {
-        padding-top: 1.5rem;
+        direction: rtl;
+        text-align: right;
+        padding-top: 1.2rem;
         padding-bottom: 2rem;
     }
 
@@ -30,22 +31,24 @@ st.markdown("""
     .hse-header {
         background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #b45309 100%);
         color: #f8fafc;
-        padding: 1.4rem 1.8rem;
+        padding: 1.3rem 1.5rem;
         border-radius: 14px;
         border-right: 6px solid #f59e0b;
-        margin-bottom: 1.5rem;
+        margin-bottom: 1.2rem;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
     }
     .hse-header h1 {
         color: #ffffff;
-        font-size: 1.55rem;
+        font-size: 1.35rem;
         margin: 0 0 0.35rem 0;
         font-weight: 800;
+        line-height: 1.6;
     }
     .hse-header p {
         color: #e2e8f0;
-        font-size: 0.9rem;
+        font-size: 0.85rem;
         margin: 0;
+        line-height: 1.6;
     }
 
     /* کارت‌های KPI */
@@ -57,6 +60,7 @@ st.markdown("""
         border-radius: 10px;
         box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
         direction: rtl;
+        text-align: right;
     }
 
     /* دکمه‌ها */
@@ -65,9 +69,27 @@ st.markdown("""
         font-weight: 700;
         width: 100%;
     }
-    div[data-testid="stSidebar"] {
+
+    /* اصلاح نمایش نوار کناری در موبایل */
+    section[data-testid="stSidebar"] {
+        direction: ltr;
+    }
+    section[data-testid="stSidebar"] .stMarkdown,
+    section[data-testid="stSidebar"] label,
+    section[data-testid="stSidebar"] .stRadio,
+    section[data-testid="stSidebar"] .stMultiSelect {
         direction: rtl;
         text-align: right;
+    }
+
+    /* جلوگیری از به‌هم‌ریختگی تب‌ها در موبایل */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 8px;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+    }
+    .stTabs [data-baseweb="tab"] {
+        white-space: nowrap;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -306,7 +328,7 @@ with tab_add:
                 st.session_state.hse_df = pd.concat(
                     [new_row, st.session_state.hse_df], ignore_index=True
                 )
-                st.success("✅ گزارش جدید با موفقیت ثبت شد! می‌توانید از منوی سمت راست اکسل به‌روزشده را دانلود کنید.")
+                st.success("✅ گزارش جدید با موفقیت ثبت شد! می‌توانید از منوی کناری اکسل به‌روزشده را دانلود کنید.")
                 st.rerun()
 
 # === تب ۳: جدول جامع و ویرایش ===
