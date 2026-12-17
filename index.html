@@ -380,7 +380,7 @@
                 <span class="cloud-badge" id="cloud-sync-badge">🟢 متصل به Supabase</span>
             </div>
             <div class="toolbar-actions">
-                <button class="btn btn-primary" onclick="syncIncidentsFromCloud()">🔄 همگام‌سازی ابری</button>
+                <button class="btn btn-primary" onclick="syncAllFromCloud()">🔄 همگام‌سازی ابری</button>
                 <button class="btn btn-mining" onclick="cycleTheme()">🎨 تغییر تم</button>
                 <button class="btn" onclick="exportToCSV()">📥 خروجی اکسل</button>
                 <button class="btn" onclick="backupJSON()">💾 بکاپ</button>
@@ -461,7 +461,7 @@
             <!-- 3. OPEN-PIT MINE OPERATIONS -->
             <section id="mine-ops" class="module-section">
                 <div class="panel">
-                    <div class="panel-header"><span class="panel-title">🏔️ پایش جاده‌های معدنی (Haul Roads)، خاکریزها (Berms) و روشنایی شب</span></div>
+                    <div class="panel-header"><span class="panel-title">🏔️ پایش جاده‌های معدنی (Haul Roads)، خاکریزها (Berms) و روشنایی شب (متصل به Supabase)</span></div>
                     <form onsubmit="addMineOp(event)">
                         <div class="form-grid">
                             <div class="form-group">
@@ -490,7 +490,7 @@
                                 </select>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary">➕ ثبت پایش میدانی معدن</button>
+                        <button type="submit" class="btn btn-primary">➕ ثبت زنده پایش میدانی معدن</button>
                     </form>
                 </div>
                 <div class="panel">
@@ -507,7 +507,7 @@
             <!-- 4. BOW TIE RISK ASSESSMENT -->
             <section id="bowtie" class="module-section">
                 <div class="panel">
-                    <div class="panel-header"><span class="panel-title">🎀 ثبت ارزیابی ریسک شغلی و فرآیندی به روش Bow Tie</span></div>
+                    <div class="panel-header"><span class="panel-title">🎀 ثبت ارزیابی ریسک شغلی و فرآیندی به روش Bow Tie (متصل به Supabase)</span></div>
                     <form onsubmit="addBowTie(event)">
                         <div class="form-grid">
                             <div class="form-group"><label>شغل / فرآیند معدنی</label><input type="text" id="bt-job" class="form-control" placeholder="مثلاً: اپراتور دامپتراک کوماتسو / آتشکاری" required></div>
@@ -523,7 +523,7 @@
                                 </select>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary">➕ ثبت در ماتریس Bow Tie</button>
+                        <button type="submit" class="btn btn-primary">➕ ثبت زنده در ماتریس Bow Tie</button>
                     </form>
                 </div>
                 <div class="panel">
@@ -540,7 +540,7 @@
             <!-- 5. PTW & TBM -->
             <section id="ptw" class="module-section">
                 <div class="panel">
-                    <div class="panel-header"><span class="panel-title">📋 صدور مجوز کار (PTW / LOTO) و ثبت جلسه ایمنی پیش از کار (TBM)</span></div>
+                    <div class="panel-header"><span class="panel-title">📋 صدور مجوز کار (PTW / LOTO) و ثبت جلسه ایمنی پیش از کار (TBM) (متصل به Supabase)</span></div>
                     <form onsubmit="addPTW(event)">
                         <div class="form-grid">
                             <div class="form-group"><label>شماره مجوز</label><input type="text" id="ptw-num" class="form-control" placeholder="PTW-1405-12" required></div>
@@ -561,7 +561,7 @@
                                 <select id="ptw-status" class="form-control"><option value="فعال">فعال</option><option value="بسته شده">بسته شده</option></select>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary">➕ ثبت مجوز و TBM</button>
+                        <button type="submit" class="btn btn-primary">➕ ثبت زنده مجوز و TBM</button>
                     </form>
                 </div>
                 <div class="panel">
@@ -616,7 +616,7 @@
             <!-- 7. OCCUPATIONAL HEALTH -->
             <section id="health" class="module-section">
                 <div class="panel">
-                    <div class="panel-header"><span class="panel-title">🩺 پایش معاینات طب کار و مواجهه شغلی (گردوغبار سیلیس، صدا، ارتعاش)</span></div>
+                    <div class="panel-header"><span class="panel-title">🩺 پایش معاینات طب کار و مواجهه شغلی (گردوغبار سیلیس، صدا، ارتعاش) (متصل به Supabase)</span></div>
                     <form onsubmit="addHealth(event)">
                         <div class="form-grid">
                             <div class="form-group"><label>نام پرسنل / واحد شغلی</label><input type="text" id="hl-name" class="form-control" placeholder="مثلاً: واحد حفاری و آتشکاری (۱۲ نفر)" required></div>
@@ -635,7 +635,7 @@
                                 <select id="hl-status" class="form-control"><option value="بلامانع">بلامانع</option><option value="مشروط / نیازمند پیگیری">مشروط / نیازمند پیگیری</option></select>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary">➕ ثبت پرونده طب کار</button>
+                        <button type="submit" class="btn btn-primary">➕ ثبت زنده پرونده طب کار</button>
                     </form>
                 </div>
                 <div class="panel">
@@ -652,7 +652,7 @@
             <!-- 8. EMERGENCY & DRILLS -->
             <section id="emergency" class="module-section">
                 <div class="panel">
-                    <div class="panel-header"><span class="panel-title">🚒 مدیریت واکنش اضطراری، مانورها و تجهیزات اطفاء و نجات</span></div>
+                    <div class="panel-header"><span class="panel-title">🚒 مدیریت واکنش اضطراری، مانورها و تجهیزات اطفاء و نجات (متصل به Supabase)</span></div>
                     <form onsubmit="addEmergency(event)">
                         <div class="form-grid">
                             <div class="form-group"><label>عنوان مانور / تیم عملیاتی</label><input type="text" id="em-title" class="form-control" placeholder="مثلاً: مانور واژگونی دامپتراک و حریق موتور" required></div>
@@ -663,7 +663,7 @@
                                 <select id="em-status" class="form-control"><option value="آماده عملیاتی">آماده عملیاتی</option><option value="نیازمند بازآموزی">نیازمند بازآموزی</option></select>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary">➕ ثبت گزارش مانور و آمادگی</button>
+                        <button type="submit" class="btn btn-primary">➕ ثبت زنده گزارش مانور و آمادگی</button>
                     </form>
                 </div>
                 <div class="panel">
@@ -680,7 +680,7 @@
             <!-- 9. CONTRACTORS & MACHINERY -->
             <section id="contractors" class="module-section">
                 <div class="panel">
-                    <div class="panel-header"><span class="panel-title">🚜 بازرسی فنی ناوگان دامپتراک کوماتسو، ماشین‌آلات و پیمانکاران</span></div>
+                    <div class="panel-header"><span class="panel-title">🚜 بازرسی فنی ناوگان دامپتراک کوماتسو، ماشین‌آلات و پیمانکاران (متصل به Supabase)</span></div>
                     <form onsubmit="addContractor(event)">
                         <div class="form-grid">
                             <div class="form-group"><label>نام پیمانکار / کد ماشین</label><input type="text" id="con-name" class="form-control" placeholder="دامپتراک کوماتسو HD785 - DT-105" required></div>
@@ -695,7 +695,7 @@
                             <div class="form-group"><label>امتیاز انطباق (از ۱۰۰)</label><input type="number" id="con-score" class="form-control" min="0" max="100" value="90" required></div>
                             <div class="form-group"><label>نواقص و توضیحات</label><input type="text" id="con-note" class="form-control" placeholder="تایید ترمز، بوق دنده عقب، چراغ گردان و کپسول" required></div>
                         </div>
-                        <button type="submit" class="btn btn-primary">➕ ثبت ارزیابی</button>
+                        <button type="submit" class="btn btn-primary">➕ ثبت زنده ارزیابی</button>
                     </form>
                 </div>
                 <div class="panel">
@@ -795,7 +795,7 @@
     </div>
 
     <script>
-        // ================= تنظیمات اتصال زنده به Supabase =================
+        // ================= تنظیمات اتصال زنده همه ماژول‌ها به Supabase =================
         const SUPABASE_URL = 'https://kymqhixelmknhpzffkdh.supabase.co';
         const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt5bXFoaXhlbG1rbmhwemZma2RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0OTcwODIsImV4cCI6MjExMzA3MzA4Mn0.rMoFgYQcXKHaj-zOjlRu-kH7T28YJqQxkumt5xBakFA';
 
@@ -808,67 +808,105 @@
             console.warn('Supabase init warning:', e);
         }
 
-        async function saveIncidentToCloud(incident) {
-            if (!hseDb) {
-                console.warn('کتابخانه Supabase بارگذاری نشده است.');
-                return { success: false, error: 'کتابخانه Supabase بارگذاری نشده' };
-            }
+        // تابع کمکی ذخیره در هر جدول Supabase
+        async function insertToCloud(tableName, payload) {
+            if (!hseDb) return { success: false, error: 'کتابخانه Supabase بارگذاری نشده' };
             try {
-                const { data, error } = await hseDb
-                    .from('hse_incidents')
-                    .insert([{
-                        event_date: incident.date || new Date().toISOString().split('T')[0],
-                        event_type: incident.type || 'شبه‌حادثه (Near-Miss)',
-                        risk_level: incident.risk || 'متوسط',
-                        zone: incident.zone || 'ثبت نشده',
-                        unit: incident.unit || 'عمومی',
-                        description: incident.desc || '',
-                        rca: incident.rca || 'در دست بررسی',
-                        capa: incident.capa || 'تعریف نشده',
-                        owner: incident.owner || 'واحد HSE',
-                        status: incident.status || 'در حال پیگیری'
-                    }])
-                    .select();
-
+                const { data, error } = await hseDb.from(tableName).insert([payload]).select();
                 if (error) throw error;
-                console.log('✅ گزارش با موفقیت در Supabase ذخیره شد:', data);
+                console.log(`✅ ذخیره شد در ${tableName}:`, data);
                 return { success: true, data };
             } catch (err) {
-                console.error('❌ خطا در ذخیره گزارش ابری:', err.message);
+                console.error(`❌ خطا در ذخیره ${tableName}:`, err.message);
                 return { success: false, error: err.message };
             }
         }
 
-        async function syncIncidentsFromCloud() {
+        // تابع اصلی همگام‌سازی زنده همه ۷ جدول از Supabase
+        async function syncAllFromCloud() {
             const badge = document.getElementById('cloud-sync-badge');
             if (!hseDb) {
                 if (badge) badge.innerText = '🟠 خطا در بارگذاری کتابخانه';
                 return;
             }
             try {
-                if (badge) badge.innerText = '⏳ در حال همگام‌سازی...';
-                const { data, error } = await hseDb
-                    .from('hse_incidents')
-                    .select('*')
-                    .order('id', { ascending: false });
+                if (badge) badge.innerText = '⏳ در حال همگام‌سازی همه ماژول‌ها...';
 
-                if (error) throw error;
-                if (data && data.length > 0) {
-                    db.incidents = data.map(item => ({
-                        type: item.event_type || 'شبه‌حادثه (Near-Miss)',
-                        desc: item.description || '',
-                        rca: item.rca || '',
-                        capa: item.capa || '',
-                        status: item.status || 'در حال پیگیری'
+                const [incRes, moRes, btRes, ptwRes, hlRes, emRes, conRes] = await Promise.all([
+                    hseDb.from('hse_incidents').select('*').order('id', { ascending: false }),
+                    hseDb.from('hse_mine_ops').select('*').order('id', { ascending: false }),
+                    hseDb.from('hse_bowtie').select('*').order('id', { ascending: false }),
+                    hseDb.from('hse_ptw').select('*').order('id', { ascending: false }),
+                    hseDb.from('hse_health').select('*').order('id', { ascending: false }),
+                    hseDb.from('hse_emergency').select('*').order('id', { ascending: false }),
+                    hseDb.from('hse_contractors').select('*').order('id', { ascending: false })
+                ]);
+
+                let totalSynced = 0;
+                if (incRes.data && incRes.data.length > 0) {
+                    db.incidents = incRes.data.map(item => ({
+                        type: item.event_type || '', desc: item.description || '',
+                        rca: item.rca || '', capa: item.capa || '', status: item.status || 'در حال پیگیری'
                     }));
-                    saveDB();
+                    totalSynced += incRes.data.length;
                 }
-                if (badge) badge.innerText = `🟢 همگام با Supabase (${data.length})`;
+                if (moRes.data && moRes.data.length > 0) {
+                    db.mineOps = moRes.data.map(item => ({
+                        zone: item.zone || '', type: item.op_type || '',
+                        desc: item.description || '', status: item.status || 'ایمن و مطابق استاندارد'
+                    }));
+                    totalSynced += moRes.data.length;
+                }
+                if (btRes.data && btRes.data.length > 0) {
+                    db.bowtie = btRes.data.map(item => ({
+                        job: item.job || '', event: item.top_event || '',
+                        prev: item.preventive || '', mit: item.mitigative || '', level: item.risk_level || 'متوسط'
+                    }));
+                    totalSynced += btRes.data.length;
+                }
+                if (ptwRes.data && ptwRes.data.length > 0) {
+                    db.ptw = ptwRes.data.map(item => ({
+                        num: item.ptw_num || '', type: item.ptw_type || '',
+                        loc: item.location || '', tbm: item.tbm || '', status: item.status || 'فعال'
+                    }));
+                    totalSynced += ptwRes.data.length;
+                }
+                if (hlRes.data && hlRes.data.length > 0) {
+                    db.health = hlRes.data.map(item => ({
+                        name: item.person_name || '', factor: item.factor || '',
+                        result: item.result || '', status: item.status || 'بلامانع'
+                    }));
+                    totalSynced += hlRes.data.length;
+                }
+                if (emRes.data && emRes.data.length > 0) {
+                    db.emergency = emRes.data.map(item => ({
+                        title: item.title || '', time: item.response_time || 4,
+                        notes: item.notes || '', status: item.status || 'آماده عملیاتی'
+                    }));
+                    totalSynced += emRes.data.length;
+                }
+                if (conRes.data && conRes.data.length > 0) {
+                    db.contractors = conRes.data.map(item => ({
+                        name: item.name || '', area: item.area || '',
+                        score: item.score || 0, note: item.note || ''
+                    }));
+                    totalSynced += conRes.data.length;
+                }
+
+                saveDB();
+                if (badge) badge.innerText = `🟢 کل سامانه همگام (${totalSynced} رکورد)`;
             } catch (err) {
-                console.error('❌ خطا در دریافت داده‌ها:', err.message);
+                console.error('❌ خطا در همگام‌سازی:', err.message);
                 if (badge) badge.innerText = '🔴 خطا در اتصال ابری';
             }
         }
+
+        const saveIncidentToCloud = (inc) => insertToCloud('hse_incidents', {
+            event_date: new Date().toISOString().split('T')[0],
+            event_type: inc.type, risk_level: 'متوسط', zone: 'ثبت نشده',
+            unit: 'عمومی', description: inc.desc, rca: inc.rca,
+            capa: inc.capa, owner: 'واحد HSE', status: inc.status
+        });
         // =================================================================
 
         const builtInPitSvg = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b192c'/%3E%3Cstop offset='55%25' stop-color='%231e3a5f'/%3E%3Cstop offset='100%25' stop-color='%23b45309'/%3E%3C/linearGradient%3E%3ClinearGradient id='ore1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23451a03'/%3E%3Cstop offset='100%25' stop-color='%2378350f'/%3E%3C/linearGradient%3E%3ClinearGradient id='ore2' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%2329150b'/%3E%3Cstop offset='100%25' stop-color='%235c260c'/%3E%3C/linearGradient%3E%3ClinearGradient id='komatsu' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fbbf24'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23sky)'/%3E%3Cpolygon points='0,360 420,330 880,410 1350,340 1600,370 1600,900 0,900' fill='%233b1708'/%3E%3Cpolygon points='0,440 350,415 790,495 1240,425 1600,455 1600,900 0,900' fill='url(%23ore1)'/%3E%3Cpolygon points='0,530 480,510 960,585 1420,515 1600,535 1600,900 0,900' fill='url(%23ore2)'/%3E%3Cpolygon points='0,625 560,605 1120,665 1600,610 1600,900 0,900' fill='%231c0d06'/%3E%3Cpolygon points='0,720 1600,675 1600,900 0,900' fill='%231e293b'/%3E%3Cpolyline points='0,720 1600,675' stroke='%2392400e' stroke-width='14' fill='none'/%3E%3Cpolyline points='0,715 1600,670' stroke='%23f59e0b' stroke-width='3' stroke-dasharray='28,22' fill='none'/%3E%3Cg transform='translate(940, 465) scale(1.18)'%3E%3Cpolygon points='85,55 165,15 310,20 355,60' fill='%23475569'/%3E%3Cpolygon points='115,48 185,12 290,18 330,52' fill='%2364748b'/%3E%3Cpolygon points='10,45 95,45 360,58 345,148 75,148' fill='url(%23komatsu)' stroke='%2378350f' stroke-width='3'/%3E%3Cline x1='130' y1='50' x2='120' y2='146' stroke='%23b45309' stroke-width='5'/%3E%3Cline x1='200' y1='53' x2='190' y2='146' stroke='%23b45309' stroke-width='5'/%3E%3Cline x1='270' y1='56' x2='260' y2='146' stroke='%23b45309' stroke-width='5'/%3E%3Crect x='35' y='62' width='58' height='55' rx='5' fill='%23fbbf24' stroke='%2378350f' stroke-width='3'/%3E%3Crect x='42' y='70' width='36' height='28' rx='3' fill='%230f172a'/%3E%3Crect x='25' y='118' width='68' height='55' rx='4' fill='%231e293b' stroke='%23f59e0b' stroke-width='3'/%3E%3Cline x1='35' y1='126' x2='35' y2='165' stroke='%2394a3b8' stroke-width='3'/%3E%3Cline x1='48' y1='126' x2='48' y2='165' stroke='%2394a3b8' stroke-width='3'/%3E%3Cline x1='61' y1='126' x2='61' y2='165' stroke='%2394a3b8' stroke-width='3'/%3E%3Crect x='60' y='152' width='265' height='26' fill='%230f172a'/%3E%3Ccircle cx='115' cy='182' r='54' fill='%23090d16' stroke='%23334155' stroke-width='6'/%3E%3Ccircle cx='115' cy='182' r='26' fill='%23f59e0b'/%3E%3Ccircle cx='115' cy='182' r='12' fill='%231e293b'/%3E%3Ccircle cx='285' cy='182' r='54' fill='%23090d16' stroke='%23334155' stroke-width='6'/%3E%3Ccircle cx='285' cy='182' r='26' fill='%23f59e0b'/%3E%3Ccircle cx='285' cy='182' r='12' fill='%231e293b'/%3E%3Ccircle cx='55' cy='40' r='6' fill='%23f59e0b'/%3E%3Ccircle cx='22' cy='135' r='6' fill='%23fef08a'/%3E%3C/g%3E%3C/svg%3E`;
@@ -942,7 +980,7 @@
                 document.getElementById('login-screen').style.display = 'none';
                 document.getElementById('current-user-badge').innerText = `${found.username} (${found.role})`;
                 renderAll();
-                syncIncidentsFromCloud();
+                syncAllFromCloud();
             } else {
                 alert('نام کاربری یا رمز عبور اشتباه است.');
             }
@@ -993,39 +1031,54 @@
             saveDB();
         }
 
-        function addMineOp(e) {
+        async function addMineOp(e) {
             e.preventDefault();
-            db.mineOps.unshift({
+            const item = {
                 zone: document.getElementById('mo-zone').value,
                 type: document.getElementById('mo-type').value,
                 desc: document.getElementById('mo-desc').value,
                 status: document.getElementById('mo-status').value
-            });
+            };
+            db.mineOps.unshift(item);
             e.target.reset(); saveDB();
+            const res = await insertToCloud('hse_mine_ops', {
+                zone: item.zone, op_type: item.type, description: item.desc, status: item.status
+            });
+            if (res.success) alert('✅ پایش میدانی در Supabase ذخیره شد!');
         }
 
-        function addBowTie(e) {
+        async function addBowTie(e) {
             e.preventDefault();
-            db.bowtie.unshift({
+            const item = {
                 job: document.getElementById('bt-job').value,
                 event: document.getElementById('bt-event').value,
                 prev: document.getElementById('bt-prev').value,
                 mit: document.getElementById('bt-mit').value,
                 level: document.getElementById('bt-level').value
-            });
+            };
+            db.bowtie.unshift(item);
             e.target.reset(); saveDB();
+            const res = await insertToCloud('hse_bowtie', {
+                job: item.job, top_event: item.event, preventive: item.prev, mitigative: item.mit, risk_level: item.level
+            });
+            if (res.success) alert('✅ ارزیابی ریسک Bow Tie در Supabase ذخیره شد!');
         }
 
-        function addPTW(e) {
+        async function addPTW(e) {
             e.preventDefault();
-            db.ptw.unshift({
+            const item = {
                 num: document.getElementById('ptw-num').value,
                 type: document.getElementById('ptw-type').value,
                 loc: document.getElementById('ptw-loc').value,
                 tbm: document.getElementById('ptw-tbm').value,
                 status: document.getElementById('ptw-status').value
-            });
+            };
+            db.ptw.unshift(item);
             e.target.reset(); saveDB();
+            const res = await insertToCloud('hse_ptw', {
+                ptw_num: item.num, ptw_type: item.type, location: item.loc, tbm: item.tbm, status: item.status
+            });
+            if (res.success) alert('✅ مجوز کار (PTW) در Supabase ذخیره شد!');
         }
 
         async function addIncident(e) {
@@ -1041,44 +1094,58 @@
             e.target.reset();
             saveDB();
 
-            // ذخیره همزمان در دیتابیس مرکزی Supabase
             const res = await saveIncidentToCloud(newInc);
             if (res.success) {
                 alert('✅ گزارش با موفقیت در داشبورد و دیتابیس ابری Supabase ثبت شد!');
             }
         }
 
-        function addHealth(e) {
+        async function addHealth(e) {
             e.preventDefault();
-            db.health.unshift({
+            const item = {
                 name: document.getElementById('hl-name').value,
                 factor: document.getElementById('hl-factor').value,
                 result: document.getElementById('hl-result').value,
                 status: document.getElementById('hl-status').value
-            });
+            };
+            db.health.unshift(item);
             e.target.reset(); saveDB();
+            const res = await insertToCloud('hse_health', {
+                person_name: item.name, factor: item.factor, result: item.result, status: item.status
+            });
+            if (res.success) alert('✅ پرونده طب کار در Supabase ذخیره شد!');
         }
 
-        function addEmergency(e) {
+        async function addEmergency(e) {
             e.preventDefault();
-            db.emergency.unshift({
+            const item = {
                 title: document.getElementById('em-title').value,
                 time: parseInt(document.getElementById('em-time').value),
                 notes: document.getElementById('em-notes').value,
                 status: document.getElementById('em-status').value
-            });
+            };
+            db.emergency.unshift(item);
             e.target.reset(); saveDB();
+            const res = await insertToCloud('hse_emergency', {
+                title: item.title, response_time: item.time, notes: item.notes, status: item.status
+            });
+            if (res.success) alert('✅ گزارش مانور در Supabase ذخیره شد!');
         }
 
-        function addContractor(e) {
+        async function addContractor(e) {
             e.preventDefault();
-            db.contractors.unshift({
+            const item = {
                 name: document.getElementById('con-name').value,
                 area: document.getElementById('con-area').value,
                 score: parseInt(document.getElementById('con-score').value),
                 note: document.getElementById('con-note').value
-            });
+            };
+            db.contractors.unshift(item);
             e.target.reset(); saveDB();
+            const res = await insertToCloud('hse_contractors', {
+                name: item.name, area: item.area, score: item.score, note: item.note
+            });
+            if (res.success) alert('✅ ارزیابی پیمانکار/ماشین‌آلات در Supabase ذخیره شد!');
         }
 
         function addUser(e) {
@@ -1338,7 +1405,7 @@
         }
 
         renderAll();
-        syncIncidentsFromCloud();
+        syncAllFromCloud();
     </script>
 </body>
 </html>
