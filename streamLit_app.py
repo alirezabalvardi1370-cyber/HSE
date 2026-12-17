@@ -129,8 +129,12 @@ with tabs[0]:
     with c1:
         st.subheader("🎯 توزیع نوع حوادث و شبه‌حوادث")
         if not df_inc.empty and "event_type" in df_inc.columns:
-        fig = px.pie(df_inc, names="event_type", hole=0.45, color_discrete_sequence=["#f59e0b", "#d97706", "#fbbf24", "#10b981", "#06b6d4"])
-
+            fig = px.pie(
+                df_inc,
+                names="event_type",
+                hole=0.45,
+                color_discrete_sequence=["#f59e0b", "#d97706", "#fbbf24", "#10b981", "#06b6d4"]
+            )
             st.plotly_chart(fig, use_container_width=True)
         else:
             st.info("هنوز گزارشی در جدول حوادث ثبت نشده است.")
@@ -138,9 +142,14 @@ with tabs[0]:
     with c2:
         st.subheader("🎀 توزیع سطح ریسک (Bow Tie)")
         if not df_bt.empty and "risk_level" in df_bt.columns:
-            fig2 = px.bar(df_bt["risk_level"].value_counts().reset_index(), x="risk_level", y="count",
-                          labels={"risk_level": "سطح ریسک", "count": "تعداد"},
-                          color="risk_level", color_discrete_map={"بالا": "#ef4444", "متوسط": "#f59e0b", "پایین": "#10b981"})
+            fig2 = px.bar(
+                df_bt["risk_level"].value_counts().reset_index(),
+                x="risk_level",
+                y="count",
+                labels={"risk_level": "سطح ریسک", "count": "تعداد"},
+                color="risk_level",
+                color_discrete_map={"بالا": "#ef4444", "متوسط": "#f59e0b", "پایین": "#10b981"}
+            )
             st.plotly_chart(fig2, use_container_width=True)
         else:
             st.info("هنوز ارزیابی ریسکی در جدول Bow Tie ثبت نشده است.")
