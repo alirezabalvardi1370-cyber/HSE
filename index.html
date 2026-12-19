@@ -11,8 +11,8 @@
         :root, [data-theme="iron-pit-pro"] {
             --bg-overlay: linear-gradient(135deg, rgba(6, 11, 24, 0.58), rgba(12, 20, 38, 0.68));
             --hero-overlay: linear-gradient(90deg, rgba(6, 11, 24, 0.78) 28%, rgba(6, 11, 24, 0.12) 100%);
-            --bg-card: rgba(15, 23, 42, 0.72);
-            --bg-sidebar: rgba(8, 13, 26, 0.84);
+            --bg-card: rgba(15, 23, 42, 0.74);
+            --bg-sidebar: rgba(8, 13, 26, 0.86);
             --bg-input: rgba(30, 41, 59, 0.88);
             --text-primary: #f8fafc;
             --text-secondary: #cbd5e1;
@@ -44,7 +44,7 @@
         [data-theme="light"] {
             --bg-overlay: linear-gradient(135deg, rgba(241, 245, 249, 0.62), rgba(226, 232, 240, 0.72));
             --hero-overlay: linear-gradient(90deg, rgba(15, 23, 42, 0.78) 32%, rgba(15, 23, 42, 0.15) 100%);
-            --bg-card: rgba(255, 255, 255, 0.80);
+            --bg-card: rgba(255, 255, 255, 0.82);
             --bg-sidebar: rgba(15, 23, 42, 0.90);
             --bg-input: rgba(248, 250, 252, 0.92);
             --text-primary: #0f172a;
@@ -84,12 +84,18 @@
             padding: 34px; width: 100%; max-width: 440px;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75); text-align: center;
         }
+        .login-logo-box {
+            width: 68px; height: 68px; margin: 0 auto 12px; border-radius: 14px;
+            background: linear-gradient(135deg, #f59e0b, #10b981); display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 20px; color: #060b19; overflow: hidden; border: 2px solid rgba(245,158,11,0.6);
+        }
+        .login-logo-box img { width: 100%; height: 100%; object-fit: cover; }
         .mining-badge {
             display: inline-block; background: rgba(245, 158, 11, 0.2); border: 1px solid #f59e0b;
-            color: #fbbf24; font-size: 11px; padding: 4px 12px; border-radius: 20px; margin-bottom: 14px; font-weight: 700;
+            color: #fbbf24; font-size: 11px; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; font-weight: 700;
         }
         .login-box h2 { color: #f8fafc; margin-bottom: 6px; font-size: 19px; }
-        .login-box p { color: #cbd5e1; font-size: 13px; margin-bottom: 22px; }
+        .login-box p { color: #cbd5e1; font-size: 13px; margin-bottom: 20px; }
 
         .sidebar {
             width: 285px; background-color: var(--bg-sidebar); backdrop-filter: blur(12px);
@@ -101,9 +107,9 @@
             background: linear-gradient(180deg, rgba(245, 158, 11, 0.12), transparent);
         }
         .brand-logo {
-            width: 46px; height: 46px; background: linear-gradient(135deg, #f59e0b, #10b981);
+            width: 48px; height: 48px; background: linear-gradient(135deg, #f59e0b, #10b981);
             border-radius: 11px; display: flex; align-items: center; justify-content: center;
-            font-weight: 900; font-size: 16px; color: #060b19; overflow: hidden; flex-shrink: 0;
+            font-weight: 900; font-size: 15px; color: #060b19; overflow: hidden; flex-shrink: 0;
         }
         .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
         .brand-text h2 { font-size: 14px; font-weight: 700; color: #f8fafc; line-height: 1.4; }
@@ -112,7 +118,7 @@
         .nav-menu { list-style: none; padding: 12px 10px; flex-grow: 1; overflow-y: auto; }
         .nav-category { font-size: 11px; color: #f59e0b; padding: 10px 12px 4px; font-weight: 700; }
         .nav-item {
-            padding: 10px 12px; margin-bottom: 4px; border-radius: 8px; cursor: pointer;
+            padding: 9px 12px; margin-bottom: 4px; border-radius: 8px; cursor: pointer;
             display: flex; align-items: center; gap: 10px; font-size: 13px; color: #e2e8f0; transition: 0.2s;
         }
         .nav-item:hover { background-color: rgba(245, 158, 11, 0.16); color: #ffffff; }
@@ -127,7 +133,7 @@
             border-bottom: 1px solid var(--border-color); padding: 14px 24px;
             display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
         }
-        .page-title { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .page-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .user-badge {
             font-size: 11px; background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(245, 158, 11, 0.45);
             color: var(--accent-mining); padding: 4px 10px; border-radius: 20px; font-weight: 600;
@@ -136,10 +142,14 @@
             font-size: 11px; background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45);
             color: #10b981; padding: 4px 10px; border-radius: 20px; font-weight: 600;
         }
+        .shamsi-badge {
+            font-size: 11px; background: rgba(6, 182, 212, 0.18); border: 1px solid rgba(6, 182, 212, 0.45);
+            color: #06b6d4; padding: 4px 10px; border-radius: 20px; font-weight: 600;
+        }
 
-        .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .toolbar-actions { display: flex; gap: 7px; flex-wrap: wrap; }
         .btn {
-            padding: 8px 13px; border-radius: 7px; border: 1px solid var(--border-color);
+            padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border-color);
             background-color: var(--bg-input); color: var(--text-primary); cursor: pointer;
             font-size: 12px; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
         }
@@ -154,12 +164,18 @@
         .module-section.active { display: block; animation: fadeIn 0.25s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
+        .alert-banner {
+            display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+            background: rgba(239, 68, 68, 0.22); border: 1px solid rgba(239, 68, 68, 0.65);
+            color: #fecaca; border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; font-size: 13px; font-weight: 600;
+        }
+
         .mining-hero {
             position: relative; border-radius: 14px; overflow: hidden; margin-bottom: 20px;
             border: 1px solid rgba(245, 158, 11, 0.55); box-shadow: var(--shadow);
             background-image: var(--hero-overlay), var(--pit-bg-image);
             background-size: cover; background-position: center center;
-            min-height: 165px; padding: 24px 26px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;
+            min-height: 155px; padding: 22px 26px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;
         }
         .mining-hero-content { max-width: 620px; }
         .mining-hero-tag {
@@ -170,17 +186,17 @@
         .mining-hero h3 { color: #ffffff; font-size: 18px; margin-bottom: 6px; }
         .mining-hero p { color: #e2e8f0; font-size: 13px; line-height: 1.7; }
 
-        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 22px; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
         .kpi-card {
             background-color: var(--bg-card); backdrop-filter: blur(12px);
-            border: 1px solid var(--border-color); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); position: relative;
+            border: 1px solid var(--border-color); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); position: relative;
         }
         .kpi-card::before { content: ''; position: absolute; top: 0; right: 0; width: 4px; height: 100%; background: var(--accent-primary); border-radius: 0 12px 12px 0; }
         .kpi-card.warn::before { background: var(--accent-mining); }
         .kpi-card.info::before { background: var(--accent-secondary); }
         .kpi-card.danger::before { background: var(--accent-red); }
-        .kpi-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; font-weight: 600; }
-        .kpi-value { font-size: 26px; font-weight: 800; margin-bottom: 4px; }
+        .kpi-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 5px; font-weight: 600; }
+        .kpi-value { font-size: 25px; font-weight: 800; margin-bottom: 3px; }
         .kpi-sub { font-size: 11px; color: var(--accent-mining); font-weight: 600; }
 
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; margin-bottom: 20px; }
@@ -194,11 +210,11 @@
         }
         .panel-title { font-size: 15px; font-weight: 700; color: var(--accent-mining); }
 
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 15px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 13px; margin-bottom: 14px; }
         .form-group { display: flex; flex-direction: column; gap: 6px; }
         .form-group label { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
         .form-control {
-            padding: 10px 12px; border-radius: 7px; border: 1px solid var(--border-color);
+            padding: 9px 12px; border-radius: 7px; border: 1px solid var(--border-color);
             background-color: var(--bg-input); color: var(--text-primary); font-size: 13px; width: 100%;
         }
         .form-control:focus { outline: none; border-color: var(--accent-mining); }
@@ -214,16 +230,33 @@
             background: rgba(16, 185, 129, 0.18); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.45);
         }
 
+        .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
         .table-responsive { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        th, td { padding: 11px 14px; text-align: right; border-bottom: 1px solid var(--border-color); }
+        th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--border-color); }
         th { background-color: rgba(245, 158, 11, 0.14); color: var(--accent-mining); font-weight: 700; white-space: nowrap; }
-        .thumb { max-width: 68px; max-height: 48px; border-radius: 6px; border: 1px solid var(--border-color); object-fit: cover; }
+        .thumb { max-width: 64px; max-height: 46px; border-radius: 6px; border: 1px solid var(--border-color); object-fit: cover; }
         .badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
-        .badge-high { background: rgba(239, 68, 68, 0.18); color: #ef4444; }
-        .badge-med { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        .badge-high { background: rgba(239, 68, 68, 0.22); color: #ef4444; }
+        .badge-med { background: rgba(245, 158, 11, 0.22); color: #fbbf24; }
         [data-theme="light"] .badge-med { color: #b45309; }
-        .badge-low { background: rgba(16, 185, 129, 0.18); color: #10b981; }
+        .badge-low { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+
+        /* Pit Risk Map */
+        .pit-map-wrapper {
+            position: relative; width: 100%; max-height: 460px; border-radius: 12px; overflow: hidden;
+            border: 2px solid rgba(245, 158, 11, 0.55); cursor: crosshair; background: #0f172a;
+        }
+        .pit-map-wrapper img { width: 100%; height: 420px; object-fit: cover; display: block; opacity: 0.9; }
+        .risk-pin {
+            position: absolute; transform: translate(-50%, -50%); width: 22px; height: 22px; border-radius: 50%;
+            border: 2px solid #ffffff; box-shadow: 0 0 12px rgba(0,0,0,0.8); cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: #fff;
+        }
+        .pin-high { background: #ef4444; animation: pulsePin 1.6s infinite; }
+        .pin-med { background: #f59e0b; }
+        .pin-low { background: #10b981; }
+        @keyframes pulsePin { 0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.8); } 70% { box-shadow: 0 0 0 10px rgba(239,68,68,0); } 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); } }
 
         .ai-result-box {
             background: rgba(15, 23, 42, 0.90); color: #f8fafc; border: 1px dashed var(--accent-mining);
@@ -236,6 +269,18 @@
         }
         .live-logs b { color: #f59e0b; }
 
+        /* Print Header & Signatures */
+        .print-only { display: none; }
+        .print-header {
+            border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 18px;
+            justify-content: space-between; align-items: center;
+        }
+        .print-logo { width: 58px; height: 58px; border-radius: 8px; object-fit: cover; border: 1px solid #cbd5e1; }
+        .print-signatures {
+            margin-top: 32px; justify-content: space-around; text-align: center; font-size: 13px; padding-top: 24px;
+            border-top: 1px dashed #64748b;
+        }
+
         @media (max-width: 820px) {
             body { flex-direction: column; }
             .sidebar { width: 100%; border-left: none; border-bottom: 1px solid var(--border-color); }
@@ -246,13 +291,16 @@
         }
 
         @media print {
-            .sidebar, .toolbar-actions, .no-print, button, form { display: none !important; }
-            body { background: #ffffff !important; color: #000000 !important; }
+            .sidebar, .toolbar-actions, .no-print, button, form, .filter-bar { display: none !important; }
+            .print-only { display: flex !important; }
+            body { background: #ffffff !important; color: #000000 !important; display: block; }
             .panel, .kpi-card, .topbar {
                 background: #ffffff !important; color: #000000 !important;
                 border: 1px solid #cbd5e1 !important; box-shadow: none !important;
             }
+            .ai-result-box { background: #f8fafc !important; color: #0f172a !important; border: 1px solid #94a3b8 !important; }
             th { background: #f1f5f9 !important; color: #0f172a !important; }
+            .kpi-label, .kpi-sub { color: #334155 !important; }
         }
     </style>
 </head>
@@ -261,6 +309,7 @@
     <!-- LOGIN SCREEN -->
     <div id="login-screen">
         <div class="login-box">
+            <div class="login-logo-box" id="login-logo">HSE</div>
             <div class="mining-badge">🚜 KOMATSU HAULAGE &amp; OPEN-PIT IRON ORE HSE</div>
             <h2 id="login-org-title">شرکت معدنی و صنعتی گهر پویش گام (معدن شماره ۲)</h2>
             <p>سامانه هوشمند مدیریت ایمنی، بهداشت و محیط زیست عملیات استخراج سنگ آهن</p>
@@ -292,7 +341,12 @@
             <li class="nav-item active" onclick="switchTab('dashboard', this)">📊 داشبورد مدیریتی و KPI</li>
             <li class="nav-item" onclick="switchTab('ai-assistant', this)">🧠 دستیار هوشمند و گزارش مدیرعامل</li>
 
-            <div class="nav-category">ثبت میدانی (جدید)</div>
+            <div class="nav-category">پیگیری، آموزش و نقشه معدن</div>
+            <li class="nav-item" onclick="switchTab('capa', this)">⏱️ پیگیری CAPA و هشدار سررسید</li>
+            <li class="nav-item" onclick="switchTab('training', this)">🎓 آموزش و صلاحیت ایمنی</li>
+            <li class="nav-item" onclick="switchTab('risk-map', this)">📍 نقشه حرارتی ریسک معدن</li>
+
+            <div class="nav-category">ثبت میدانی</div>
             <li class="nav-item" onclick="switchTab('anomalies', this)">⚠️ آنومالی‌ها و آپلود عکس</li>
             <li class="nav-item" onclick="switchTab('checklists', this)">✅ چک‌لیست‌های بازرسی HSE</li>
 
@@ -308,7 +362,7 @@
 
             <div class="nav-category">تجهیزات، چاپ و تنظیمات</div>
             <li class="nav-item" onclick="switchTab('contractors', this)">🚜 دامپتراک کوماتسو و پیمانکاران</li>
-            <li class="nav-item" onclick="switchTab('settings', this)">⚙️ سفارشی‌سازی، تصویر معدن و API</li>
+            <li class="nav-item" onclick="switchTab('settings', this)">⚙️ لوگو، پس‌زمینه، تم و API</li>
         </ul>
     </aside>
 
@@ -317,12 +371,13 @@
         <header class="topbar">
             <div class="page-title">
                 <span id="header-title">داشبورد مدیریتی و شاخص‌های کلیدی عملکرد (KPI)</span>
+                <span class="shamsi-badge" id="topbar-shamsi-date">📅 امروز</span>
                 <span class="user-badge" id="current-user-badge">مدیر ارشد HSE</span>
                 <span class="cloud-badge" id="cloud-sync-badge">🟢 متصل به Supabase</span>
             </div>
             <div class="toolbar-actions no-print">
                 <button class="btn btn-primary" onclick="syncAllFromCloud()">🔄 همگام‌سازی</button>
-                <button class="btn btn-mining" onclick="window.print()">🖨️ چاپ / PDF</button>
+                <button class="btn btn-mining" onclick="printExecutiveReport()">📄 گزارش مدیریتی چاپی</button>
                 <button class="btn" onclick="cycleTheme()">🎨 تم</button>
                 <button class="btn" onclick="exportToCSV()">📥 اکسل</button>
                 <button class="btn" onclick="backupJSON()">💾 بکاپ</button>
@@ -336,8 +391,28 @@
 
         <main class="content-area">
 
+            <!-- PRINT HEADER (ONLY ON PRINT) -->
+            <div class="print-only print-header">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <img id="print-logo-img" class="print-logo" style="display:none;" alt="Logo">
+                    <div>
+                        <h2 id="print-org-name" style="font-size:18px; color:#0f172a;">شرکت معدنی و صنعتی گهر پویش گام</h2>
+                        <div id="print-sub-name" style="font-size:12px; color:#475569;">گزارش اجرایی ایمنی، بهداشت و محیط زیست (HSE)</div>
+                    </div>
+                </div>
+                <div style="text-align:left; font-size:12px; color:#334155;">
+                    <div>تاریخ گزارش: <strong id="print-date-shamsi"></strong></div>
+                    <div>تهیه‌کننده: <strong id="print-user-name">مدیر ارشد HSE</strong></div>
+                </div>
+            </div>
+
             <!-- 1. DASHBOARD -->
             <section id="dashboard" class="module-section active">
+                <div id="dashboard-overdue-banner" class="alert-banner no-print">
+                    <span id="dashboard-overdue-text">⚠️ هشدار سررسید!</span>
+                    <button class="btn btn-danger" onclick="switchTab('capa', document.querySelectorAll('.nav-item')[2])">مشاهده اقدامات عقب‌افتاده ⬅️</button>
+                </div>
+
                 <div class="mining-hero" id="dashboard-hero-banner">
                     <div class="mining-hero-content">
                         <div class="mining-hero-tag">🚜 ناوگان دامپتراک کوماتسو و جبهه‌های استخراج روباز</div>
@@ -359,14 +434,14 @@
                         <div class="kpi-sub" id="kpi-fr-target-sub">هدف مجتمع: زیر 0.50</div>
                     </div>
                     <div class="kpi-card warn">
-                        <div class="kpi-label">مجوزهای کار فعال (PTW / LOTO)</div>
-                        <div class="kpi-value" id="kpi-ptw-count">0</div>
-                        <div class="kpi-sub">پایش مجوزهای پرخطر شیفت</div>
+                        <div class="kpi-label">اقدامات اصلاحی عقب‌افتاده (Overdue)</div>
+                        <div class="kpi-value" id="kpi-overdue-count">0</div>
+                        <div class="kpi-sub" id="kpi-capa-sub">از مجموع اقدامات باز CAPA</div>
                     </div>
                     <div class="kpi-card danger">
-                        <div class="kpi-label">آنومالی‌ها و اقدامات باز</div>
-                        <div class="kpi-value" id="kpi-open-items">0</div>
-                        <div class="kpi-sub" id="kpi-anom-sub">شامل آنومالی، حوادث و جاده معدنی</div>
+                        <div class="kpi-label">گواهینامه‌های در آستانه انقضا / منقضی</div>
+                        <div class="kpi-value" id="kpi-expiring-training">0</div>
+                        <div class="kpi-sub">پایش ۳۰ روز آینده آموزش</div>
                     </div>
                 </div>
 
@@ -391,103 +466,204 @@
                 <div class="panel">
                     <div class="panel-header"><span class="panel-title">🧠 دستیار هوشمند تحلیل ریسک، سناریو و گزارش‌دهی به مدیرعامل</span></div>
                     <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 15px;">
-                        این ماژول داده‌های ثبت‌شده در تمام بخش‌های معدن روباز (شامل آنومالی‌ها و چک‌لیست‌ها) را تجمیع کرده و در صورت وارد کردن کلید Gemini API، گزارش تحلیلی واقعی تولید می‌کند.
+                        این ماژول داده‌های زنده معدن (CAPA، آموزش، نقشه ریسک، آنومالی‌ها و چک‌لیست‌ها) را تجمیع کرده و با Gemini API گزارش تحلیلی تولید می‌کند.
                     </p>
                     <div style="display: flex; gap: 10px; flex-wrap: wrap;" class="no-print">
                         <button class="btn btn-mining" onclick="generateSmartReport('ceo')">📑 تولید گزارش جامع مدیرعامل</button>
                         <button class="btn btn-ai" onclick="generateSmartReport('drill')">🚒 طراحی سناریوی مانور اضطراری</button>
                         <button class="btn" onclick="generateSmartReport('night')">🌙 ارزیابی ریسک عملیات شبانه</button>
+                        <button class="btn btn-primary" onclick="printExecutiveReport()">🖨️ چاپ گزارش آماده امضا</button>
                     </div>
                     <div id="ai-output-box" class="ai-result-box"></div>
                 </div>
             </section>
 
-            <!-- 3. ANOMALIES -->
-            <section id="anomalies" class="module-section">
+            <!-- 3. CAPA TRACKER (NEW) -->
+            <section id="capa" class="module-section">
                 <div class="panel no-print">
-                    <div class="panel-header"><span class="panel-title">⚠️ ثبت آنومالی جدید (شرایط و اعمال ناایمن) + آپلود عکس/فایل</span></div>
-                    <form onsubmit="addAnomaly(event)">
+                    <div class="panel-header"><span class="panel-title">⏱️ ثبت اقدام اصلاحی جدید (CAPA Tracker) با کنترل سررسید</span></div>
+                    <form onsubmit="addCapa(event)">
                         <div class="form-grid">
                             <div class="form-group">
-                                <label>تاریخ</label>
-                                <input type="date" id="anom-date" class="form-control" required>
+                                <label>عنوان اقدام اصلاحی</label>
+                                <input type="text" id="capa-title" class="form-control" placeholder="مثلاً: ترمیم خاکریز رمپ شمالی" required>
                             </div>
                             <div class="form-group">
-                                <label>شیفت</label>
-                                <select id="anom-shift" class="form-control">
-                                    <option value="روز">روز</option>
-                                    <option value="عصر">عصر</option>
-                                    <option value="شب">شب</option>
-                                </select>
+                                <label>مسئول پیگیری / مجری</label>
+                                <input type="text" id="capa-owner" class="form-control" placeholder="مثلاً: سرپرست ماشین‌آلات" required>
                             </div>
                             <div class="form-group">
-                                <label>نوع آنومالی</label>
-                                <select id="anom-type" class="form-control">
-                                    <option value="شرایط ناایمن">شرایط ناایمن</option>
-                                    <option value="عمل ناایمن">عمل ناایمن</option>
-                                </select>
+                                <label>مهلت انجام (Deadline)</label>
+                                <input type="date" id="capa-due" class="form-control" required>
                             </div>
                             <div class="form-group">
-                                <label>سطح ریسک</label>
-                                <select id="anom-risk" class="form-control">
-                                    <option value="بحرانی">بحرانی</option>
+                                <label>اولویت</label>
+                                <select id="capa-priority" class="form-control">
+                                    <option value="فوری">فوری</option>
                                     <option value="بالا">بالا</option>
                                     <option value="متوسط" selected>متوسط</option>
-                                    <option value="پایین">پایین</option>
+                                    <option value="عادی">عادی</option>
                                 </select>
-                            </div>
-                            <div class="form-group">
-                                <label>محدوده / پیت / جاده</label>
-                                <input type="text" id="anom-loc" class="form-control" placeholder="مثلاً: رمپ خروجی پله ۱۱۲۰" required>
-                            </div>
-                            <div class="form-group">
-                                <label>پیمانکار</label>
-                                <input type="text" id="anom-contractor" class="form-control" placeholder="نام پیمانکار یا واحد">
                             </div>
                             <div class="form-group">
                                 <label>وضعیت</label>
-                                <select id="anom-status" class="form-control">
+                                <select id="capa-status" class="form-control">
                                     <option value="باز">باز</option>
                                     <option value="در حال اقدام">در حال اقدام</option>
                                     <option value="بسته شده">بسته شده</option>
                                 </select>
                             </div>
-                            <div class="form-group">
-                                <label>آپلود عکس یا مستندات (JPG/PNG/PDF)</label>
-                                <input type="file" id="anom-file" class="form-control" accept="image/*,.pdf">
-                            </div>
                         </div>
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label>شرح آنومالی</label>
-                                <textarea id="anom-desc" class="form-control" rows="2" placeholder="شرح دقیق شرایط یا عمل ناایمن" required></textarea>
-                            </div>
-                            <div class="form-group">
-                                <label>اقدام اصلاحی فوری</label>
-                                <textarea id="anom-action" class="form-control" rows="2" placeholder="اقدام انجام‌شده یا پیشنهادی"></textarea>
-                            </div>
-                        </div>
-                        <button type="submit" class="btn btn-primary">💾 ثبت آنومالی و آپلود فایل</button>
+                        <button type="submit" class="btn btn-primary">💾 ثبت اقدام اصلاحی</button>
                     </form>
                 </div>
 
                 <div class="panel">
                     <div class="panel-header">
-                        <span class="panel-title">📂 فهرست آنومالی‌های ثبت‌شده</span>
-                        <button class="btn btn-mining no-print" onclick="window.print()">🖨️ چاپ لیست آنومالی‌ها</button>
+                        <span class="panel-title">📋 جدول پیگیری اقدامات اصلاحی و سررسیدها</span>
+                    </div>
+                    <div class="filter-bar no-print">
+                        <button class="btn btn-mining" onclick="setCapaFilter('all')">همه</button>
+                        <button class="btn" onclick="setCapaFilter('open')">باز</button>
+                        <button class="btn btn-danger" onclick="setCapaFilter('overdue')">عقب‌افتاده (Overdue)</button>
+                        <button class="btn btn-primary" onclick="setCapaFilter('closed')">بسته‌شده</button>
                     </div>
                     <div class="table-responsive">
                         <table>
                             <thead>
-                                <tr><th>تاریخ / شیفت</th><th>محدوده</th><th>نوع</th><th>ریسک</th><th>شرح و اقدام</th><th>پیوست</th><th>وضعیت</th><th class="no-print">عملیات</th></tr>
+                                <tr><th>عنوان اقدام</th><th>مسئول</th><th>سررسید (شمسی)</th><th>اولویت</th><th>وضعیت سررسید</th><th class="no-print">عملیات</th></tr>
                             </thead>
+                            <tbody id="capa-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. TRAINING & COMPETENCY (NEW) -->
+            <section id="training" class="module-section">
+                <div class="panel no-print">
+                    <div class="panel-header"><span class="panel-title">🎓 ثبت آموزش و گواهینامه صلاحیت ایمنی پرسنل</span></div>
+                    <form onsubmit="addTraining(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>نام پرسنل / اپراتور</label>
+                                <input type="text" id="tr-name" class="form-control" placeholder="نام و نام خانوادگی" required>
+                            </div>
+                            <div class="form-group">
+                                <label>واحد / شغل</label>
+                                <input type="text" id="tr-role" class="form-control" placeholder="مثلاً: راننده دامپتراک کوماتسو">
+                            </div>
+                            <div class="form-group">
+                                <label>عنوان دوره آموزشی</label>
+                                <select id="tr-course" class="form-control">
+                                    <option value="رانندگی ایمن در معادن روباز">رانندگی ایمن در معادن روباز</option>
+                                    <option value="ایزولاسیون انرژی (LOTO)">ایزولاسیون انرژی (LOTO)</option>
+                                    <option value="کار در ارتفاع">کار در ارتفاع</option>
+                                    <option value="اطفاء حریق و واکنش اضطراری">اطفاء حریق و واکنش اضطراری</option>
+                                    <option value="کمک‌های اولیه و امداد">کمک‌های اولیه و امداد</option>
+                                    <option value="ایمنی آتشکاری و مواد منفجره">ایمنی آتشکاری و مواد منفجره</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>تاریخ برگزاری</label>
+                                <input type="date" id="tr-date" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>تاریخ انقضای گواهینامه</label>
+                                <input type="date" id="tr-expiry" class="form-control" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">💾 ثبت گواهینامه آموزشی</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header"><span class="panel-title">📂 لیست اعتبار آموزش و صلاحیت پرسنل</span></div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr><th>نام پرسنل</th><th>واحد / شغل</th><th>دوره آموزشی</th><th>تاریخ برگزاری (شمسی)</th><th>انقضا (شمسی)</th><th>وضعیت اعتبار</th><th class="no-print">عملیات</th></tr>
+                            </thead>
+                            <tbody id="training-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. PIT RISK MAP (NEW) -->
+            <section id="risk-map" class="module-section">
+                <div class="panel no-print">
+                    <div class="panel-header"><span class="panel-title">📍 نقشه حرارتی و پین‌گذاری ریسک روی معدن (روی عکس کلیک کنید)</span></div>
+                    <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 12px;">
+                        ابتدا عنوان و سطح ریسک را مشخص کنید، سپس روی نقطه‌ی دقیق حادثه یا شرایط ناایمن روی تصویر معدن کلیک کنید تا پین ثبت شود.
+                    </p>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>عنوان / توضیح نقطه ریسک</label>
+                            <input type="text" id="pin-title" class="form-control" placeholder="مثلاً: ریزش سنگ دیواره پله شمالی">
+                        </div>
+                        <div class="form-group">
+                            <label>سطح ریسک پین</label>
+                            <select id="pin-level" class="form-control">
+                                <option value="بالا">قرمز - بحرانی / بالا</option>
+                                <option value="متوسط" selected>نارنجی - متوسط</option>
+                                <option value="پایین">سبز - پایین / کنترل‌شده</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="pit-map-wrapper" id="pit-map-container" onclick="addMapPin(event)">
+                        <img id="pit-map-img" src="mine_bg.jpg" alt="نقشه معدن">
+                        <div id="pit-map-pins"></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header"><span class="panel-title">📌 لیست نقاط ریسک ثبت‌شده روی نقشه</span></div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr><th>شماره</th><th>عنوان و موقعیت</th><th>سطح ریسک</th><th>تاریخ ثبت (شمسی)</th><th class="no-print">عملیات</th></tr>
+                            </thead>
+                            <tbody id="pins-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. ANOMALIES -->
+            <section id="anomalies" class="module-section">
+                <div class="panel no-print">
+                    <div class="panel-header"><span class="panel-title">⚠️ ثبت آنومالی جدید (شرایط و اعمال ناایمن) + آپلود عکس/فایل</span></div>
+                    <form onsubmit="addAnomaly(event)">
+                        <div class="form-grid">
+                            <div class="form-group"><label>تاریخ</label><input type="date" id="anom-date" class="form-control" required></div>
+                            <div class="form-group"><label>شیفت</label><select id="anom-shift" class="form-control"><option value="روز">روز</option><option value="عصر">عصر</option><option value="شب">شب</option></select></div>
+                            <div class="form-group"><label>نوع آنومالی</label><select id="anom-type" class="form-control"><option value="شرایط ناایمن">شرایط ناایمن</option><option value="عمل ناایمن">عمل ناایمن</option></select></div>
+                            <div class="form-group"><label>سطح ریسک</label><select id="anom-risk" class="form-control"><option value="بحرانی">بحرانی</option><option value="بالا">بالا</option><option value="متوسط" selected>متوسط</option><option value="پایین">پایین</option></select></div>
+                            <div class="form-group"><label>محدوده / پیت / جاده</label><input type="text" id="anom-loc" class="form-control" placeholder="مثلاً: رمپ خروجی پله ۱۱۲۰" required></div>
+                            <div class="form-group"><label>پیمانکار</label><input type="text" id="anom-contractor" class="form-control" placeholder="نام پیمانکار یا واحد"></div>
+                            <div class="form-group"><label>وضعیت</label><select id="anom-status" class="form-control"><option value="باز">باز</option><option value="در حال اقدام">در حال اقدام</option><option value="بسته شده">بسته شده</option></select></div>
+                            <div class="form-group"><label>آپلود عکس یا مستندات</label><input type="file" id="anom-file" class="form-control" accept="image/*,.pdf"></div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group"><label>شرح آنومالی</label><textarea id="anom-desc" class="form-control" rows="2" required></textarea></div>
+                            <div class="form-group"><label>اقدام اصلاحی فوری</label><textarea id="anom-action" class="form-control" rows="2"></textarea></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">💾 ثبت آنومالی و آپلود فایل</button>
+                    </form>
+                </div>
+                <div class="panel">
+                    <div class="panel-header"><span class="panel-title">📂 فهرست آنومالی‌های ثبت‌شده</span></div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>تاریخ (شمسی) / شیفت</th><th>محدوده</th><th>نوع</th><th>ریسک</th><th>شرح و اقدام</th><th>پیوست</th><th>وضعیت</th><th class="no-print">عملیات</th></tr></thead>
                             <tbody id="anomalies-table-body"></tbody>
                         </table>
                     </div>
                 </div>
             </section>
 
-            <!-- 4. CHECKLISTS -->
+            <!-- 7. CHECKLISTS -->
             <section id="checklists" class="module-section">
                 <div class="panel no-print">
                     <div class="panel-header">
@@ -504,56 +680,33 @@
                                     <option value="تجهیزات اضطراری و کارگاه">تجهیزات اضطراری و کارگاه</option>
                                 </select>
                             </div>
-                            <div class="form-group">
-                                <label>تاریخ بازرسی</label>
-                                <input type="date" id="chk-date" class="form-control" required>
-                            </div>
-                            <div class="form-group">
-                                <label>شماره دستگاه / محدوده</label>
-                                <input type="text" id="chk-area" class="form-control" placeholder="مثلاً: DT-105 یا رمپ شمالی" required>
-                            </div>
-                            <div class="form-group">
-                                <label>نام بازرس</label>
-                                <input type="text" id="chk-inspector" class="form-control" placeholder="نام کارشناس HSE" required>
-                            </div>
+                            <div class="form-group"><label>تاریخ بازرسی</label><input type="date" id="chk-date" class="form-control" required></div>
+                            <div class="form-group"><label>شماره دستگاه / محدوده</label><input type="text" id="chk-area" class="form-control" required></div>
+                            <div class="form-group"><label>نام بازرس</label><input type="text" id="chk-inspector" class="form-control" required></div>
                         </div>
-
                         <div id="chk-questions-container" style="background: rgba(15,23,42,0.45); border-radius: 10px; border: 1px solid var(--border-color); padding: 6px 12px; margin-bottom: 14px;"></div>
-
                         <div class="form-grid">
-                            <div class="form-group">
-                                <label>توضیحات و موارد عدم انطباق (NOK)</label>
-                                <textarea id="chk-notes" class="form-control" rows="2" placeholder="شرح نواقص مشاهده‌شده"></textarea>
-                            </div>
-                            <div class="form-group">
-                                <label>آپلود عکس یا مستند چک‌لیست (JPG/PNG/PDF)</label>
-                                <input type="file" id="chk-file" class="form-control" accept="image/*,.pdf">
-                            </div>
+                            <div class="form-group"><label>توضیحات و موارد عدم انطباق</label><textarea id="chk-notes" class="form-control" rows="2"></textarea></div>
+                            <div class="form-group"><label>آپلود پیوست</label><input type="file" id="chk-file" class="form-control" accept="image/*,.pdf"></div>
                         </div>
                         <button type="submit" class="btn btn-primary">💾 ذخیره چک‌لیست بازرسی</button>
                     </form>
                 </div>
-
                 <div class="panel">
-                    <div class="panel-header">
-                        <span class="panel-title">📂 سوابق چک‌لیست‌های بازرسی</span>
-                        <button class="btn btn-mining no-print" onclick="window.print()">🖨️ چاپ گزارش چک‌لیست</button>
-                    </div>
+                    <div class="panel-header"><span class="panel-title">📂 سوابق چک‌لیست‌های بازرسی</span></div>
                     <div class="table-responsive">
                         <table>
-                            <thead>
-                                <tr><th>تاریخ</th><th>نوع چک‌لیست</th><th>دستگاه / محدوده</th><th>بازرس</th><th>درصد انطباق</th><th>پیوست</th><th>یادداشت</th><th class="no-print">عملیات</th></tr>
-                            </thead>
+                            <thead><tr><th>تاریخ (شمسی)</th><th>نوع چک‌لیست</th><th>دستگاه / محدوده</th><th>بازرس</th><th>درصد انطباق</th><th>پیوست</th><th>یادداشت</th><th class="no-print">عملیات</th></tr></thead>
                             <tbody id="checklists-table-body"></tbody>
                         </table>
                     </div>
                 </div>
             </section>
 
-            <!-- 5. OPEN-PIT MINE OPERATIONS -->
+            <!-- 8. OPEN-PIT MINE OPERATIONS -->
             <section id="mine-ops" class="module-section">
                 <div class="panel no-print">
-                    <div class="panel-header"><span class="panel-title">🏔️ پایش جاده‌های معدنی (Haul Roads)، خاکریزها (Berms) و روشنایی شب</span></div>
+                    <div class="panel-header"><span class="panel-title">🏔️ پایش جاده‌های معدنی، خاکریزها (Berms) و روشنایی شب</span></div>
                     <form onsubmit="addMineOp(event)">
                         <div class="form-grid">
                             <div class="form-group"><label>بخش / پله استخراجی</label><input type="text" id="mo-zone" class="form-control" required></div>
@@ -563,24 +716,18 @@
                                     <option value="ارتفاع و استحکام خاکریز ایمنی (Berm)">ارتفاع و استحکام خاکریز ایمنی (Berm)</option>
                                     <option value="روشنایی برج‌های نوری و دید در شب">روشنایی برج‌های نوری و دید در شب</option>
                                     <option value="آبپاشی و کنترل گردوغبار جاده معدنی">آبپاشی و کنترل گردوغبار جاده معدنی</option>
-                                    <option value="پایداری دیواره و ریزش سنگ (Bench Stability)">پایداری دیواره و ریزش سنگ (Bench Stability)</option>
+                                    <option value="پایداری دیواره و ریزش سنگ">پایداری دیواره و ریزش سنگ</option>
                                     <option value="علائم ترافیکی و تقاطع‌های دامپتراک">علائم ترافیکی و تقاطع‌های دامپتراک</option>
                                 </select>
                             </div>
-                            <div class="form-group"><label>شرح وضعیت / اندازه‌گیری</label><input type="text" id="mo-desc" class="form-control" required></div>
-                            <div class="form-group">
-                                <label>وضعیت انطباق</label>
-                                <select id="mo-status" class="form-control">
-                                    <option value="ایمن و مطابق استاندارد">ایمن و مطابق استاندارد</option>
-                                    <option value="نیازمند اصلاح فوری">نیازمند اصلاح فوری</option>
-                                </select>
-                            </div>
+                            <div class="form-group"><label>شرح وضعیت</label><input type="text" id="mo-desc" class="form-control" required></div>
+                            <div class="form-group"><label>وضعیت انطباق</label><select id="mo-status" class="form-control"><option value="ایمن و مطابق استاندارد">ایمن و مطابق استاندارد</option><option value="نیازمند اصلاح فوری">نیازمند اصلاح فوری</option></select></div>
                         </div>
-                        <button type="submit" class="btn btn-primary">➕ ثبت زنده پایش میدانی معدن</button>
+                        <button type="submit" class="btn btn-primary">➕ ثبت زنده پایش میدانی</button>
                     </form>
                 </div>
                 <div class="panel">
-                    <div class="panel-header"><span class="panel-title">گزارش‌های پایش زیرساخت و عملیات معدن روباز</span></div>
+                    <div class="panel-header"><span class="panel-title">گزارش‌های پایش زیرساخت معدن روباز</span></div>
                     <div class="table-responsive">
                         <table>
                             <thead><tr><th>بخش / پله</th><th>موضوع پایش</th><th>شرح وضعیت</th><th>وضعیت</th><th class="no-print">عملیات</th></tr></thead>
@@ -590,30 +737,23 @@
                 </div>
             </section>
 
-            <!-- 6. BOW TIE -->
+            <!-- 9. BOW TIE -->
             <section id="bowtie" class="module-section">
                 <div class="panel no-print">
-                    <div class="panel-header"><span class="panel-title">🎀 ثبت ارزیابی ریسک شغلی و فرآیندی به روش Bow Tie</span></div>
+                    <div class="panel-header"><span class="panel-title">🎀 ثبت ارزیابی ریسک به روش Bow Tie</span></div>
                     <form onsubmit="addBowTie(event)">
                         <div class="form-grid">
                             <div class="form-group"><label>شغل / فرآیند معدنی</label><input type="text" id="bt-job" class="form-control" required></div>
-                            <div class="form-group"><label>رویداد محوری (Top Event)</label><input type="text" id="bt-event" class="form-control" required></div>
+                            <div class="form-group"><label>رویداد محوری</label><input type="text" id="bt-event" class="form-control" required></div>
                             <div class="form-group"><label>موانع پیشگیرانه</label><input type="text" id="bt-prev" class="form-control" required></div>
                             <div class="form-group"><label>موانع کاهنده</label><input type="text" id="bt-mit" class="form-control" required></div>
-                            <div class="form-group">
-                                <label>سطح ریسک باقیمانده</label>
-                                <select id="bt-level" class="form-control">
-                                    <option value="بالا">بالا (High)</option>
-                                    <option value="متوسط" selected>متوسط (Medium)</option>
-                                    <option value="پایین">پایین (Low)</option>
-                                </select>
-                            </div>
+                            <div class="form-group"><label>سطح ریسک</label><select id="bt-level" class="form-control"><option value="بالا">بالا (High)</option><option value="متوسط" selected>متوسط (Medium)</option><option value="پایین">پایین (Low)</option></select></div>
                         </div>
                         <button type="submit" class="btn btn-primary">➕ ثبت زنده در ماتریس Bow Tie</button>
                     </form>
                 </div>
                 <div class="panel">
-                    <div class="panel-header"><span class="panel-title">ماتریس ارزیابی ریسک Bow Tie معدن</span></div>
+                    <div class="panel-header"><span class="panel-title">ماتریس ارزیابی ریسک Bow Tie</span></div>
                     <div class="table-responsive">
                         <table>
                             <thead><tr><th>شغل / فرآیند</th><th>رویداد محوری</th><th>موانع پیشگیرانه</th><th>موانع کاهنده</th><th>سطح ریسک</th><th class="no-print">عملیات</th></tr></thead>
@@ -623,10 +763,10 @@
                 </div>
             </section>
 
-            <!-- 7. PTW & TBM -->
+            <!-- 10. PTW & TBM -->
             <section id="ptw" class="module-section">
                 <div class="panel no-print">
-                    <div class="panel-header"><span class="panel-title">📋 صدور مجوز کار (PTW / LOTO) و ثبت جلسه TBM</span></div>
+                    <div class="panel-header"><span class="panel-title">📋 صدور مجوز کار (PTW / LOTO) و TBM</span></div>
                     <form onsubmit="addPTW(event)">
                         <div class="form-grid">
                             <div class="form-group"><label>شماره مجوز</label><input type="text" id="ptw-num" class="form-control" required></div>
@@ -641,11 +781,8 @@
                                 </select>
                             </div>
                             <div class="form-group"><label>محل اجرا</label><input type="text" id="ptw-loc" class="form-control" required></div>
-                            <div class="form-group"><label>موضوع جلسه TBM و نفرات حاضر</label><input type="text" id="ptw-tbm" class="form-control" required></div>
-                            <div class="form-group">
-                                <label>وضعیت</label>
-                                <select id="ptw-status" class="form-control"><option value="فعال">فعال</option><option value="بسته شده">بسته شده</option></select>
-                            </div>
+                            <div class="form-group"><label>موضوع جلسه TBM</label><input type="text" id="ptw-tbm" class="form-control" required></div>
+                            <div class="form-group"><label>وضعیت</label><select id="ptw-status" class="form-control"><option value="فعال">فعال</option><option value="بسته شده">بسته شده</option></select></div>
                         </div>
                         <button type="submit" class="btn btn-primary">➕ ثبت زنده مجوز و TBM</button>
                     </form>
@@ -661,10 +798,10 @@
                 </div>
             </section>
 
-            <!-- 8. INCIDENTS & RCA -->
+            <!-- 11. INCIDENTS & RCA -->
             <section id="incidents" class="module-section">
                 <div class="panel no-print">
-                    <div class="panel-header"><span class="panel-title">🚨 ثبت حادثه، شبه‌حادثه (Near-Miss)، ریشه‌یابی (RCA) و درس‌آموخته‌ها</span></div>
+                    <div class="panel-header"><span class="panel-title">🚨 ثبت حادثه، شبه‌حادثه، RCA و درس‌آموخته‌ها</span></div>
                     <form onsubmit="addIncident(event)">
                         <div class="form-grid">
                             <div class="form-group">
@@ -679,27 +816,24 @@
                             </div>
                             <div class="form-group"><label>شرح رویداد</label><input type="text" id="inc-desc" class="form-control" required></div>
                             <div class="form-group"><label>علت ریشه‌ای (RCA)</label><input type="text" id="inc-rca" class="form-control" required></div>
-                            <div class="form-group"><label>اقدام اصلاحی (CAPA) و درس‌آموخته</label><input type="text" id="inc-capa" class="form-control" required></div>
-                            <div class="form-group">
-                                <label>وضعیت</label>
-                                <select id="inc-status" class="form-control"><option value="در حال پیگیری">در حال پیگیری</option><option value="انجام و تایید شده">انجام و تایید شده</option></select>
-                            </div>
+                            <div class="form-group"><label>اقدام اصلاحی (CAPA)</label><input type="text" id="inc-capa" class="form-control" required></div>
+                            <div class="form-group"><label>وضعیت</label><select id="inc-status" class="form-control"><option value="در حال پیگیری">در حال پیگیری</option><option value="انجام و تایید شده">انجام و تایید شده</option></select></div>
                         </div>
-                        <button type="submit" class="btn btn-primary">➕ ثبت زنده در بانک حوادث و Supabase</button>
+                        <button type="submit" class="btn btn-primary">➕ ثبت زنده حادثه</button>
                     </form>
                 </div>
                 <div class="panel">
                     <div class="panel-header"><span class="panel-title">سوابق حوادث، شبه‌حوادث و درس‌آموخته‌ها</span></div>
                     <div class="table-responsive">
                         <table>
-                            <thead><tr><th>نوع</th><th>شرح رویداد</th><th>علت ریشه‌ای (RCA)</th><th>اقدام اصلاحی و درس‌آموخته</th><th>وضعیت</th><th class="no-print">عملیات</th></tr></thead>
+                            <thead><tr><th>نوع</th><th>شرح رویداد</th><th>علت ریشه‌ای (RCA)</th><th>اقدام اصلاحی</th><th>وضعیت</th><th class="no-print">عملیات</th></tr></thead>
                             <tbody id="inc-table-body"></tbody>
                         </table>
                     </div>
                 </div>
             </section>
 
-            <!-- 9. OCCUPATIONAL HEALTH -->
+            <!-- 12. OCCUPATIONAL HEALTH -->
             <section id="health" class="module-section">
                 <div class="panel no-print">
                     <div class="panel-header"><span class="panel-title">🩺 پایش معاینات طب کار و مواجهه شغلی</span></div>
@@ -707,19 +841,16 @@
                         <div class="form-grid">
                             <div class="form-group"><label>نام پرسنل / واحد شغلی</label><input type="text" id="hl-name" class="form-control" required></div>
                             <div class="form-group">
-                                <label>عامل زیان‌آور / نوع پایش</label>
+                                <label>عامل زیان‌آور</label>
                                 <select id="hl-factor" class="form-control">
                                     <option value="گردوغبار آزاد سیلیس و اکسید آهن">گردوغبار آزاد سیلیس و اکسید آهن</option>
                                     <option value="تراز فشار صوت (اودیومتری)">تراز فشار صوت (اودیومتری)</option>
                                     <option value="ارتعاش تمام بدن (اپراتوران ماشین‌آلات)">ارتعاش تمام بدن (اپراتوران ماشین‌آلات)</option>
-                                    <option value="معاینات دوره‌ای طب کار (Fitness for Work)">معاینات دوره‌ای طب کار (Fitness for Work)</option>
+                                    <option value="معاینات دوره‌ای طب کار">معاینات دوره‌ای طب کار</option>
                                 </select>
                             </div>
-                            <div class="form-group"><label>نتیجه پایش / محدودیت شغلی</label><input type="text" id="hl-result" class="form-control" required></div>
-                            <div class="form-group">
-                                <label>وضعیت سلامت / انطباق</label>
-                                <select id="hl-status" class="form-control"><option value="بلامانع">بلامانع</option><option value="مشروط / نیازمند پیگیری">مشروط / نیازمند پیگیری</option></select>
-                            </div>
+                            <div class="form-group"><label>نتیجه پایش</label><input type="text" id="hl-result" class="form-control" required></div>
+                            <div class="form-group"><label>وضعیت</label><select id="hl-status" class="form-control"><option value="بلامانع">بلامانع</option><option value="مشروط / نیازمند پیگیری">مشروط / نیازمند پیگیری</option></select></div>
                         </div>
                         <button type="submit" class="btn btn-primary">➕ ثبت زنده پرونده طب کار</button>
                     </form>
@@ -728,45 +859,42 @@
                     <div class="panel-header"><span class="panel-title">وضعیت سلامت شغلی و مواجهات پرسنل</span></div>
                     <div class="table-responsive">
                         <table>
-                            <thead><tr><th>پرسنل / واحد</th><th>عامل زیان‌آور / پایش</th><th>نتیجه و توصیه پزشکی</th><th>وضعیت</th><th class="no-print">عملیات</th></tr></thead>
+                            <thead><tr><th>پرسنل / واحد</th><th>عامل زیان‌آور</th><th>نتیجه</th><th>وضعیت</th><th class="no-print">عملیات</th></tr></thead>
                             <tbody id="health-table-body"></tbody>
                         </table>
                     </div>
                 </div>
             </section>
 
-            <!-- 10. EMERGENCY & DRILLS -->
+            <!-- 13. EMERGENCY & DRILLS -->
             <section id="emergency" class="module-section">
                 <div class="panel no-print">
-                    <div class="panel-header"><span class="panel-title">🚒 مدیریت واکنش اضطراری، مانورها و تجهیزات اطفاء و نجات</span></div>
+                    <div class="panel-header"><span class="panel-title">🚒 مدیریت واکنش اضطراری و مانورها</span></div>
                     <form onsubmit="addEmergency(event)">
                         <div class="form-grid">
                             <div class="form-group"><label>عنوان مانور / تیم عملیاتی</label><input type="text" id="em-title" class="form-control" required></div>
                             <div class="form-group"><label>زمان واکنش (دقیقه)</label><input type="number" id="em-time" class="form-control" value="4" min="1" required></div>
-                            <div class="form-group"><label>نقاط ضعف و بهبود شناسایی‌شده</label><input type="text" id="em-notes" class="form-control" required></div>
-                            <div class="form-group">
-                                <label>وضعیت آمادگی</label>
-                                <select id="em-status" class="form-control"><option value="آماده عملیاتی">آماده عملیاتی</option><option value="نیازمند بازآموزی">نیازمند بازآموزی</option></select>
-                            </div>
+                            <div class="form-group"><label>نقاط بهبود</label><input type="text" id="em-notes" class="form-control" required></div>
+                            <div class="form-group"><label>وضعیت</label><select id="em-status" class="form-control"><option value="آماده عملیاتی">آماده عملیاتی</option><option value="نیازمند بازآموزی">نیازمند بازآموزی</option></select></div>
                         </div>
                         <button type="submit" class="btn btn-primary">➕ ثبت زنده گزارش مانور</button>
                     </form>
                 </div>
                 <div class="panel">
-                    <div class="panel-header"><span class="panel-title">سوابق مانورها و آمادگی واکنش اضطراری</span></div>
+                    <div class="panel-header"><span class="panel-title">سوابق مانورها</span></div>
                     <div class="table-responsive">
                         <table>
-                            <thead><tr><th>عنوان مانور / تیم</th><th>زمان واکنش</th><th>ارزیابی و نقاط بهبود</th><th>وضعیت</th><th class="no-print">عملیات</th></tr></thead>
+                            <thead><tr><th>عنوان مانور</th><th>زمان واکنش</th><th>ارزیابی</th><th>وضعیت</th><th class="no-print">عملیات</th></tr></thead>
                             <tbody id="emergency-table-body"></tbody>
                         </table>
                     </div>
                 </div>
             </section>
 
-            <!-- 11. CONTRACTORS & MACHINERY -->
+            <!-- 14. CONTRACTORS & MACHINERY -->
             <section id="contractors" class="module-section">
                 <div class="panel no-print">
-                    <div class="panel-header"><span class="panel-title">🚜 بازرسی فنی ناوگان دامپتراک کوماتسو، ماشین‌آلات و پیمانکاران</span></div>
+                    <div class="panel-header"><span class="panel-title">🚜 بازرسی فنی ناوگان دامپتراک و پیمانکاران</span></div>
                     <form onsubmit="addContractor(event)">
                         <div class="form-grid">
                             <div class="form-group"><label>نام پیمانکار / کد ماشین</label><input type="text" id="con-name" class="form-control" required></div>
@@ -778,37 +906,50 @@
                                     <option value="تجهیزات اطفاء حریق خودکار ماشین‌آلات">تجهیزات اطفاء حریق خودکار ماشین‌آلات</option>
                                 </select>
                             </div>
-                            <div class="form-group"><label>امتیاز انطباق (از ۱۰۰)</label><input type="number" id="con-score" class="form-control" min="0" max="100" value="90" required></div>
-                            <div class="form-group"><label>نواقص و توضیحات</label><input type="text" id="con-note" class="form-control" required></div>
+                            <div class="form-group"><label>امتیاز (از ۱۰۰)</label><input type="number" id="con-score" class="form-control" min="0" max="100" value="90" required></div>
+                            <div class="form-group"><label>توضیحات</label><input type="text" id="con-note" class="form-control" required></div>
                         </div>
                         <button type="submit" class="btn btn-primary">➕ ثبت زنده ارزیابی</button>
                     </form>
                 </div>
                 <div class="panel">
-                    <div class="panel-header"><span class="panel-title">جدول امتیازدهی پیمانکاران و وضعیت ماشین‌آلات</span></div>
+                    <div class="panel-header"><span class="panel-title">جدول امتیازدهی پیمانکاران و ماشین‌آلات</span></div>
                     <div class="table-responsive">
                         <table>
-                            <thead><tr><th>نام پیمانکار / کد دستگاه</th><th>حوزه</th><th>امتیاز</th><th>توضیحات</th><th class="no-print">عملیات</th></tr></thead>
+                            <thead><tr><th>نام پیمانکار / دستگاه</th><th>حوزه</th><th>امتیاز</th><th>توضیحات</th><th class="no-print">عملیات</th></tr></thead>
                             <tbody id="con-table-body"></tbody>
                         </table>
                     </div>
                 </div>
             </section>
 
-            <!-- 12. SETTINGS -->
+            <!-- 15. SETTINGS -->
             <section id="settings" class="module-section">
                 <div class="grid-2">
                     <div class="panel">
-                        <div class="panel-header"><span class="panel-title">⚙️ سفارشی‌سازی تصویر پس‌زمینه معدن، تم، هویت سازمان و API</span></div>
+                        <div class="panel-header"><span class="panel-title">⚙️ تغییر لوگوی سازمان، پس‌زمینه معدن، تم و Gemini API</span></div>
                         <form onsubmit="saveSettings(event)">
                             <div class="form-group" style="margin-bottom: 12px;"><label>نام شرکت / معدن</label><input type="text" id="set-org-name" class="form-control"></div>
                             <div class="form-group" style="margin-bottom: 12px;"><label>زیرعنوان سامانه</label><input type="text" id="set-sub-name" class="form-control"></div>
-                            <div class="form-group" style="margin-bottom: 12px;"><label>لینک تصویر لوگو سازمان</label><input type="text" id="set-logo-url" class="form-control" placeholder="https://..."></div>
+
+                            <!-- LOGO UPLOAD BUTTON -->
+                            <div class="form-group" style="margin-bottom: 14px; padding: 12px; border-radius: 10px; border: 1px dashed rgba(245,158,11,0.5); background: rgba(15,23,42,0.35);">
+                                <label>🏢 تصویر لوگوی سازمان (نمایش در سایدبار، ورود و گزارش چاپی)</label>
+                                <input type="text" id="set-logo-url" class="form-control" placeholder="لینک اینترنتی لوگو (اختیاری)">
+                                <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; align-items: center;">
+                                    <label class="btn btn-primary" style="cursor: pointer;">
+                                        🖼️ آپلود لوگو از گالری/کامپیوتر
+                                        <input type="file" accept="image/*" style="display: none;" onchange="uploadLogoImage(event)">
+                                    </label>
+                                    <button type="button" class="btn" onclick="resetLogoImage()">🔄 حذف/بازنشانی لوگو</button>
+                                </div>
+                            </div>
+
                             <div class="form-group" style="margin-bottom: 12px;">
                                 <label>تصویر پس‌زمینه معدن روباز و دامپتراک</label>
                                 <input type="text" id="set-bg-url" class="form-control" placeholder="پیش‌فرض: mine_bg.jpg">
                                 <div style="display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap;">
-                                    <label class="btn btn-mining" style="cursor: pointer;">🖼️ انتخاب عکس از گالری/کامپیوتر<input type="file" accept="image/*" style="display: none;" onchange="uploadBgImage(event)"></label>
+                                    <label class="btn btn-mining" style="cursor: pointer;">🖼️ انتخاب عکس پس‌زمینه<input type="file" accept="image/*" style="display: none;" onchange="uploadBgImage(event)"></label>
                                     <button type="button" class="btn" onclick="resetBgImage()">🔄 تصویر پیش‌فرض (mine_bg.jpg)</button>
                                 </div>
                             </div>
@@ -855,6 +996,12 @@
                 </div>
             </section>
 
+            <!-- PRINT SIGNATURES (ONLY ON PRINT) -->
+            <div class="print-only print-signatures">
+                <div><strong>تنظیم‌کننده (مدیر ارشد HSE)</strong><br><br>امضاء و مهر: ___________________</div>
+                <div><strong>تاییدکننده (مدیرعامل / مدیریت معدن)</strong><br><br>امضاء و مهر: ___________________</div>
+            </div>
+
         </main>
     </div>
 
@@ -866,6 +1013,19 @@
         try {
             if (window.supabase) hseDb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
         } catch (e) { console.warn('Supabase init warning:', e); }
+
+        // ------- تاریخ شمسی (بدون کتابخانه خارجی) -------
+        function toShamsi(isoDate) {
+            if (!isoDate) return '-';
+            try {
+                const d = new Date(isoDate + (isoDate.length === 10 ? 'T12:00:00' : ''));
+                if (isNaN(d)) return isoDate;
+                return new Intl.DateTimeFormat('fa-IR', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+            } catch { return isoDate; }
+        }
+        function todayShamsi() {
+            return new Intl.DateTimeFormat('fa-IR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
+        }
 
         const checklistQuestionsMap = {
             "پیش‌ازکار دامپتراک و ماشین‌آلات": [
@@ -890,15 +1050,12 @@
         };
 
         async function insertToCloud(tableName, payload) {
-            if (!hseDb) return { success: false, error: 'کتابخانه Supabase بارگذاری نشده' };
+            if (!hseDb) return { success: false };
             try {
                 const { data, error } = await hseDb.from(tableName).insert([payload]).select();
                 if (error) throw error;
                 return { success: true, data };
-            } catch (err) {
-                console.warn(`Cloud insert skipped (${tableName}):`, err.message);
-                return { success: false, error: err.message };
-            }
+            } catch (err) { return { success: false, error: err.message }; }
         }
 
         async function uploadFileToCloud(file, folder) {
@@ -911,7 +1068,7 @@
                         const { data } = hseDb.storage.from('hse-files').getPublicUrl(path);
                         return { url: data.publicUrl, name: file.name };
                     }
-                } catch (e) { console.warn('Storage fallback to local base64:', e.message); }
+                } catch {}
             }
             return new Promise((resolve) => {
                 const r = new FileReader();
@@ -924,7 +1081,7 @@
             const badge = document.getElementById('cloud-sync-badge');
             if (!hseDb) { if (badge) badge.innerText = '🟠 آفلاین'; return; }
             try {
-                if (badge) badge.innerText = '⏳ در حال همگام‌سازی...';
+                if (badge) badge.innerText = '⏳ همگام‌سازی...';
                 const [incRes, moRes, btRes, ptwRes, hlRes, emRes, conRes] = await Promise.all([
                     hseDb.from('hse_incidents').select('*').order('id', { ascending: false }),
                     hseDb.from('hse_mine_ops').select('*').order('id', { ascending: false }),
@@ -935,111 +1092,74 @@
                     hseDb.from('hse_contractors').select('*').order('id', { ascending: false })
                 ]);
                 let totalSynced = 0;
-                if (incRes.data && incRes.data.length) {
-                    db.incidents = incRes.data.map(item => ({ type: item.event_type || '', desc: item.description || '', rca: item.rca || '', capa: item.capa || '', status: item.status || 'در حال پیگیری' }));
-                    totalSynced += incRes.data.length;
-                }
-                if (moRes.data && moRes.data.length) {
-                    db.mineOps = moRes.data.map(item => ({ zone: item.zone || '', type: item.op_type || '', desc: item.description || '', status: item.status || 'ایمن و مطابق استاندارد' }));
-                    totalSynced += moRes.data.length;
-                }
-                if (btRes.data && btRes.data.length) {
-                    db.bowtie = btRes.data.map(item => ({ job: item.job || '', event: item.top_event || '', prev: item.preventive || '', mit: item.mitigative || '', level: item.risk_level || 'متوسط' }));
-                    totalSynced += btRes.data.length;
-                }
-                if (ptwRes.data && ptwRes.data.length) {
-                    db.ptw = ptwRes.data.map(item => ({ num: item.ptw_num || '', type: item.ptw_type || '', loc: item.location || '', tbm: item.tbm || '', status: item.status || 'فعال' }));
-                    totalSynced += ptwRes.data.length;
-                }
-                if (hlRes.data && hlRes.data.length) {
-                    db.health = hlRes.data.map(item => ({ name: item.person_name || '', factor: item.factor || '', result: item.result || '', status: item.status || 'بلامانع' }));
-                    totalSynced += hlRes.data.length;
-                }
-                if (emRes.data && emRes.data.length) {
-                    db.emergency = emRes.data.map(item => ({ title: item.title || '', time: item.response_time || 4, notes: item.notes || '', status: item.status || 'آماده عملیاتی' }));
-                    totalSynced += emRes.data.length;
-                }
-                if (conRes.data && conRes.data.length) {
-                    db.contractors = conRes.data.map(item => ({ name: item.name || '', area: item.area || '', score: item.score || 0, note: item.note || '' }));
-                    totalSynced += conRes.data.length;
-                }
+                if (incRes.data?.length) { db.incidents = incRes.data.map(i => ({ type: i.event_type || '', desc: i.description || '', rca: i.rca || '', capa: i.capa || '', status: i.status || 'در حال پیگیری' })); totalSynced += incRes.data.length; }
+                if (moRes.data?.length) { db.mineOps = moRes.data.map(i => ({ zone: i.zone || '', type: i.op_type || '', desc: i.description || '', status: i.status || 'ایمن و مطابق استاندارد' })); totalSynced += moRes.data.length; }
+                if (btRes.data?.length) { db.bowtie = btRes.data.map(i => ({ job: i.job || '', event: i.top_event || '', prev: i.preventive || '', mit: i.mitigative || '', level: i.risk_level || 'متوسط' })); totalSynced += btRes.data.length; }
+                if (ptwRes.data?.length) { db.ptw = ptwRes.data.map(i => ({ num: i.ptw_num || '', type: i.ptw_type || '', loc: i.location || '', tbm: i.tbm || '', status: i.status || 'فعال' })); totalSynced += ptwRes.data.length; }
+                if (hlRes.data?.length) { db.health = hlRes.data.map(i => ({ name: i.person_name || '', factor: i.factor || '', result: i.result || '', status: i.status || 'بلامانع' })); totalSynced += hlRes.data.length; }
+                if (emRes.data?.length) { db.emergency = emRes.data.map(i => ({ title: i.title || '', time: i.response_time || 4, notes: i.notes || '', status: i.status || 'آماده عملیاتی' })); totalSynced += emRes.data.length; }
+                if (conRes.data?.length) { db.contractors = conRes.data.map(i => ({ name: i.name || '', area: i.area || '', score: i.score || 0, note: i.note || '' })); totalSynced += conRes.data.length; }
 
                 try {
                     const anomRes = await hseDb.from('anomalies').select('*').order('created_at', { ascending: false });
-                    if (anomRes.data && anomRes.data.length) {
-                        db.anomalies = anomRes.data.map(a => ({
-                            date: a.obs_date || '', shift: a.shift || '', type: a.obs_type || '', risk: a.risk_level || 'متوسط',
-                            loc: a.location || '', contractor: a.contractor || '', desc: a.description || '',
-                            action: a.immediate_action || '', status: a.status || 'باز', fileUrl: a.attachment_url || '', fileName: a.attachment_url ? 'پیوست ابری' : ''
-                        }));
+                    if (anomRes.data?.length) {
+                        db.anomalies = anomRes.data.map(a => ({ date: a.obs_date || '', shift: a.shift || '', type: a.obs_type || '', risk: a.risk_level || 'متوسط', loc: a.location || '', contractor: a.contractor || '', desc: a.description || '', action: a.immediate_action || '', status: a.status || 'باز', fileUrl: a.attachment_url || '', fileName: a.attachment_url ? 'پیوست ابری' : '' }));
                         totalSynced += anomRes.data.length;
                     }
-                } catch (_) {}
-
+                } catch {}
                 try {
                     const chkRes = await hseDb.from('checklists').select('*').order('created_at', { ascending: false });
-                    if (chkRes.data && chkRes.data.length) {
-                        db.checklists = chkRes.data.map(c => ({
-                            date: c.insp_date || '', category: c.category || '', area: c.equipment_or_area || '',
-                            inspector: c.inspector || '', score: Number(c.score_percent || 0), notes: c.notes || '',
-                            fileUrl: c.attachment_url || '', fileName: c.attachment_url ? 'پیوست ابری' : ''
-                        }));
+                    if (chkRes.data?.length) {
+                        db.checklists = chkRes.data.map(c => ({ date: c.insp_date || '', category: c.category || '', area: c.equipment_or_area || '', inspector: c.inspector || '', score: Number(c.score_percent || 0), notes: c.notes || '', fileUrl: c.attachment_url || '', fileName: c.attachment_url ? 'پیوست ابری' : '' }));
                         totalSynced += chkRes.data.length;
                     }
-                } catch (_) {}
-
+                } catch {}
                 saveDB();
-                if (badge) badge.innerText = `🟢 کل سامانه همگام (${totalSynced} رکورد)`;
-            } catch (err) {
-                if (badge) badge.innerText = '🔴 خطا در اتصال ابری';
-            }
+                if (badge) badge.innerText = `🟢 همگام (${totalSynced} رکورد)`;
+            } catch { if (badge) badge.innerText = '🔴 خطا در اتصال ابری'; }
         }
 
         const initialState = {
-            settings: {
-                orgName: 'شرکت معدنی و صنعتی گهر پویش گام (معدن شماره ۲)',
-                subName: 'عملیات استخراج روباز سنگ آهن و ناوگان دامپتراک کوماتسو',
-                logoUrl: '', bgUrl: '', frVal: 0.38, frTarget: 0.50, theme: 'iron-pit-pro', apiKey: ''
-            },
-            users: [
-                { username: 'admin', password: '1234', role: 'مدیر ارشد HSE' },
-                { username: 'ceo', password: '1234', role: 'مدیریت ارشد / مدیرعامل' }
+            settings: { orgName: 'شرکت معدنی و صنعتی گهر پویش گام (معدن شماره ۲)', subName: 'عملیات استخراج روباز سنگ آهن و ناوگان دامپتراک کوماتسو', logoUrl: '', bgUrl: '', frVal: 0.38, frTarget: 0.50, theme: 'iron-pit-pro', apiKey: '' },
+            users: [{ username: 'admin', password: '1234', role: 'مدیر ارشد HSE' }, { username: 'ceo', password: '1234', role: 'مدیریت ارشد / مدیرعامل' }],
+            capas: [
+                { title: 'تعویض پروژکتورهای خاموش برج نوری شماره ۳', owner: 'واحد برق و تاسیسات', due: '2026-12-15', priority: 'فوری', status: 'باز' },
+                { title: 'اصلاح ارتفاع خاکریز رمپ خروجی پله ۱۱۲۰', owner: 'سرپرست عملیات معدن', due: '2026-12-25', priority: 'بالا', status: 'در حال اقدام' }
             ],
-            anomalies: [],
-            checklists: [],
+            trainings: [
+                { name: 'رضا کریمی', role: 'اپراتور دامپتراک کوماتسو', course: 'رانندگی ایمن در معادن روباز', date: '2026-01-10', expiry: '2027-01-10' },
+                { name: 'محمد صادقی', role: 'تکنسین برق سنگ‌شکن', course: 'ایزولاسیون انرژی (LOTO)', date: '2025-11-20', expiry: '2026-11-20' }
+            ],
+            mapPins: [
+                { x: 42, y: 65, title: 'رمپ خروجی پله ۱۱۲۰ - تردد سنگین دامپتراک', level: 'بالا', date: '2026-12-19' }
+            ],
+            anomalies: [], checklists: [],
             mineOps: [
-                { zone: 'جبهه استخراجی شمالی - پله ۱۱۲۰', type: 'ارتفاع و استحکام خاکریز ایمنی (Berm)', desc: 'ارتفاع خاکریز ۱.۹ متر (مطابق با نصف قطر چرخ دامپتراک کوماتسو HD785)', status: 'ایمن و مطابق استاندارد' },
-                { zone: 'رمپ خروجی سنگ‌شکن اولیه', type: 'روشنایی برج‌های نوری و دید در شب', desc: 'خاموشی دو پروژکتور برج نوری شماره ۳ در شیفت شب', status: 'نیازمند اصلاح فوری' }
+                { zone: 'جبهه استخراجی شمالی - پله ۱۱۲۰', type: 'ارتفاع و استحکام خاکریز ایمنی (Berm)', desc: 'ارتفاع خاکریز ۱.۹ متر مطابق استاندارد', status: 'ایمن و مطابق استاندارد' },
+                { zone: 'رمپ خروجی سنگ‌شکن اولیه', type: 'روشنایی برج‌های نوری و دید در شب', desc: 'خاموشی دو پروژکتور برج نوری شماره ۳', status: 'نیازمند اصلاح فوری' }
             ],
             bowtie: [
-                { job: 'حمل بایت با دامپتراک کوماتسو', event: 'خروج از جاده یا سقوط از لبه پله', prev: 'تست هوشیاری اپراتور، محدودیت سرعت ۳۰ کیلومتر', mit: 'خاکریز ایمنی استاندارد، کابین ROPS، کمربند ایمنی', level: 'بالا' },
-                { job: 'عملیات حفاری و آتشکاری', event: 'پرتاب سنگ (Flyrock) و موج انفجار', prev: 'محاسبه خرج ویژه، تخلیه شعاع ۵۰۰ متری', mit: 'پناهگاه انفجار، آژیر هشدار، تیم واکنش اضطراری', level: 'متوسط' }
+                { job: 'حمل بایت با دامپتراک کوماتسو', event: 'خروج از جاده یا سقوط از لبه پله', prev: 'تست هوشیاری، محدودیت سرعت ۳۰ کیلومتر', mit: 'خاکریز ایمنی استاندارد، کابین ROPS', level: 'بالا' },
+                { job: 'عملیات حفاری و آتشکاری', event: 'پرتاب سنگ (Flyrock)', prev: 'تخلیه شعاع ۵۰۰ متری', mit: 'پناهگاه انفجار و آژیر هشدار', level: 'متوسط' }
             ],
-            ptw: [
-                { num: 'PTW-1405-41', type: 'ایزولاسیون انرژی و تعمیرات (LOTO)', loc: 'نوار نقاله اصلی سنگ‌شکن', tbm: '۶ نفر - نصب قفل و تگ شخصی', status: 'فعال' },
-                { num: 'PTW-1405-42', type: 'کار گرم (جوشکاری/برشکاری در کارگاه)', loc: 'تعمیرگاه ماشین‌آلات سنگین', tbm: '۴ نفر - استقرار کپسول پودر و گاز', status: 'فعال' }
-            ],
-            incidents: [
-                { type: 'شبه‌حادثه (Near-Miss)', desc: 'نزدیک شدن بیش از حد لودر به حریم چال‌های خرج‌گذاری شده', rca: 'عدم نصب نوار خطر', capa: 'فنس‌کشی رنگی بلوک آتشکاری', status: 'انجام و تایید شده' }
-            ],
-            health: [
-                { name: 'اپراتوران دستگاه‌های حفاری (۸ نفر)', factor: 'گردوغبار آزاد سیلیس و اکسید آهن', result: 'الزام استفاده از ماسک FFP3', status: 'بلامانع' }
-            ],
-            emergency: [
-                { title: 'مانور حریق موتور و نجات اپراتور دامپتراک', time: 4, notes: 'حضور تیم آتش‌نشانی در ۴ دقیقه', status: 'آماده عملیاتی' }
-            ],
-            contractors: [
-                { name: 'شرکت پیمانکاری استخراج و بارگیری', area: 'ارزیابی ماهانه HSE پیمانکار', score: 92, note: 'رعایت کامل PPE و TBM' }
-            ]
+            ptw: [{ num: 'PTW-1405-41', type: 'ایزولاسیون انرژی و تعمیرات (LOTO)', loc: 'نوار نقاله اصلی', tbm: '۶ نفر - نصب قفل و تگ شخصی', status: 'فعال' }],
+            incidents: [{ type: 'شبه‌حادثه (Near-Miss)', desc: 'نزدیک شدن لودر به حریم چال‌های خرج‌گذاری', rca: 'عدم نصب نوار خطر', capa: 'فنس‌کشی رنگی بلوک آتشکاری', status: 'انجام و تایید شده' }],
+            health: [{ name: 'اپراتوران حفاری (۸ نفر)', factor: 'گردوغبار آزاد سیلیس', result: 'الزام ماسک FFP3', status: 'بلامانع' }],
+            emergency: [{ title: 'مانور حریق موتور دامپتراک', time: 4, notes: 'حضور تیم آتش‌نشانی در ۴ دقیقه', status: 'آماده عملیاتی' }],
+            contractors: [{ name: 'شرکت پیمانکاری استخراج و بارگیری', area: 'ارزیابی ماهانه HSE', score: 92, note: 'رعایت کامل PPE و TBM' }]
         };
 
         let db = JSON.parse(localStorage.getItem('openpit_hse_enterprise_v1')) || initialState;
         if (!Array.isArray(db.anomalies)) db.anomalies = [];
         if (!Array.isArray(db.checklists)) db.checklists = [];
+        if (!Array.isArray(db.capas)) db.capas = initialState.capas;
+        if (!Array.isArray(db.trainings)) db.trainings = initialState.trainings;
+        if (!Array.isArray(db.mapPins)) db.mapPins = initialState.mapPins;
+        let currentCapaFilter = 'all';
 
         function saveDB() {
             try { localStorage.setItem('openpit_hse_enterprise_v1', JSON.stringify(db)); }
-            catch (e) { alert('حافظه مرورگر پر است؛ لطفاً از عکس کم‌حجم‌تر استفاده کنید.'); }
+            catch { alert('حافظه مرورگر پر است؛ لطفاً از تصاویر کم‌حجم‌تر استفاده کنید.'); }
             renderAll();
         }
 
@@ -1052,6 +1172,7 @@
                 sessionStorage.setItem('hse_logged_user', JSON.stringify(found));
                 document.getElementById('login-screen').style.display = 'none';
                 document.getElementById('current-user-badge').innerText = `${found.username} (${found.role})`;
+                document.getElementById('print-user-name').innerText = `${found.username} (${found.role})`;
                 renderAll(); syncAllFromCloud();
             } else { alert('نام کاربری یا رمز عبور اشتباه است.'); }
         }
@@ -1060,6 +1181,7 @@
             const u = JSON.parse(sessionStorage.getItem('hse_logged_user'));
             document.getElementById('login-screen').style.display = 'none';
             document.getElementById('current-user-badge').innerText = `${u.username} (${u.role})`;
+            document.getElementById('print-user-name').innerText = `${u.username} (${u.role})`;
         }
 
         function switchTab(id, el) {
@@ -1069,19 +1191,89 @@
             if (el) { el.classList.add('active'); document.getElementById('header-title').innerText = el.innerText.replace(/^[^\s]+\s/, ''); }
         }
 
+        function printExecutiveReport() {
+            document.getElementById('print-date-shamsi').innerText = todayShamsi();
+            window.print();
+        }
+
         function cycleTheme() {
             const themes = ['iron-pit-pro', 'command-center', 'light'];
             db.settings.theme = themes[(themes.indexOf(db.settings.theme) + 1) % themes.length];
             saveDB();
         }
+
+        // ------- آپلود لوگو و پس‌زمینه -------
+        function uploadLogoImage(e) {
+            const file = e.target.files[0]; if (!file) return;
+            const r = new FileReader();
+            r.onload = ev => { db.settings.logoUrl = ev.target.result; saveDB(); alert('✅ لوگوی سازمان با موفقیت تغییر یافت.'); };
+            r.readAsDataURL(file);
+        }
+        function resetLogoImage() { db.settings.logoUrl = ''; saveDB(); }
         function uploadBgImage(e) {
             const file = e.target.files[0]; if (!file) return;
             const r = new FileReader();
-            r.onload = ev => { db.settings.bgUrl = ev.target.result; saveDB(); alert('تصویر پس‌زمینه اعمال شد.'); };
+            r.onload = ev => { db.settings.bgUrl = ev.target.result; saveDB(); alert('✅ تصویر پس‌زمینه اعمال شد.'); };
             r.readAsDataURL(file);
         }
         function resetBgImage() { db.settings.bgUrl = ''; saveDB(); }
 
+        // ------- CAPA Tracker -------
+        function addCapa(e) {
+            e.preventDefault();
+            db.capas.unshift({
+                title: document.getElementById('capa-title').value,
+                owner: document.getElementById('capa-owner').value,
+                due: document.getElementById('capa-due').value,
+                priority: document.getElementById('capa-priority').value,
+                status: document.getElementById('capa-status').value
+            });
+            e.target.reset();
+            saveDB();
+        }
+        function closeCapa(idx) { db.capas[idx].status = 'بسته شده'; saveDB(); }
+        function setCapaFilter(f) { currentCapaFilter = f; renderAll(); }
+        function isOverdue(capa) {
+            if (capa.status === 'بسته شده' || !capa.due) return false;
+            return new Date(capa.due + 'T23:59:59') < new Date();
+        }
+
+        // ------- Training -------
+        function addTraining(e) {
+            e.preventDefault();
+            db.trainings.unshift({
+                name: document.getElementById('tr-name').value,
+                role: document.getElementById('tr-role').value,
+                course: document.getElementById('tr-course').value,
+                date: document.getElementById('tr-date').value,
+                expiry: document.getElementById('tr-expiry').value
+            });
+            e.target.reset();
+            saveDB();
+        }
+        function trainingStatus(expiry) {
+            if (!expiry) return { label: 'نامشخص', cls: 'badge-med', alert: false };
+            const diffDays = Math.ceil((new Date(expiry + 'T23:59:59') - new Date()) / (1000 * 60 * 60 * 24));
+            if (diffDays < 0) return { label: `منقضی (${Math.abs(diffDays)} روز پیش)`, cls: 'badge-high', alert: true };
+            if (diffDays <= 30) return { label: `انقضا تا ${diffDays} روز دیگر`, cls: 'badge-med', alert: true };
+            return { label: `معتبر (${diffDays} روز)`, cls: 'badge-low', alert: false };
+        }
+
+        // ------- Pit Risk Map -------
+        function addMapPin(e) {
+            if (e.target.classList.contains('risk-pin')) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            const x = Math.round(((e.clientX - rect.left) / rect.width) * 1000) / 10;
+            const y = Math.round(((e.clientY - rect.top) / rect.height) * 1000) / 10;
+            const titleInput = document.getElementById('pin-title').value.trim();
+            const title = titleInput || `نقطه ریسک #${db.mapPins.length + 1}`;
+            const level = document.getElementById('pin-level').value;
+            db.mapPins.unshift({ x, y, title, level, date: new Date().toISOString().split('T')[0] });
+            document.getElementById('pin-title').value = '';
+            saveDB();
+        }
+
+        // ------- چک‌لیست‌ها -------
         function renderChecklistQuestions() {
             const cat = document.getElementById('chk-category').value;
             const qs = checklistQuestionsMap[cat] || [];
@@ -1113,60 +1305,25 @@
             const cat = document.getElementById('chk-category').value;
             const qs = checklistQuestionsMap[cat] || [];
             const answers = {};
-            qs.forEach((q, i) => {
-                const el = document.querySelector(`input[name="chk_q_${i}"]:checked`);
-                answers[q] = el ? el.value : 'N/A';
-            });
+            qs.forEach((q, i) => { const el = document.querySelector(`input[name="chk_q_${i}"]:checked`); answers[q] = el ? el.value : 'N/A'; });
             const score = calcLiveChecklistScore();
-            const file = document.getElementById('chk-file').files[0];
-            const uploaded = await uploadFileToCloud(file, 'checklists');
-            const item = {
-                date: document.getElementById('chk-date').value,
-                category: cat,
-                area: document.getElementById('chk-area').value,
-                inspector: document.getElementById('chk-inspector').value,
-                score, notes: document.getElementById('chk-notes').value,
-                fileUrl: uploaded.url, fileName: uploaded.name
-            };
-            db.checklists.unshift(item);
-            e.target.reset();
+            const uploaded = await uploadFileToCloud(document.getElementById('chk-file').files[0], 'checklists');
+            const item = { date: document.getElementById('chk-date').value, category: cat, area: document.getElementById('chk-area').value, inspector: document.getElementById('chk-inspector').value, score, notes: document.getElementById('chk-notes').value, fileUrl: uploaded.url, fileName: uploaded.name };
+            db.checklists.unshift(item); e.target.reset();
             document.getElementById('chk-date').value = new Date().toISOString().split('T')[0];
-            renderChecklistQuestions();
-            saveDB();
-            await insertToCloud('checklists', {
-                insp_date: item.date, category: item.category, equipment_or_area: item.area,
-                inspector: item.inspector, score_percent: item.score, items: answers,
-                notes: item.notes, attachment_url: (item.fileUrl && !item.fileUrl.startsWith('data:')) ? item.fileUrl : null
-            });
+            renderChecklistQuestions(); saveDB();
+            await insertToCloud('checklists', { insp_date: item.date, category: item.category, equipment_or_area: item.area, inspector: item.inspector, score_percent: item.score, items: answers, notes: item.notes, attachment_url: (item.fileUrl && !item.fileUrl.startsWith('data:')) ? item.fileUrl : null });
             alert('✅ چک‌لیست بازرسی ذخیره شد.');
         }
 
         async function addAnomaly(e) {
             e.preventDefault();
-            const file = document.getElementById('anom-file').files[0];
-            const uploaded = await uploadFileToCloud(file, 'anomalies');
-            const item = {
-                date: document.getElementById('anom-date').value,
-                shift: document.getElementById('anom-shift').value,
-                type: document.getElementById('anom-type').value,
-                risk: document.getElementById('anom-risk').value,
-                loc: document.getElementById('anom-loc').value,
-                contractor: document.getElementById('anom-contractor').value,
-                status: document.getElementById('anom-status').value,
-                desc: document.getElementById('anom-desc').value,
-                action: document.getElementById('anom-action').value,
-                fileUrl: uploaded.url, fileName: uploaded.name
-            };
-            db.anomalies.unshift(item);
-            e.target.reset();
+            const uploaded = await uploadFileToCloud(document.getElementById('anom-file').files[0], 'anomalies');
+            const item = { date: document.getElementById('anom-date').value, shift: document.getElementById('anom-shift').value, type: document.getElementById('anom-type').value, risk: document.getElementById('anom-risk').value, loc: document.getElementById('anom-loc').value, contractor: document.getElementById('anom-contractor').value, status: document.getElementById('anom-status').value, desc: document.getElementById('anom-desc').value, action: document.getElementById('anom-action').value, fileUrl: uploaded.url, fileName: uploaded.name };
+            db.anomalies.unshift(item); e.target.reset();
             document.getElementById('anom-date').value = new Date().toISOString().split('T')[0];
             saveDB();
-            await insertToCloud('anomalies', {
-                obs_date: item.date, shift: item.shift, obs_type: item.type, risk_level: item.risk,
-                location: item.loc, contractor: item.contractor, status: item.status,
-                description: item.desc, immediate_action: item.action,
-                attachment_url: (item.fileUrl && !item.fileUrl.startsWith('data:')) ? item.fileUrl : null
-            });
+            await insertToCloud('anomalies', { obs_date: item.date, shift: item.shift, obs_type: item.type, risk_level: item.risk, location: item.loc, contractor: item.contractor, status: item.status, description: item.desc, immediate_action: item.action, attachment_url: (item.fileUrl && !item.fileUrl.startsWith('data:')) ? item.fileUrl : null });
             alert('✅ آنومالی با موفقیت ثبت شد.');
         }
 
@@ -1221,14 +1378,15 @@
             e.preventDefault();
             db.settings.orgName = document.getElementById('set-org-name').value;
             db.settings.subName = document.getElementById('set-sub-name').value;
-            db.settings.logoUrl = document.getElementById('set-logo-url').value;
+            const logoInput = document.getElementById('set-logo-url').value.trim();
+            if (logoInput) db.settings.logoUrl = logoInput;
             const bgInput = document.getElementById('set-bg-url').value.trim();
             if (bgInput) db.settings.bgUrl = bgInput;
             db.settings.frVal = parseFloat(document.getElementById('set-fr-val').value);
             db.settings.frTarget = parseFloat(document.getElementById('set-fr-target').value);
             db.settings.theme = document.getElementById('set-theme').value;
             db.settings.apiKey = document.getElementById('set-api-key').value.trim();
-            saveDB(); alert('تنظیمات ذخیره شد.');
+            saveDB(); alert('✅ تنظیمات ذخیره و اعمال شد.');
         }
         function delRow(key, idx) {
             if (key === 'users' && db.users.length <= 1) return alert('حداقل یک کاربر مدیر باید وجود داشته باشد.');
@@ -1246,72 +1404,49 @@
         async function generateSmartReport(mode) {
             const box = document.getElementById('ai-output-box');
             box.style.display = 'block';
-
-            const openInc = db.incidents.filter(i => i.status !== 'انجام و تایید شده');
+            const overdueCount = db.capas.filter(isOverdue).length;
+            const expTrainCount = db.trainings.filter(t => trainingStatus(t.expiry).alert).length;
+            const highRisks = db.bowtie.filter(b => b.level === 'بالا');
             const openAnom = db.anomalies.filter(a => a.status !== 'بسته شده');
             const openMine = db.mineOps.filter(m => m.status !== 'ایمن و مطابق استاندارد');
-            const highRisks = db.bowtie.filter(b => b.level === 'بالا');
-            const activePtw = db.ptw.filter(p => p.status === 'فعال');
 
-            let localAnalysis = '';
-            if (mode === 'ceo') {
-                localAnalysis = `📊 گزارش خلاصه مدیریتی HSE - ${db.settings.orgName}\n━━━━━━━━━━━━━━━━━━\n` +
-                    `• نرخ تکرار حوادث (FR): ${db.settings.frVal} (هدف: زیر ${db.settings.frTarget})\n` +
-                    `• ریسک‌های بحرانی Bow Tie: ${highRisks.length} مورد\n` +
-                    `• آنومالی‌های باز: ${openAnom.length} مورد | چک‌لیست‌های ثبت‌شده: ${db.checklists.length} مورد\n` +
-                    `• نواقص باز جاده/عملیات: ${openMine.length} مورد | CAPA باز حوادث: ${openInc.length} مورد`;
-            } else if (mode === 'drill') {
-                localAnalysis = `🚒 سناریوی پیشنهادی مانور:\nبرخورد دامپتراک کوماتسو با خاکریز ایمنی در رمپ خروجی هنگام شیفت شب و نشت سوخت/حریق موتور. هدف: رسیدن تیم امداد زیر ۵ دقیقه.`;
-            } else {
-                localAnalysis = `🌙 ارزیابی ریسک عملیات شبانه:\nبررسی برج‌های نوری، کنترل خستگی اپراتورها در بازه ۲ تا ۵ بامداد، و سلامت بوق دنده‌عقب و چراغ گردان ماشین‌آلات.`;
-            }
+            let localAnalysis = `📊 گزارش خلاصه مدیریتی HSE (${todayShamsi()}) - ${db.settings.orgName}\n━━━━━━━━━━━━━━━━━━\n` +
+                `• نرخ تکرار حوادث (FR): ${db.settings.frVal} (هدف: زیر ${db.settings.frTarget})\n` +
+                `• اقدامات CAPA عقب‌افتاده: ${overdueCount} مورد\n` +
+                `• گواهینامه‌های آموزشی منقضی / رو به اتمام: ${expTrainCount} نفر\n` +
+                `• نقاط ریسک ثبت‌شده روی نقشه معدن: ${db.mapPins.length} نقطه | ریسک‌های بحرانی Bow Tie: ${highRisks.length} مورد\n` +
+                `• آنومالی‌های باز: ${openAnom.length} مورد | نواقص جاده: ${openMine.length} مورد`;
 
             const apiKey = (db.settings.apiKey || '').trim();
-            if (!apiKey) {
-                box.innerText = localAnalysis + `\n\n(💡 برای دریافت تحلیل هوشمند و پویا، کلید Gemini API را در بخش تنظیمات وارد و ذخیره کنید.)`;
-                return;
-            }
+            if (!apiKey) { box.innerText = localAnalysis; return; }
 
-            box.innerText = '⏳ در حال تحلیل هوشمند داده‌های معدن با Google Gemini API...';
-
+            box.innerText = '⏳ در حال تحلیل هوشمند داده‌های معدن با Google Gemini...';
             const summaryData = {
-                orgName: db.settings.orgName,
-                frVal: db.settings.frVal,
-                frTarget: db.settings.frTarget,
-                activePtwCount: activePtw.length,
-                highRisks: highRisks.map(r => r.job + ': ' + r.event),
-                openAnomalies: openAnom.slice(0, 10).map(a => `${a.loc} - ${a.type} (${a.risk}): ${a.desc}`),
-                openMineOps: openMine.map(m => `${m.zone} - ${m.type}: ${m.desc}`),
-                openIncidents: openInc.map(i => `${i.type}: ${i.desc} | RCA: ${i.rca}`),
-                checklistsCount: db.checklists.length
+                dateShamsi: todayShamsi(), orgName: db.settings.orgName, frVal: db.settings.frVal, frTarget: db.settings.frTarget,
+                overdueCapas: db.capas.filter(isOverdue).map(c => c.title + ' (' + c.owner + ')'),
+                expiringTrainings: db.trainings.filter(t => trainingStatus(t.expiry).alert).map(t => `${t.name} - ${t.course}`),
+                mapPins: db.mapPins.slice(0, 8), highRisks: highRisks.map(r => r.job + ': ' + r.event),
+                openAnomalies: openAnom.slice(0, 8).map(a => `${a.loc}: ${a.desc}`),
+                openMineOps: openMine.map(m => `${m.zone}: ${m.desc}`)
             };
-
-            let promptText = '';
-            if (mode === 'ceo') {
-                promptText = `به عنوان مدیر ارشد HSE یک معدن روباز سنگ آهن، یک گزارش اجرایی حرفه‌ای، خلاصه و ساختاریافته به زبان فارسی برای مدیرعامل بر اساس داده‌های زیر بنویس. اولویت‌های اقدام اصلاحی (CAPA) و ریسک‌های بحرانی را برجسته کن:\n${JSON.stringify(summaryData, null, 2)}`;
-            } else if (mode === 'drill') {
-                promptText = `به عنوان کارشناس واکنش اضطراری معدن روباز سنگ آهن، بر اساس داده‌های زیر یک سناریوی مانور اضطراری واقعی و گام‌به‌گام (شامل زمان‌بندی، نقش تیم‌ها و معیار ارزیابی) به زبان فارسی طراحی کن:\n${JSON.stringify(summaryData, null, 2)}`;
-            } else {
-                promptText = `به عنوان متخصص ایمنی معادن روباز، یک ارزیابی ریسک و چک‌لیست کنترلی برای عملیات شبانه ناوگان دامپتراک کوماتسو بر اساس داده‌های زیر به زبان فارسی ارائه بده:\n${JSON.stringify(summaryData, null, 2)}`;
-            }
+            const promptText = mode === 'ceo'
+                ? `به عنوان مدیر ارشد HSE یک معدن روباز سنگ آهن، یک گزارش اجرایی حرفه‌ای به زبان فارسی برای مدیرعامل بر اساس داده‌های زیر بنویس:\n${JSON.stringify(summaryData, null, 2)}`
+                : mode === 'drill'
+                    ? `یک سناریوی مانور اضطراری واقعی و زمان‌بندی‌شده به زبان فارسی برای معدن روباز سنگ آهن بر اساس این داده‌ها طراحی کن:\n${JSON.stringify(summaryData, null, 2)}`
+                    : `یک ارزیابی ریسک و چک‌لیست کنترلی عملیات شبانه دامپتراک کوماتسو بر اساس این داده‌ها به زبان فارسی بنویس:\n${JSON.stringify(summaryData, null, 2)}`;
 
             try {
                 const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{ parts: [{ text: promptText }] }]
-                    })
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
                 });
                 const data = await res.json();
-                if (!res.ok || data.error) {
-                    throw new Error((data.error && data.error.message) ? data.error.message : `HTTP ${res.status}`);
-                }
+                if (!res.ok || data.error) throw new Error(data.error?.message || `HTTP ${res.status}`);
                 const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-                if (!aiText) throw new Error('پاسخی از هوش مصنوعی دریافت نشد.');
+                if (!aiText) throw new Error('پاسخی دریافت نشد.');
                 box.innerText = `✨ تحلیل هوشمند Gemini:\n━━━━━━━━━━━━━━━━━━\n${aiText}`;
             } catch (err) {
-                box.innerText = `⚠️ خطا در ارتباط با Gemini API (${err.message}).\nنمایش گزارش داخلی:\n\n${localAnalysis}`;
+                box.innerText = `⚠️ خطا در Gemini API (${err.message}).\n\n${localAnalysis}`;
             }
         }
 
@@ -1320,42 +1455,101 @@
             document.documentElement.setAttribute('data-theme', db.settings.theme);
             const activeBg = db.settings.bgUrl ? db.settings.bgUrl : 'mine_bg.jpg';
             document.documentElement.style.setProperty('--pit-bg-image', `url("${activeBg}")`);
+            document.getElementById('pit-map-img').src = activeBg;
+
+            document.getElementById('topbar-shamsi-date').innerText = `📅 ${todayShamsi()}`;
+            document.getElementById('print-date-shamsi').innerText = todayShamsi();
             document.getElementById('sidebar-org-name').innerText = db.settings.orgName;
             document.getElementById('sidebar-sub-name').innerText = db.settings.subName;
             document.getElementById('login-org-title').innerText = db.settings.orgName;
-            document.getElementById('sidebar-logo').innerHTML = db.settings.logoUrl ? `<img src="${db.settings.logoUrl}" alt="Logo">` : 'HSE';
+            document.getElementById('print-org-name').innerText = db.settings.orgName;
+            document.getElementById('print-sub-name').innerText = db.settings.subName;
+
+            const logoHtml = db.settings.logoUrl ? `<img src="${db.settings.logoUrl}" alt="Logo">` : 'HSE';
+            document.getElementById('sidebar-logo').innerHTML = logoHtml;
+            document.getElementById('login-logo').innerHTML = logoHtml;
+            const printLogo = document.getElementById('print-logo-img');
+            if (db.settings.logoUrl) { printLogo.src = db.settings.logoUrl; printLogo.style.display = 'block'; } else { printLogo.style.display = 'none'; }
 
             document.getElementById('set-org-name').value = db.settings.orgName;
             document.getElementById('set-sub-name').value = db.settings.subName;
-            document.getElementById('set-logo-url').value = db.settings.logoUrl;
+            document.getElementById('set-logo-url').value = (db.settings.logoUrl && !db.settings.logoUrl.startsWith('data:')) ? db.settings.logoUrl : '';
             document.getElementById('set-bg-url').value = (db.settings.bgUrl && !db.settings.bgUrl.startsWith('data:')) ? db.settings.bgUrl : '';
             document.getElementById('set-fr-val').value = db.settings.frVal;
             document.getElementById('set-fr-target').value = db.settings.frTarget;
             document.getElementById('set-theme').value = db.settings.theme;
             document.getElementById('set-api-key').value = db.settings.apiKey;
 
-            const activePtw = db.ptw.filter(p => p.status === 'فعال').length;
-            const openInc = db.incidents.filter(i => i.status === 'در حال پیگیری').length;
-            const openMine = db.mineOps.filter(m => m.status !== 'ایمن و مطابق استاندارد').length;
-            const openAnom = db.anomalies.filter(a => a.status !== 'بسته شده').length;
-            const totalOpen = openInc + openMine + openAnom;
+            const overdueCapas = db.capas.filter(isOverdue);
+            const openCapasCount = db.capas.filter(c => c.status !== 'بسته شده').length;
+            const expiringTrainings = db.trainings.filter(t => trainingStatus(t.expiry).alert).length;
             const avgContractorScore = db.contractors.length ? Math.round(db.contractors.reduce((a, b) => a + b.score, 0) / db.contractors.length) : 90;
-            const safetyScore = Math.max(50, Math.min(100, avgContractorScore - (totalOpen * 2)));
+            const safetyScore = Math.max(50, Math.min(100, avgContractorScore - (overdueCapas.length * 4)));
 
             document.getElementById('kpi-score').innerText = safetyScore + '%';
             document.getElementById('kpi-fr-display').innerText = db.settings.frVal;
             document.getElementById('kpi-fr-target-sub').innerText = `هدف مجتمع: زیر ${db.settings.frTarget}`;
-            document.getElementById('kpi-ptw-count').innerText = activePtw;
-            document.getElementById('kpi-open-items').innerText = totalOpen;
-            document.getElementById('kpi-anom-sub').innerText = `${openAnom} آنومالی | ${openInc} حادثه | ${openMine} جاده`;
-            document.getElementById('smart-insight-text').innerText = `امتیاز آمادگی ایمنی معدن ${safetyScore}% است. هم‌اکنون ${activePtw} مجوز کار فعال، ${openAnom} آنومالی باز و ${db.checklists.length} چک‌لیست ثبت شده است.`;
+            document.getElementById('kpi-overdue-count').innerText = overdueCapas.length;
+            document.getElementById('kpi-capa-sub').innerText = `از مجموع ${openCapasCount} اقدام باز`;
+            document.getElementById('kpi-expiring-training').innerText = expiringTrainings;
+            document.getElementById('smart-insight-text').innerText = `امتیاز ایمنی معدن ${safetyScore}% است. هم‌اکنون ${overdueCapas.length} اقدام CAPA عقب‌افتاده، ${expiringTrainings} گواهینامه در آستانه انقضا و ${db.mapPins.length} پین ریسک روی نقشه ثبت شده است.`;
 
-            const lastAnomTxt = db.anomalies.length ? `${db.anomalies[0].loc} (${db.anomalies[0].risk})` : 'آنومالی جدیدی ثبت نشده';
-            document.getElementById('live-logs-bar').innerHTML = `<b>LIVE LOGS:</b> &nbsp; آخرین آنومالی: ${lastAnomTxt} &nbsp; | &nbsp; مجوزهای فعال: ${activePtw} &nbsp; | &nbsp; چک‌لیست‌های ثبت‌شده: ${db.checklists.length}`;
+            const banner = document.getElementById('dashboard-overdue-banner');
+            if (overdueCapas.length > 0 || expiringTrainings > 0) {
+                banner.style.display = 'flex';
+                document.getElementById('dashboard-overdue-text').innerText = `⚠️ هشدار: ${overdueCapas.length} اقدام اصلاحی عقب‌افتاده و ${expiringTrainings} گواهینامه آموزشی منقضی/رو به اتمام وجود دارد!`;
+            } else { banner.style.display = 'none'; }
+
+            document.getElementById('live-logs-bar').innerHTML = `<b>LIVE LOGS:</b> &nbsp; CAPA عقب‌افتاده: ${overdueCapas.length} &nbsp; | &nbsp; پین‌های نقشه معدن: ${db.mapPins.length} &nbsp; | &nbsp; چک‌لیست‌ها: ${db.checklists.length} &nbsp; | &nbsp; آنومالی‌ها: ${db.anomalies.length}`;
+
+            // Render CAPA
+            const filteredCapas = db.capas.map((c, idx) => ({ ...c, idx })).filter(c => {
+                if (currentCapaFilter === 'open') return c.status !== 'بسته شده';
+                if (currentCapaFilter === 'closed') return c.status === 'بسته شده';
+                if (currentCapaFilter === 'overdue') return isOverdue(c);
+                return true;
+            });
+            document.getElementById('capa-table-body').innerHTML = filteredCapas.map(c => {
+                const od = isOverdue(c);
+                const statusBadge = c.status === 'بسته شده' ? '<span class="badge badge-low">بسته شده</span>' : od ? '<span class="badge badge-high">⏰ عقب‌افتاده</span>' : `<span class="badge badge-med">${c.status}</span>`;
+                return `<tr>
+                    <td><strong>${c.title}</strong></td><td>${c.owner}</td><td>${toShamsi(c.due)}</td>
+                    <td><span class="badge ${c.priority === 'فوری' || c.priority === 'بالا' ? 'badge-high' : 'badge-med'}">${c.priority}</span></td>
+                    <td>${statusBadge}</td>
+                    <td class="no-print">
+                        ${c.status !== 'بسته شده' ? `<button class="btn btn-primary" onclick="closeCapa(${c.idx})">✓ بستن</button>` : ''}
+                        <button class="btn btn-danger" onclick="delRow('capas', ${c.idx})">حذف</button>
+                    </td>
+                </tr>`;
+            }).join('');
+
+            // Render Trainings
+            document.getElementById('training-table-body').innerHTML = db.trainings.map((t, i) => {
+                const st = trainingStatus(t.expiry);
+                return `<tr>
+                    <td><strong>${t.name}</strong></td><td>${t.role || '-'}</td><td>${t.course}</td>
+                    <td>${toShamsi(t.date)}</td><td>${toShamsi(t.expiry)}</td>
+                    <td><span class="badge ${st.cls}">${st.label}</span></td>
+                    <td class="no-print"><button class="btn btn-danger" onclick="delRow('trainings', ${i})">حذف</button></td>
+                </tr>`;
+            }).join('');
+
+            // Render Map Pins
+            document.getElementById('pit-map-pins').innerHTML = db.mapPins.map((p, i) => {
+                const cls = p.level === 'بالا' ? 'pin-high' : (p.level === 'متوسط' ? 'pin-med' : 'pin-low');
+                return `<div class="risk-pin ${cls}" style="left:${p.x}%; top:${p.y}%;" title="${p.title} (${p.level})">${i + 1}</div>`;
+            }).join('');
+            document.getElementById('pins-table-body').innerHTML = db.mapPins.map((p, i) => `
+                <tr>
+                    <td><strong>#${i + 1}</strong></td><td>${p.title}</td>
+                    <td><span class="badge ${p.level === 'بالا' ? 'badge-high' : (p.level === 'متوسط' ? 'badge-med' : 'badge-low')}">${p.level}</span></td>
+                    <td>${toShamsi(p.date)}</td>
+                    <td class="no-print"><button class="btn btn-danger" onclick="delRow('mapPins', ${i})">حذف</button></td>
+                </tr>`).join('');
 
             document.getElementById('anomalies-table-body').innerHTML = db.anomalies.map((a, i) => `
                 <tr>
-                    <td>${a.date}<br><small style="color:#94a3b8">${a.shift}</small></td>
+                    <td>${toShamsi(a.date)}<br><small style="color:#94a3b8">${a.shift}</small></td>
                     <td><strong>${a.loc}</strong></td><td>${a.type}</td>
                     <td><span class="badge ${a.risk === 'بحرانی' || a.risk === 'بالا' ? 'badge-high' : (a.risk === 'متوسط' ? 'badge-med' : 'badge-low')}">${a.risk}</span></td>
                     <td>${a.desc}<br><small style="color:#10b981">${a.action || ''}</small></td>
@@ -1366,10 +1560,9 @@
 
             document.getElementById('checklists-table-body').innerHTML = db.checklists.map((c, i) => `
                 <tr>
-                    <td>${c.date}</td><td><strong>${c.category}</strong></td><td>${c.area}</td><td>${c.inspector}</td>
+                    <td>${toShamsi(c.date)}</td><td><strong>${c.category}</strong></td><td>${c.area}</td><td>${c.inspector}</td>
                     <td><span class="badge ${c.score >= 85 ? 'badge-low' : (c.score >= 65 ? 'badge-med' : 'badge-high')}">${c.score}%</span></td>
-                    <td>${renderAttachment(c.fileUrl, c.fileName)}</td>
-                    <td>${c.notes || '-'}</td>
+                    <td>${renderAttachment(c.fileUrl, c.fileName)}</td><td>${c.notes || '-'}</td>
                     <td class="no-print"><button class="btn btn-danger" onclick="delRow('checklists', ${i})">حذف</button></td>
                 </tr>`).join('');
 
@@ -1414,14 +1607,15 @@
 
         function exportToCSV() {
             let csv = "\uFEFFبخش,عنوان / کد,موضوع / جزئیات,اقدام / توضیحات,وضعیت / امتیاز\n";
+            db.capas.forEach(x => csv += `CAPA,"${x.title}","${x.owner}","سررسید: ${toShamsi(x.due)}","${x.status}"\n`);
+            db.trainings.forEach(x => csv += `آموزش,"${x.name}","${x.course}","انقضا: ${toShamsi(x.expiry)}","${trainingStatus(x.expiry).label}"\n`);
+            db.mapPins.forEach(x => csv += `نقشه ریسک,"${x.title}","سطح: ${x.level}","تاریخ: ${toShamsi(x.date)}","${x.x},${x.y}"\n`);
             db.anomalies.forEach(x => csv += `آنومالی,"${x.loc}","${x.type} (${x.risk})","${x.desc} | ${x.action}","${x.status}"\n`);
-            db.checklists.forEach(x => csv += `چک‌لیست,"${x.category}","${x.area} (${x.inspector})","${x.notes}","${x.score}%"\n`);
-            db.mineOps.forEach(x => csv += `عملیات معدن روباز,"${x.zone}","${x.type}","${x.desc}","${x.status}"\n`);
-            db.bowtie.forEach(x => csv += `ارزیابی BowTie,"${x.job}","${x.event}","پیشگیرانه: ${x.prev} | کاهنده: ${x.mit}","${x.level}"\n`);
-            db.ptw.forEach(x => csv += `مجوز کار PTW,"${x.num}","${x.type} (${x.loc})","${x.tbm}","${x.status}"\n`);
-            db.incidents.forEach(x => csv += `حوادث و RCA,"${x.type}","${x.desc}","RCA: ${x.rca} | CAPA: ${x.capa}","${x.status}"\n`);
-            db.health.forEach(x => csv += `طب کار,"${x.name}","${x.factor}","${x.result}","${x.status}"\n`);
-            db.contractors.forEach(x => csv += `ماشین‌آلات و پیمانکاران,"${x.name}","${x.area}","${x.note}","${x.score}"\n`);
+            db.checklists.forEach(x => csv += `چک‌لیست,"${x.category}","${x.area}","${x.notes}","${x.score}%"\n`);
+            db.mineOps.forEach(x => csv += `عملیات معدن,"${x.zone}","${x.type}","${x.desc}","${x.status}"\n`);
+            db.bowtie.forEach(x => csv += `BowTie,"${x.job}","${x.event}","پیشگیرانه: ${x.prev}","${x.level}"\n`);
+            db.ptw.forEach(x => csv += `PTW,"${x.num}","${x.type}","${x.tbm}","${x.status}"\n`);
+            db.incidents.forEach(x => csv += `حوادث,"${x.type}","${x.desc}","RCA: ${x.rca}","${x.status}"\n`);
             const a = document.createElement('a');
             a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
             a.download = `OpenPit_HSE_Report_${new Date().toISOString().slice(0, 10)}.csv`;
@@ -1436,13 +1630,15 @@
         function restoreJSON(e) {
             const file = e.target.files[0]; if (!file) return;
             const r = new FileReader();
-            r.onload = ev => { try { db = JSON.parse(ev.target.result); saveDB(); alert('اطلاعات بازیابی شد.'); } catch { alert('فایل بکاپ معتبر نیست.'); } };
+            r.onload = ev => { try { db = JSON.parse(ev.target.result); saveDB(); alert('✅ اطلاعات بازیابی شد.'); } catch { alert('فایل بکاپ معتبر نیست.'); } };
             r.readAsText(file);
         }
 
         const todayStr = new Date().toISOString().split('T')[0];
         document.getElementById('anom-date').value = todayStr;
         document.getElementById('chk-date').value = todayStr;
+        document.getElementById('capa-due').value = todayStr;
+        document.getElementById('tr-date').value = todayStr;
         renderChecklistQuestions();
         renderAll();
         syncAllFromCloud();
