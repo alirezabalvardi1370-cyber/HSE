@@ -391,7 +391,7 @@
                 <div class="panel">
                     <div class="panel-header"><span class="panel-title">🧠 دستیار هوشمند تحلیل ریسک، سناریو و گزارش‌دهی به مدیرعامل</span></div>
                     <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 15px;">
-                        این ماژول داده‌های ثبت‌شده در تمام بخش‌های معدن روباز (شامل آنومالی‌ها و چک‌لیست‌ها) را تجمیع کرده و گزارش اجرایی تولید می‌کند.
+                        این ماژول داده‌های ثبت‌شده در تمام بخش‌های معدن روباز (شامل آنومالی‌ها و چک‌لیست‌ها) را تجمیع کرده و در صورت وارد کردن کلید Gemini API، گزارش تحلیلی واقعی تولید می‌کند.
                     </p>
                     <div style="display: flex; gap: 10px; flex-wrap: wrap;" class="no-print">
                         <button class="btn btn-mining" onclick="generateSmartReport('ceo')">📑 تولید گزارش جامع مدیرعامل</button>
@@ -1246,10 +1246,13 @@
         async function generateSmartReport(mode) {
             const box = document.getElementById('ai-output-box');
             box.style.display = 'block';
+
             const openInc = db.incidents.filter(i => i.status !== 'انجام و تایید شده');
             const openAnom = db.anomalies.filter(a => a.status !== 'بسته شده');
             const openMine = db.mineOps.filter(m => m.status !== 'ایمن و مطابق استاندارد');
             const highRisks = db.bowtie.filter(b => b.level === 'بالا');
+            const activePtw = db.ptw.filter(p => p.status === 'فعال');
+
             let localAnalysis = '';
             if (mode === 'ceo') {
                 localAnalysis = `📊 گزارش خلاصه مدیریتی HSE - ${db.settings.orgName}\n━━━━━━━━━━━━━━━━━━\n` +
@@ -1262,7 +1265,54 @@
             } else {
                 localAnalysis = `🌙 ارزیابی ریسک عملیات شبانه:\nبررسی برج‌های نوری، کنترل خستگی اپراتورها در بازه ۲ تا ۵ بامداد، و سلامت بوق دنده‌عقب و چراغ گردان ماشین‌آلات.`;
             }
-            box.innerText = localAnalysis;
+
+            const apiKey = (db.settings.apiKey || '').trim();
+            if (!apiKey) {
+                box.innerText = localAnalysis + `\n\n(💡 برای دریافت تحلیل هوشمند و پویا، کلید Gemini API را در بخش تنظیمات وارد و ذخیره کنید.)`;
+                return;
+            }
+
+            box.innerText = '⏳ در حال تحلیل هوشمند داده‌های معدن با Google Gemini API...';
+
+            const summaryData = {
+                orgName: db.settings.orgName,
+                frVal: db.settings.frVal,
+                frTarget: db.settings.frTarget,
+                activePtwCount: activePtw.length,
+                highRisks: highRisks.map(r => r.job + ': ' + r.event),
+                openAnomalies: openAnom.slice(0, 10).map(a => `${a.loc} - ${a.type} (${a.risk}): ${a.desc}`),
+                openMineOps: openMine.map(m => `${m.zone} - ${m.type}: ${m.desc}`),
+                openIncidents: openInc.map(i => `${i.type}: ${i.desc} | RCA: ${i.rca}`),
+                checklistsCount: db.checklists.length
+            };
+
+            let promptText = '';
+            if (mode === 'ceo') {
+                promptText = `به عنوان مدیر ارشد HSE یک معدن روباز سنگ آهن، یک گزارش اجرایی حرفه‌ای، خلاصه و ساختاریافته به زبان فارسی برای مدیرعامل بر اساس داده‌های زیر بنویس. اولویت‌های اقدام اصلاحی (CAPA) و ریسک‌های بحرانی را برجسته کن:\n${JSON.stringify(summaryData, null, 2)}`;
+            } else if (mode === 'drill') {
+                promptText = `به عنوان کارشناس واکنش اضطراری معدن روباز سنگ آهن، بر اساس داده‌های زیر یک سناریوی مانور اضطراری واقعی و گام‌به‌گام (شامل زمان‌بندی، نقش تیم‌ها و معیار ارزیابی) به زبان فارسی طراحی کن:\n${JSON.stringify(summaryData, null, 2)}`;
+            } else {
+                promptText = `به عنوان متخصص ایمنی معادن روباز، یک ارزیابی ریسک و چک‌لیست کنترلی برای عملیات شبانه ناوگان دامپتراک کوماتسو بر اساس داده‌های زیر به زبان فارسی ارائه بده:\n${JSON.stringify(summaryData, null, 2)}`;
+            }
+
+            try {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: promptText }] }]
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok || data.error) {
+                    throw new Error((data.error && data.error.message) ? data.error.message : `HTTP ${res.status}`);
+                }
+                const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!aiText) throw new Error('پاسخی از هوش مصنوعی دریافت نشد.');
+                box.innerText = `✨ تحلیل هوشمند Gemini:\n━━━━━━━━━━━━━━━━━━\n${aiText}`;
+            } catch (err) {
+                box.innerText = `⚠️ خطا در ارتباط با Gemini API (${err.message}).\nنمایش گزارش داخلی:\n\n${localAnalysis}`;
+            }
         }
 
         let trendChart = null, riskChart = null;
