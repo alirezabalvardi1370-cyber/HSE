@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enterprise HSE Command &amp; Control Center | Secured</title>
+    <title>Enterprise HSE Command &amp; Control Center | Secured Full</title>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -26,30 +26,43 @@
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
         body { background: var(--bg-void); color: var(--text-primary); display: flex; min-height: 100vh; font-size: 12.5px; overflow-x: hidden; transition: 0.2s; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-void); }
+        ::-webkit-scrollbar-thumb { background: var(--border-active); border-radius: 3px; }
+
+        /* LOGIN */
         #login-screen { position: fixed; inset: 0; z-index: 9999; background: linear-gradient(135deg, rgba(5,8,14,0.93), rgba(11,17,29,0.88)), var(--pit-bg-image); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; padding: 20px; }
         .login-box { background: #0b111d; border: 1px solid #2c4160; border-top: 3px solid #10b981; border-radius: 8px; padding: 30px; width: 100%; max-width: 420px; text-align: center; color: #eef2f8; box-shadow: 0 24px 64px rgba(0,0,0,0.85); }
-        .login-logo-box { width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 8px; background: #101929; border: 1px solid #10b981; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #10b981; overflow: hidden; }
+        .login-logo-box { width: 58px; height: 58px; margin: 0 auto 12px; border-radius: 8px; background: #101929; border: 1px solid #10b981; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #10b981; overflow: hidden; }
         .login-logo-box img { width: 100%; height: 100%; object-fit: cover; }
-        .sidebar { width: 256px; background: var(--bg-sidebar); color: #eef2f8; border-left: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; flex-shrink: 0; position: sticky; top: 0; height: 100vh; }
+
+        /* SIDEBAR */
+        .sidebar { width: 258px; background: var(--bg-sidebar); color: #eef2f8; border-left: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; flex-shrink: 0; position: sticky; top: 0; height: 100vh; }
         .brand { padding: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 10px; }
-        .brand-logo { width: 38px; height: 38px; border-radius: 6px; background: #1e293b; border: 1px solid rgba(16,185,129,0.5); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #10b981; overflow: hidden; flex-shrink: 0; }
+        .brand-logo { width: 40px; height: 40px; border-radius: 6px; background: #1e293b; border: 1px solid rgba(16,185,129,0.5); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #10b981; overflow: hidden; flex-shrink: 0; }
         .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
         .brand-text h2 { font-size: 12.5px; font-weight: 800; color: #fff; }
         .brand-text span { font-size: 9.5px; color: #38bdf8; }
         .nav-menu { list-style: none; padding: 8px; flex-grow: 1; overflow-y: auto; }
         .nav-cat { font-size: 9.5px; color: #64748b; padding: 11px 10px 4px; font-weight: 700; }
         .nav-item { padding: 7.5px 10px; margin-bottom: 2px; border-radius: 5px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #cbd5e1; border-right: 2px solid transparent; transition: 0.15s; }
+        .nav-item-label { display: flex; align-items: center; gap: 7px; }
         .nav-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
         .nav-item.active { background: rgba(6,182,212,0.14); color: #fff; font-weight: 700; border-right-color: #06b6d4; }
         .nav-badge { background: #ef4444; color: #fff; font-size: 9.5px; font-weight: 800; min-width: 18px; height: 18px; border-radius: 3px; display: inline-flex; align-items: center; justify-content: center; padding: 0 4px; }
+        .nav-badge.warn { background: #f59e0b; color: #05080e; }
+
+        /* MAIN */
         .main-wrapper { flex-grow: 1; display: flex; flex-direction: column; min-width: 0; }
         .topbar { background: var(--bg-topbar); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border-subtle); padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; position: sticky; top: 0; z-index: 100; }
         .topbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--iso-safe); box-shadow: 0 0 8px var(--iso-safe); }
+        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--iso-safe); box-shadow: 0 0 8px var(--iso-safe); animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
         .page-title { font-size: 14px; font-weight: 800; }
         .pill { font-size: 10px; padding: 3px 8px; border-radius: 3px; border: 1px solid var(--border-subtle); background: var(--bg-elevated); color: var(--text-secondary); font-weight: 600; }
         .pill-sec { border-color: rgba(16,185,129,0.45); color: var(--iso-safe); }
-        .toolbar-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        .pill-date { border-color: rgba(6,182,212,0.4); color: var(--iso-info); }
+        .toolbar-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
         .btn { padding: 6px 10px; border-radius: 4px; border: 1px solid var(--border-active); background: var(--bg-elevated); color: var(--text-primary); cursor: pointer; font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; transition: 0.15s; }
         .btn:hover { border-color: var(--iso-info); }
         .btn-xs { padding: 3px 7px; font-size: 10.5px; }
@@ -59,7 +72,22 @@
         .btn-danger { background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.45); color: var(--iso-danger); }
         .content { padding: 14px 18px 26px; }
         .module { display: none; }
-        .module.active { display: block; }
+        .module.active { display: block; animation: fadeIn 0.2s ease; }
+        @keyframes fadeIn { from{opacity:0;transform:translateY(3px);} to{opacity:1;transform:translateY(0);} }
+
+        /* FILTERS & ALERTS */
+        .filter-strip { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 9px 14px; margin-bottom: 13px; box-shadow: var(--shadow); }
+        .filter-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--text-secondary); font-weight: 600; }
+        .flt-sel { padding: 5px 9px; border-radius: 4px; border: 1px solid var(--border-active); background: var(--bg-input); color: var(--text-primary); font-size: 11.5px; font-weight: 600; }
+        .alert-banner { display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: rgba(239,68,68,0.10); border: 1px solid rgba(239,68,68,0.45); border-right: 3px solid var(--iso-danger); color: var(--iso-danger); border-radius: 5px; padding: 9px 14px; margin-bottom: 13px; font-size: 12px; font-weight: 700; }
+        .table-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+        .search-input { flex: 1; min-width: 190px; padding: 6px 10px; border-radius: 4px; border: 1px solid var(--border-active); background: var(--bg-input); color: var(--text-primary); font-size: 12px; }
+
+        /* KPI & WEIGHTS */
+        .group-hdr { display: flex; align-items: center; justify-content: space-between; margin: 2px 0 7px; font-size: 11px; font-weight: 700; color: var(--text-secondary); }
+        .tag { padding: 2px 7px; border-radius: 3px; font-size: 9.5px; font-weight: 800; }
+        .tag-lag { background: rgba(239,68,68,0.14); color: var(--iso-danger); border: 1px solid rgba(239,68,68,0.3); }
+        .tag-lead { background: rgba(16,185,129,0.14); color: var(--iso-safe); border: 1px solid rgba(16,185,129,0.3); }
         .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
         .kpi-card { background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 13px 14px; position: relative; box-shadow: var(--shadow); }
         .kpi-card::before { content: ''; position: absolute; top: 0; right: 0; width: 3px; height: 100%; background: var(--iso-info); border-radius: 0 6px 6px 0; }
@@ -67,31 +95,66 @@
         .kpi-lbl { font-size: 11px; color: var(--text-secondary); font-weight: 600; display: flex; justify-content: space-between; margin-bottom: 5px; }
         .kpi-val { font-size: 23px; font-weight: 800; }
         .kpi-sub { font-size: 10px; color: var(--text-muted); margin-top: 4px; }
+        .prog-track { width: 100%; height: 4px; background: var(--border-subtle); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+        .prog-fill { height: 100%; background: var(--iso-safe); transition: width 0.35s; }
+        .weights-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 13px; }
+        .weight-chip { background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 5px; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
+
+        /* GRIDS & PANELS */
         .grid-2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 13px; margin-bottom: 13px; }
         .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-bottom: 13px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 13px; margin-bottom: 13px; }
         .panel { background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 14px; margin-bottom: 13px; box-shadow: var(--shadow); }
         .panel-hdr { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border-subtle); }
-        .panel-title { font-size: 12.5px; font-weight: 800; }
+        .panel-title { font-size: 12.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+
+        /* SPATIAL MAP */
+        .spatial-map { position: relative; width: 100%; height: 280px; border-radius: 5px; overflow: hidden; border: 1px solid var(--border-active); background: #05080f; cursor: crosshair; }
+        .spatial-map img { width: 100%; height: 100%; object-fit: cover; opacity: 0.72; display: block; }
+        .spatial-grid { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(6,182,212,0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(6,182,212,0.14) 1px, transparent 1px); background-size: 36px 36px; }
+        .spatial-hud { position: absolute; top: 8px; right: 8px; pointer-events: none; background: rgba(6,9,15,0.82); border: 1px solid rgba(6,182,212,0.45); color: #38bdf8; font-size: 10px; padding: 3px 8px; border-radius: 3px; font-weight: 700; }
+        .risk-pin { position: absolute; transform: translate(-50%, -50%); width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800; color: #fff; z-index: 5; }
+        .pin-high { background: #ef4444; animation: pulsePin 1.5s infinite; }
+        .pin-med { background: #f59e0b; color: #05080e; }
+        .pin-low { background: #10b981; }
+        @keyframes pulsePin { 0%{box-shadow:0 0 0 0 rgba(239,68,68,0.75);} 70%{box-shadow:0 0 0 10px rgba(239,68,68,0);} 100%{box-shadow:0 0 0 0 rgba(239,68,68,0);} }
+
+        /* CONSOLE, SENSORS & LISTS */
         .ai-console { background: var(--bg-input); border: 1px solid var(--border-active); border-radius: 5px; padding: 12px; font-size: 12px; line-height: 1.85; min-height: 110px; white-space: pre-line; margin-top: 9px; }
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 10px; }
-        .form-group { display: flex; flex-direction: column; gap: 4px; }
-        .form-group label { font-size: 11px; color: var(--text-secondary); font-weight: 600; }
-        .form-control { padding: 7px 9px; border-radius: 4px; border: 1px solid var(--border-active); background: var(--bg-input); color: var(--text-primary); font-size: 12px; width: 100%; }
-        .table-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-        .search-input { flex: 1; min-width: 180px; padding: 6px 10px; border-radius: 4px; border: 1px solid var(--border-active); background: var(--bg-input); color: var(--text-primary); font-size: 12px; }
-        .table-responsive { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; font-size: 12px; }
-        th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border-subtle); }
-        th { background: var(--bg-elevated); color: var(--text-secondary); font-size: 10.5px; white-space: nowrap; }
+        .item-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border: 1px solid var(--border-subtle); background: var(--bg-elevated); border-radius: 5px; margin-bottom: 6px; font-size: 11.5px; }
+        .sensor-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--border-subtle); font-size: 11.5px; }
+        .sensor-val { font-weight: 800; color: var(--iso-safe); }
+        .sensor-val.warn { color: var(--iso-warn); }
         .badge { padding: 2px 8px; border-radius: 3px; font-size: 10px; font-weight: 700; white-space: nowrap; display: inline-block; }
         .badge-low { background: rgba(16,185,129,0.15); color: var(--iso-safe); border: 1px solid rgba(16,185,129,0.35); }
         .badge-med { background: rgba(245,158,11,0.15); color: var(--iso-warn); border: 1px solid rgba(245,158,11,0.35); }
         .badge-high { background: rgba(239,68,68,0.15); color: var(--iso-danger); border: 1px solid rgba(239,68,68,0.35); }
         .badge-info { background: rgba(6,182,212,0.15); color: var(--iso-info); border: 1px solid rgba(6,182,212,0.35); }
+
+        /* FORMS & TABLES */
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 10px; }
+        .form-group { display: flex; flex-direction: column; gap: 4px; }
+        .form-group label { font-size: 11px; color: var(--text-secondary); font-weight: 600; }
+        .form-control { padding: 7px 9px; border-radius: 4px; border: 1px solid var(--border-active); background: var(--bg-input); color: var(--text-primary); font-size: 12px; width: 100%; }
+        .check-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--iso-info); cursor: pointer; margin-left: 12px; }
+        .table-responsive { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border-subtle); vertical-align: middle; }
+        th { background: var(--bg-elevated); color: var(--text-secondary); font-size: 10.5px; white-space: nowrap; }
+        .thumb { max-width: 54px; max-height: 38px; border-radius: 4px; border: 1px solid var(--border-active); object-fit: cover; }
+        .chk-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--border-subtle); }
+        .chk-opts { display: flex; gap: 12px; }
+        .chk-opts label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; font-weight: 600; }
+
         #toast { position: fixed; bottom: 20px; left: 20px; z-index: 99999; background: #0b111d; border: 1px solid var(--iso-safe); color: #eef2f8; padding: 10px 16px; border-radius: 6px; font-size: 12px; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
-        @media (max-width: 1050px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .grid-2, .grid-equal { grid-template-columns: 1fr; } }
-        @media (max-width: 820px) { body { flex-direction: column; } .sidebar { width: 100%; height: auto; position: static; } .nav-menu { display: flex; overflow-x: auto; gap: 5px; } .nav-cat { display: none; } .nav-item { white-space: nowrap; } .kpi-grid { grid-template-columns: 1fr; } }
-        @media print { .sidebar, .toolbar-actions, .table-toolbar, .no-print, button, form { display: none !important; } body { background: #fff !important; color: #000 !important; display: block; } .panel, .kpi-card { background: #fff !important; color: #000 !important; border: 1px solid #cbd5e1 !important; } }
+        .print-only { display: none; }
+        .print-header { border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 16px; justify-content: space-between; align-items: center; }
+        .print-logo { width: 52px; height: 52px; border-radius: 6px; object-fit: cover; }
+        .print-signatures { margin-top: 28px; justify-content: space-around; text-align: center; font-size: 12px; padding-top: 20px; border-top: 1px dashed #64748b; }
+
+        @media (max-width: 1180px) { .kpi-grid, .weights-bar { grid-template-columns: repeat(2, 1fr); } .grid-2, .grid-equal, .grid-3 { grid-template-columns: 1fr; } }
+        @media (max-width: 820px) { body { flex-direction: column; } .sidebar { width: 100%; height: auto; position: static; } .nav-menu { display: flex; overflow-x: auto; gap: 5px; } .nav-cat { display: none; } .nav-item { white-space: nowrap; } .kpi-grid, .weights-bar { grid-template-columns: 1fr; } }
+        @media print { .sidebar, .toolbar-actions, .filter-strip, .table-toolbar, .no-print, button, form { display: none !important; } .print-only { display: flex !important; } body { background: #fff !important; color: #000 !important; display: block; } .panel, .kpi-card { background: #fff !important; color: #000 !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; } }
     </style>
 </head>
 <body>
@@ -101,46 +164,58 @@
     <div id="login-screen">
         <div class="login-box">
             <div class="login-logo-box" id="login-logo">🔒</div>
-            <div style="font-size:10px;color:#10b981;margin-bottom:8px;letter-spacing:1px;font-weight:700;">SUPABASE AUTH • RLS PROTECTED</div>
-            <h2>ورود امن به مرکز فرماندهی HSE</h2>
-            <p style="font-size:11.5px;color:#8b9db8;margin:6px 0 18px;">احراز هویت واقعی با ایمیل و رمز عبور سازمانی</p>
+            <div style="font-size:10px;color:#10b981;margin-bottom:8px;letter-spacing:1px;font-weight:700;">SUPABASE AUTH • RLS • AUDIT LOG</div>
+            <h2 id="login-org-title">مرکز فرماندهی هوشمند HSE</h2>
+            <p style="font-size:11.5px;color:#8b9db8;margin:6px 0 18px;">شرکت معدنی و صنعتی گهر پویش گام (معدن شماره ۲)</p>
             <form onsubmit="handleSecureLogin(event)">
                 <div class="form-group" style="text-align:right;margin-bottom:10px;">
                     <label>ایمیل سازمانی</label>
-                    <input type="email" id="login-email" class="form-control" style="background:#090f19;color:#fff;" placeholder="name@company.com" required autocomplete="username">
+                    <input type="email" id="login-email" class="form-control" style="background:#090f19;color:#fff;" placeholder="alireza.balvardi1370@gmail.com" required autocomplete="username">
                 </div>
                 <div class="form-group" style="text-align:right;margin-bottom:14px;">
                     <label>رمز عبور</label>
                     <input type="password" id="login-pass" class="form-control" style="background:#090f19;color:#fff;" required autocomplete="current-password">
                 </div>
                 <div id="login-err" style="color:#f87171;font-size:11.5px;margin-bottom:10px;display:none;"></div>
-                <button type="submit" class="btn btn-safe" style="width:100%;justify-content:center;padding:10px;">🔐 ورود امن</button>
+                <button type="submit" class="btn btn-safe" style="width:100%;justify-content:center;padding:10px;">🔐 ورود امن به اتاق فرمان</button>
             </form>
         </div>
     </div>
 
-    <!-- SIDEBAR -->
+    <!-- SIDEBAR (ALL 17 MODULES) -->
     <aside class="sidebar">
         <div class="brand">
             <div class="brand-logo" id="sidebar-logo">HSE</div>
             <div class="brand-text">
                 <h2 id="sidebar-org-name">اتاق فرمان HSE معدن</h2>
-                <span>SECURED • ISO 45001</span>
+                <span id="sidebar-sub-name">SECURED • ISO 45001</span>
             </div>
         </div>
         <ul class="nav-menu">
             <div class="nav-cat">COMMAND &amp; ANALYTICS</div>
-            <li class="nav-item active" onclick="switchTab('dashboard', this)"><span>🛰️ اتاق فرمان و KPI</span></li>
-            <li class="nav-item" onclick="switchTab('ai-assistant', this)"><span>🧠 دستیار Gemini AI</span></li>
-            <li class="nav-item" onclick="switchTab('capa', this)"><span>⏱️ پیگیری CAPA</span><span class="nav-badge" id="nav-capa-badge" style="display:none;">0</span></li>
-            <div class="nav-cat">OPERATIONS</div>
-            <li class="nav-item" onclick="switchTab('anomalies', this)"><span>⚠️ آنومالی‌ها و پیوست</span></li>
-            <li class="nav-item" onclick="switchTab('incidents', this)"><span>🚨 حوادث و RCA</span></li>
-            <li class="nav-item" onclick="switchTab('ptw', this)"><span>📋 مجوز کار (PTW / LOTO)</span></li>
-            <li class="nav-item" onclick="switchTab('bowtie', this)"><span>🎀 ارزیابی ریسک (Bow Tie)</span></li>
-            <div class="nav-cat">SECURITY &amp; ADMIN</div>
-            <li class="nav-item" onclick="switchTab('audit', this)"><span>🛡️ لاگ تغییرات (Audit Log)</span></li>
-            <li class="nav-item" onclick="switchTab('settings', this)"><span>⚙️ تنظیمات، Edge Function و API</span></li>
+            <li class="nav-item active" onclick="switchTab('dashboard', this)"><span class="nav-item-label">🛰️ اتاق فرمان و KPI</span></li>
+            <li class="nav-item" onclick="switchTab('sandbox', this)"><span class="nav-item-label">🧪 شبیه‌ساز فرمول (Sandbox)</span></li>
+            <li class="nav-item" onclick="switchTab('ai-assistant', this)"><span class="nav-item-label">🧠 دستیار Gemini AI</span></li>
+            <li class="nav-item" onclick="switchTab('risk-map', this)"><span class="nav-item-label">🗺️ نقشه فضایی جبهه‌ها</span></li>
+
+            <div class="nav-cat">ACTIONS &amp; COMPETENCY</div>
+            <li class="nav-item" onclick="switchTab('capa', this)"><span class="nav-item-label">⏱️ پیگیری CAPA</span><span class="nav-badge" id="nav-capa-badge" style="display:none;">0</span></li>
+            <li class="nav-item" onclick="switchTab('training', this)"><span class="nav-item-label">🎓 آموزش و صلاحیت</span><span class="nav-badge warn" id="nav-train-badge" style="display:none;">0</span></li>
+
+            <div class="nav-cat">FIELD OPERATIONS</div>
+            <li class="nav-item" onclick="switchTab('anomalies', this)"><span class="nav-item-label">⚠️ آنومالی‌ها و پیوست</span></li>
+            <li class="nav-item" onclick="switchTab('checklists', this)"><span class="nav-item-label">✅ چک‌لیست‌های بازرسی</span></li>
+            <li class="nav-item" onclick="switchTab('mine-ops', this)"><span class="nav-item-label">🏔️ جاده، خاکریز و رادار شیب</span></li>
+            <li class="nav-item" onclick="switchTab('ptw', this)"><span class="nav-item-label">📋 مجوز کار (PTW / LOTO)</span></li>
+            <li class="nav-item" onclick="switchTab('bowtie', this)"><span class="nav-item-label">🎀 ارزیابی ریسک (Bow Tie)</span></li>
+
+            <div class="nav-cat">INCIDENTS, FLEET &amp; SECURITY</div>
+            <li class="nav-item" onclick="switchTab('incidents', this)"><span class="nav-item-label">🚨 حوادث و RCA</span></li>
+            <li class="nav-item" onclick="switchTab('health', this)"><span class="nav-item-label">🩺 طب کار و عوامل زیان‌آور</span></li>
+            <li class="nav-item" onclick="switchTab('emergency', this)"><span class="nav-item-label">🚒 واکنش اضطراری و مانور</span></li>
+            <li class="nav-item" onclick="switchTab('contractors', this)"><span class="nav-item-label">🚜 ناوگان HD785 و پیمانکاران</span></li>
+            <li class="nav-item" onclick="switchTab('audit', this)"><span class="nav-item-label">🛡️ لاگ تغییرات (Audit Log)</span></li>
+            <li class="nav-item" onclick="switchTab('settings', this)"><span class="nav-item-label">⚙️ تنظیمات، لوگو و امنیت</span></li>
         </ul>
     </aside>
 
@@ -149,162 +224,479 @@
         <header class="topbar">
             <div class="topbar-left">
                 <span class="live-dot"></span>
-                <span class="page-title" id="header-title">اتاق فرمان امن HSE</span>
+                <span class="page-title" id="header-title">اتاق فرمان امن و پیش‌بینانه HSE</span>
+                <span class="pill pill-date" id="topbar-shamsi-date">📅 امروز</span>
                 <span class="pill pill-sec" id="auth-user-pill">🔒 احراز هویت نشده</span>
                 <span class="pill" id="auth-role-pill">role: -</span>
-                <span class="pill" id="topbar-shamsi-date">📅 امروز</span>
+                <span class="pill" id="cloud-sync-badge">READY</span>
             </div>
             <div class="toolbar-actions no-print">
                 <button class="btn" id="theme-toggle-btn" onclick="toggleDualTheme()">☀️ تم روشن</button>
                 <button class="btn btn-cyan" onclick="syncAllFromCloud()">🔄 همگام‌سازی</button>
-                <button class="btn btn-warn" onclick="window.print()">📄 چاپ</button>
+                <button class="btn btn-warn" onclick="printExecutiveReport()">📄 گزارش مدیرعامل</button>
+                <button class="btn" onclick="exportToCSV()">📥 اکسل</button>
+                <button class="btn" onclick="backupJSON()">💾 بکاپ</button>
+                <label class="btn" style="cursor:pointer;">📂 بازیابی<input type="file" accept=".json" style="display:none;" onchange="restoreJSON(event)"></label>
                 <button class="btn btn-danger" onclick="handleLogout()">🚪 خروج امن</button>
             </div>
         </header>
 
         <main class="content">
+            <div class="print-only print-header">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <img id="print-logo-img" class="print-logo" style="display:none;" alt="Logo">
+                    <div>
+                        <h2 id="print-org-name" style="font-size:17px;">شرکت معدنی و صنعتی گهر پویش گام (معدن شماره ۲)</h2>
+                        <div style="font-size:11.5px;color:#475569;">گزارش اجرایی Secured HSE Command Center</div>
+                    </div>
+                </div>
+                <div style="text-align:left;font-size:11.5px;"><div>تاریخ: <strong id="print-date-shamsi"></strong></div><div>کاربر: <strong id="print-user-name">-</strong></div></div>
+            </div>
+
             <!-- 1. DASHBOARD -->
             <section id="dashboard" class="module active">
-                <div class="kpi-grid">
-                    <div class="kpi-card safe"><div class="kpi-lbl"><span>امتیاز وزنی آمادگی (HSE Score)</span><span>40/30/15/15</span></div><div class="kpi-val" id="kpi-score" style="color:var(--iso-safe);">0%</div><div class="kpi-sub">محاسبه زنده</div></div>
-                    <div class="kpi-card"><div class="kpi-lbl"><span>نرخ تکرار حوادث (FR)</span><span>ISO/MSHA</span></div><div class="kpi-val" id="kpi-fr">0.00</div><div class="kpi-sub">(LTI × 1,000,000) / نفرساعت</div></div>
-                    <div class="kpi-card danger"><div class="kpi-lbl"><span>CAPA عقب‌افتاده</span><span>OVERDUE</span></div><div class="kpi-val" id="kpi-overdue" style="color:var(--iso-danger);">0</div><div class="kpi-sub" id="kpi-capa-sub">از مجموع 0 اقدام</div></div>
-                    <div class="kpi-card warn"><div class="kpi-lbl"><span>لاگ‌های امنیتی ثبت‌شده</span><span>AUDIT</span></div><div class="kpi-val" id="kpi-audit-count" style="color:var(--iso-warn);">0</div><div class="kpi-sub">ردیابی تغییرات</div></div>
+                <div class="filter-strip no-print">
+                    <div class="filter-group">
+                        <span>🔍 فیلترهای پویا:</span>
+                        <select id="flt-range" class="flt-sel" onchange="renderAll()">
+                            <option value="7">بازه: ۷ روز اخیر</option>
+                            <option value="30" selected>بازه: ۳۰ روز اخیر</option>
+                            <option value="90">بازه: فصل جاری</option>
+                        </select>
+                        <select id="flt-shift" class="flt-sel" onchange="renderAll()">
+                            <option value="all">شیفت: همه</option><option value="روز">شیفت روز</option><option value="عصر">شیفت عصر</option><option value="شب">شیفت شب</option>
+                        </select>
+                        <select id="flt-zone" class="flt-sel" onchange="renderAll()">
+                            <option value="all">جبهه: همه</option><option value="شرقی">پله شرقی</option><option value="غربی">پله غربی</option><option value="شمالی">پله شمالی (۱۱۲۰)</option><option value="باطله">دپوی باطله</option>
+                        </select>
+                        <select id="flt-fleet" class="flt-sel" onchange="renderAll()">
+                            <option value="all">ناوگان: همه (HD785)</option><option value="HD785-101">HD785-101</option><option value="HD785-104">HD785-104</option><option value="HD785-107">HD785-107</option><option value="HD785-112">HD785-112</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="resetGlobalFilters()">پاک‌سازی فیلتر</button>
                 </div>
+
+                <div id="dashboard-overdue-banner" class="alert-banner no-print">
+                    <span id="dashboard-overdue-text">⚠️ هشدار عملیاتی</span>
+                    <button class="btn btn-danger" onclick="switchTab('capa', document.querySelectorAll('.nav-item')[4])">بازبینی CAPA</button>
+                </div>
+
+                <div class="group-hdr"><span>شاخص‌های پسرو (Lagging) — محاسبه‌ی زنده با فرمول استاندارد معدنی</span><span class="tag tag-lag">LAGGING</span></div>
+                <div class="kpi-grid">
+                    <div class="kpi-card"><div class="kpi-lbl"><span>نرخ تکرار حوادث (FR)</span><span>ISO/MSHA</span></div><div class="kpi-val" id="kpi-fr-display">0.00</div><div class="kpi-sub" id="kpi-fr-formula">(LTI × 1,000,000) / نفرساعت</div></div>
+                    <div class="kpi-card danger"><div class="kpi-lbl"><span>CAPA عقب‌افتاده</span><span>OVERDUE</span></div><div class="kpi-val" id="kpi-overdue-count" style="color:var(--iso-danger);">0</div><div class="kpi-sub" id="kpi-capa-sub">از مجموع 0 اقدام باز</div></div>
+                    <div class="kpi-card warn"><div class="kpi-lbl"><span>حوادث / شبه‌حوادث باز</span><span>RCA</span></div><div class="kpi-val" id="kpi-open-inc" style="color:var(--iso-warn);">0</div><div class="kpi-sub">در حال ریشه‌یابی</div></div>
+                    <div class="kpi-card danger"><div class="kpi-lbl"><span>هشدار خستگی DMS / آموزش</span><span>ALERT</span></div><div class="kpi-val" id="kpi-dms-alerts">0</div><div class="kpi-sub" id="kpi-train-sub">گواهینامه رو به اتمام: 0</div></div>
+                </div>
+
+                <div class="group-hdr"><span>شاخص‌های پیشرو (Leading) و امتیاز وزنی آمادگی ایمنی</span><span class="tag tag-lead">LEADING</span></div>
+                <div class="kpi-grid">
+                    <div class="kpi-card safe"><div class="kpi-lbl"><span>امتیاز وزنی آمادگی (HSE Score)</span><span>WEIGHTED</span></div><div class="kpi-val" id="kpi-score" style="color:var(--iso-safe);">0%</div><div class="prog-track"><div class="prog-fill" id="kpi-score-bar" style="width:0%;"></div></div></div>
+                    <div class="kpi-card warn"><div class="kpi-lbl"><span>نرخ بسته‌شدن CAPA</span><span>وزن ۴۰٪</span></div><div class="kpi-val" id="kpi-capa-rate" style="color:var(--iso-warn);">0%</div><div class="kpi-sub" id="kpi-capa-counts">0 بسته / 0 کل</div></div>
+                    <div class="kpi-card safe"><div class="kpi-lbl"><span>انطباق چک‌لیست‌ها</span><span>وزن ۳۰٪</span></div><div class="kpi-val" id="kpi-chk-avg">0%</div><div class="kpi-sub" id="kpi-chk-count-sub">0 چک‌لیست ثبت‌شده</div></div>
+                    <div class="kpi-card"><div class="kpi-lbl"><span>مجوزهای کار فعال (PTW)</span><span>SHIFT</span></div><div class="kpi-val" id="kpi-ptw-count" style="color:var(--iso-info);">0</div><div class="kpi-sub" id="kpi-audit-sub">لاگ امنیتی: 0</div></div>
+                </div>
+
+                <div class="weights-bar">
+                    <div class="weight-chip"><span>نرخ CAPA (۴۰٪)</span><strong id="w-capa" style="color:var(--iso-warn);">0%</strong></div>
+                    <div class="weight-chip"><span>چک‌لیست‌ها (۳۰٪)</span><strong id="w-chk" style="color:var(--iso-info);">0%</strong></div>
+                    <div class="weight-chip"><span>گواهینامه معتبر (۱۵٪)</span><strong id="w-trn" style="color:var(--iso-safe);">0%</strong></div>
+                    <div class="weight-chip"><span>پایداری ژئوتکنیک (۱۵٪)</span><strong id="w-geo" style="color:var(--iso-purple);">0%</strong></div>
+                </div>
+
                 <div class="grid-2">
-                    <div class="panel" style="margin-bottom:0;"><div class="panel-hdr"><span class="panel-title">📡 رادار پایداری شیب (Slope Radar - mm/h)</span><span class="badge badge-high">آستانه تخلیه: 5.0</span></div><canvas id="slopeChart" height="165"></canvas></div>
-                    <div class="panel" style="margin-bottom:0;"><div class="panel-hdr"><span class="panel-title">🎯 توزیع ریسک (Bow Tie)</span></div><canvas id="riskChart" height="165"></canvas></div>
+                    <div class="panel" style="margin-bottom:0;">
+                        <div class="panel-hdr"><span class="panel-title">🗺️ نمایشگر فضایی جبهه‌های استخراج</span><button class="btn btn-cyan no-print" onclick="switchTab('risk-map', document.querySelectorAll('.nav-item')[3])">ثبت پین جدید</button></div>
+                        <div class="spatial-map" onclick="switchTab('risk-map', document.querySelectorAll('.nav-item')[3])">
+                            <img id="dash-spatial-img" src="mine_bg.jpg" alt="Spatial Map">
+                            <div class="spatial-grid"></div>
+                            <div class="spatial-hud" id="spatial-hud-label">RADAR OVERLAY • ALL ZONES</div>
+                            <div id="dash-spatial-pins"></div>
+                        </div>
+                    </div>
+                    <div class="panel" style="margin-bottom:0;display:flex;flex-direction:column;">
+                        <div class="panel-hdr"><span class="panel-title">🧠 دستیار هوشمند (Gemini AI Secure)</span><span class="badge badge-info">Proxy / Session</span></div>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;" class="no-print">
+                            <button class="btn btn-warn" onclick="callGeminiSecure('risk','dash-ai-console')">⚡ تحلیل چندبعدی</button>
+                            <button class="btn btn-cyan" onclick="callGeminiSecure('predict','dash-ai-console')">🔮 پیش‌بینی خطرات</button>
+                            <button class="btn btn-safe" onclick="callGeminiSecure('ceo','dash-ai-console')">📑 گزارش مدیرعامل</button>
+                        </div>
+                        <div id="dash-ai-console" class="ai-console" style="flex-grow:1;">آماده ارسال امن دیتاست زنده به Gemini AI.</div>
+                    </div>
+                </div>
+
+                <div class="grid-3">
+                    <div class="panel" style="margin-bottom:0;"><div class="panel-hdr"><span class="panel-title">📡 رادار پایداری شیب (mm/h)</span><span class="badge badge-high">آستانه: 5.0</span></div><canvas id="slopeChart" height="165"></canvas></div>
+                    <div class="panel" style="margin-bottom:0;">
+                        <div class="panel-hdr"><span class="panel-title">🌡️ سنسورهای گاز، گردوغبار و دما</span><span class="badge badge-info">IoT LIVE</span></div>
+                        <div class="sensor-row"><span>مونوکسید کربن (CO)</span><span class="sensor-val">6 ppm</span></div>
+                        <div class="sensor-row"><span>اکسیدهای نیتروژن (NOx)</span><span class="sensor-val warn">1.8 ppm</span></div>
+                        <div class="sensor-row"><span>ذرات معلق PM2.5</span><span class="sensor-val warn">42 µg/m³</span></div>
+                        <div class="sensor-row"><span>دمای محیط / کابین</span><span class="sensor-val">26 °C</span></div>
+                        <div class="sensor-row" style="border:none;"><span>رطوبت / باد</span><span class="sensor-val">22% • 14 km/h</span></div>
+                    </div>
+                    <div class="panel" style="margin-bottom:0;"><div class="panel-hdr"><span class="panel-title">😴 ناوگان HD785 و خستگی DMS</span><span class="badge badge-low" id="fleet-count-badge">4</span></div><div id="dash-dms-list"></div></div>
+                </div>
+
+                <div class="grid-equal">
+                    <div class="panel" style="margin-bottom:0;"><div class="panel-hdr"><span class="panel-title">📈 روند امتیاز وزنی HSE (هدف 85%)</span></div><canvas id="trendChart" height="155"></canvas></div>
+                    <div class="panel" style="margin-bottom:0;"><div class="panel-hdr"><span class="panel-title">🎯 توزیع ریسک‌های فرآیندی (Bow Tie)</span></div><canvas id="riskChart" height="155"></canvas></div>
                 </div>
             </section>
 
-            <!-- 2. AI ASSISTANT -->
+            <!-- 2. SANDBOX -->
+            <section id="sandbox" class="module">
+                <div class="grid-equal">
+                    <div class="panel">
+                        <div class="panel-hdr"><span class="panel-title">🧮 شبیه‌ساز زنده‌ی فرمول FR و پارامترهای وزنی</span></div>
+                        <div class="form-grid">
+                            <div class="form-group"><label>تعداد حوادث (LTI)</label><input type="number" id="sb-lti" class="form-control" min="0" oninput="updateSandboxParams()"></div>
+                            <div class="form-group"><label>نفر‌ساعت کارکرد</label><input type="number" id="sb-hours" class="form-control" min="1000" step="10000" oninput="updateSandboxParams()"></div>
+                            <div class="form-group"><label>پایداری ژئوتکنیک (%)</label><input type="number" id="sb-geo" class="form-control" min="0" max="100" oninput="updateSandboxParams()"></div>
+                            <div class="form-group"><label>انطباق چک‌لیست پیش‌فرض (%)</label><input type="number" id="sb-chk" class="form-control" min="0" max="100" oninput="updateSandboxParams()"></div>
+                        </div>
+                        <div id="sb-preview" class="ai-console" style="min-height:80px;"></div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-hdr"><span class="panel-title">➕ افزودن سریع CAPA</span></div>
+                        <form onsubmit="addCapaQuick(event)">
+                            <div class="form-grid">
+                                <div class="form-group"><label>عنوان اقدام</label><input type="text" id="q-title" class="form-control" required></div>
+                                <div class="form-group"><label>جبهه</label><select id="q-zone" class="form-control"><option value="شرقی">شرقی</option><option value="غربی">غربی</option><option value="شمالی">شمالی</option><option value="باطله">باطله</option></select></div>
+                                <div class="form-group"><label>مسئول</label><input type="text" id="q-owner" class="form-control" required></div>
+                                <div class="form-group"><label>اولویت</label><select id="q-prio" class="form-control"><option value="فوری">فوری</option><option value="بالا">بالا</option><option value="متوسط">متوسط</option></select></div>
+                            </div>
+                            <button type="submit" class="btn btn-safe">💾 افزودن و بازمحاسبه‌ی آنی</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. AI ASSISTANT -->
             <section id="ai-assistant" class="module">
                 <div class="panel">
-                    <div class="panel-hdr"><span class="panel-title">🧠 دستیار هوشمند Gemini AI (Edge Proxy یا کلید نشست)</span><span class="badge badge-info">gemini-3.5-flash-lite</span></div>
+                    <div class="panel-hdr"><span class="panel-title">🧠 مرکز گزارش‌دهی و پیش‌بینی Gemini AI</span><span class="badge badge-info">Edge Proxy / Session</span></div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
-                        <button class="btn btn-warn" onclick="callGeminiSecure('ceo')">📑 گزارش مدیرعامل</button>
-                        <button class="btn btn-cyan" onclick="callGeminiSecure('risk')">⚡ تحلیل ریسک</button>
+                        <button class="btn btn-warn" onclick="callGeminiSecure('ceo','ai-output-box')">📑 گزارش جامع مدیرعامل</button>
+                        <button class="btn btn-cyan" onclick="callGeminiSecure('risk','ai-output-box')">⚡ تحلیل چندبعدی ریسک</button>
+                        <button class="btn btn-safe" onclick="callGeminiSecure('predict','ai-output-box')">🔮 پیش‌بینی ژئوتکنیک و DMS</button>
+                        <button class="btn" onclick="printExecutiveReport()">🖨️ چاپ گزارش</button>
                     </div>
-                    <div id="ai-output-box" class="ai-console">آماده ارسال امن دیتاست زنده...</div>
+                    <div id="ai-output-box" class="ai-console" style="min-height:220px;">برای تولید گزارش، یکی از دکمه‌های بالا را بزنید.</div>
                 </div>
             </section>
 
-            <!-- 3. CAPA -->
+            <!-- 4. SPATIAL RISK MAP -->
+            <section id="risk-map" class="module">
+                <div class="panel no-print">
+                    <div class="panel-hdr"><span class="panel-title">🗺️ ثبت پین ریسک روی نقشه فضایی معدن (کلیک روی تصویر)</span></div>
+                    <div class="form-grid">
+                        <div class="form-group"><label>عنوان نقطه ریسک</label><input type="text" id="pin-title" class="form-control" placeholder="مثلاً: ترک دیواره پله شرقی"></div>
+                        <div class="form-group"><label>سطح ریسک ISO</label><select id="pin-level" class="form-control"><option value="بالا">قرمز - بحرانی</option><option value="متوسط" selected>کهربایی - متوسط</option><option value="پایین">سبز - پایین</option></select></div>
+                    </div>
+                    <div class="spatial-map" style="height:400px;" onclick="addMapPin(event)">
+                        <img id="pit-map-img" src="mine_bg.jpg" alt="Pit Map">
+                        <div class="spatial-grid"></div>
+                        <div class="spatial-hud">CLICK TO PLACE HAZARD PIN</div>
+                        <div id="pit-map-pins"></div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="table-toolbar no-print"><input class="search-input" placeholder="جست‌وجو در پین‌های نقشه..." oninput="setSearch('mapPins',this.value)"></div>
+                    <div class="table-responsive"><table><thead><tr><th>کد</th><th>عنوان</th><th>ریسک</th><th>مختصات</th><th>تاریخ</th><th class="no-print">عملیات</th></tr></thead><tbody id="pins-table-body"></tbody></table></div>
+                </div>
+            </section>
+
+            <!-- 5. CAPA -->
             <section id="capa" class="module">
                 <div class="panel no-print">
-                    <div class="panel-hdr"><span class="panel-title">⏱️ ثبت اقدام اصلاحی (CAPA)</span></div>
-                    <form onsubmit="addCapa(event)">
+                    <div class="panel-hdr"><span class="panel-title">⏱️ ثبت اقدام اصلاحی (CAPA Tracker)</span><button type="button" class="btn btn-xs" id="capa-cancel-btn" style="display:none;" onclick="cancelEdit('capas')">انصراف</button></div>
+                    <form onsubmit="submitCapa(event)">
                         <div class="form-grid">
-                            <div class="form-group"><label>عنوان</label><input id="capa-title" class="form-control" required></div>
+                            <div class="form-group"><label>عنوان اقدام</label><input type="text" id="capa-title" class="form-control" required></div>
                             <div class="form-group"><label>جبهه</label><select id="capa-zone" class="form-control"><option value="شرقی">شرقی</option><option value="غربی">غربی</option><option value="شمالی">شمالی</option><option value="باطله">باطله</option></select></div>
-                            <div class="form-group"><label>مسئول</label><input id="capa-owner" class="form-control" required></div>
+                            <div class="form-group"><label>منبع</label><select id="capa-source" class="form-control"><option value="بازرسی میدانی">بازرسی میدانی</option><option value="آنومالی">آنومالی</option><option value="حادثه / RCA">حادثه / RCA</option><option value="ممیزی HSE">ممیزی HSE</option></select></div>
+                            <div class="form-group"><label>مسئول</label><input type="text" id="capa-owner" class="form-control" required></div>
                             <div class="form-group"><label>سررسید</label><input type="date" id="capa-due" class="form-control" required></div>
-                            <div class="form-group"><label>اولویت</label><select id="capa-priority" class="form-control"><option value="فوری">فوری</option><option value="بالا">بالا</option><option value="متوسط" selected>متوسط</option></select></div>
+                            <div class="form-group"><label>اولویت</label><select id="capa-priority" class="form-control"><option value="فوری">فوری</option><option value="بالا">بالا</option><option value="متوسط" selected>متوسط</option><option value="عادی">عادی</option></select></div>
+                            <div class="form-group"><label>وضعیت</label><select id="capa-status" class="form-control"><option value="باز">باز</option><option value="در حال اقدام">در حال اقدام</option><option value="تایید اثربخشی">تایید اثربخشی</option><option value="بسته شده">بسته شده</option></select></div>
                         </div>
-                        <button type="submit" class="btn btn-safe">💾 ثبت CAPA</button>
+                        <button type="submit" class="btn btn-safe">💾 ذخیره CAPA</button>
                     </form>
                 </div>
                 <div class="panel">
-                    <div class="table-toolbar no-print"><input class="search-input" placeholder="جست‌وجو در CAPA..." oninput="setSearch('capas', this.value)"></div>
-                    <div class="table-responsive"><table><thead><tr><th>عنوان</th><th>جبهه</th><th>مسئول</th><th>سررسید</th><th>اولویت</th><th>وضعیت</th><th class="no-print">عملیات</th></tr></thead><tbody id="capa-table-body"></tbody></table></div>
+                    <div class="table-toolbar no-print">
+                        <input class="search-input" placeholder="جست‌وجو در CAPA..." oninput="setSearch('capas',this.value)">
+                        <select class="flt-sel" onchange="setStatusFilter('capas',this.value)"><option value="all">همه وضعیت‌ها</option><option value="overdue">فقط عقب‌افتاده</option><option value="باز">باز</option><option value="در حال اقدام">در حال اقدام</option><option value="تایید اثربخشی">تایید اثربخشی</option><option value="بسته شده">بسته شده</option></select>
+                    </div>
+                    <div class="table-responsive"><table><thead><tr><th>عنوان</th><th>جبهه / منبع</th><th>مسئول</th><th>سررسید</th><th>اولویت</th><th>وضعیت</th><th class="no-print">عملیات</th></tr></thead><tbody id="capa-table-body"></tbody></table></div>
                 </div>
             </section>
 
-            <!-- 4. ANOMALIES -->
+            <!-- 6. TRAINING -->
+            <section id="training" class="module">
+                <div class="panel no-print">
+                    <div class="panel-hdr"><span class="panel-title">🎓 ثبت آموزش و صلاحیت ایمنی</span><button type="button" class="btn btn-xs" id="tr-cancel-btn" style="display:none;" onclick="cancelEdit('trainings')">انصراف</button></div>
+                    <form onsubmit="submitTraining(event)">
+                        <div class="form-grid">
+                            <div class="form-group"><label>نام پرسنل</label><input type="text" id="tr-name" class="form-control" required></div>
+                            <div class="form-group"><label>شغل / پیمانکار</label><input type="text" id="tr-role" class="form-control"></div>
+                            <div class="form-group"><label>دوره</label><select id="tr-course" class="form-control"><option value="رانندگی ایمن معدن">رانندگی ایمن معدن</option><option value="ایزولاسیون LOTO">ایزولاسیون LOTO</option><option value="کار در ارتفاع">کار در ارتفاع</option><option value="اطفاء حریق">اطفاء حریق</option><option value="کمک‌های اولیه">کمک‌های اولیه</option><option value="ایمنی آتشکاری">ایمنی آتشکاری</option></select></div>
+                            <div class="form-group"><label>مدرس / مرجع</label><input type="text" id="tr-provider" class="form-control"></div>
+                            <div class="form-group"><label>برگزاری</label><input type="date" id="tr-date" class="form-control" required></div>
+                            <div class="form-group"><label>انقضا</label><input type="date" id="tr-expiry" class="form-control" required></div>
+                        </div>
+                        <button type="submit" class="btn btn-safe">💾 ذخیره گواهینامه</button>
+                    </form>
+                </div>
+                <div class="panel">
+                    <div class="table-toolbar no-print"><input class="search-input" placeholder="جست‌وجو در آموزش‌ها..." oninput="setSearch('trainings',this.value)"></div>
+                    <div class="table-responsive"><table><thead><tr><th>پرسنل</th><th>شغل</th><th>دوره</th><th>مرجع</th><th>برگزاری</th><th>انقضا</th><th>اعتبار</th><th class="no-print">عملیات</th></tr></thead><tbody id="training-table-body"></tbody></table></div>
+                </div>
+            </section>
+
+            <!-- 7. ANOMALIES -->
             <section id="anomalies" class="module">
                 <div class="panel no-print">
-                    <div class="panel-hdr"><span class="panel-title">⚠️ ثبت آنومالی (ضد XSS)</span></div>
-                    <form onsubmit="addAnomaly(event)">
+                    <div class="panel-hdr"><span class="panel-title">⚠️ ثبت آنومالی + فشرده‌سازی خودکار عکس</span><button type="button" class="btn btn-xs" id="anom-cancel-btn" style="display:none;" onclick="cancelEdit('anomalies')">انصراف</button></div>
+                    <form onsubmit="submitAnomaly(event)">
                         <div class="form-grid">
                             <div class="form-group"><label>تاریخ</label><input type="date" id="anom-date" class="form-control" required></div>
-                            <div class="form-group"><label>محدوده</label><input id="anom-loc" class="form-control" required></div>
-                            <div class="form-group"><label>ریسک</label><select id="anom-risk" class="form-control"><option value="بحرانی">بحرانی</option><option value="بالا">بالا</option><option value="متوسط" selected>متوسط</option></select></div>
-                            <div class="form-group"><label>شرح</label><input id="anom-desc" class="form-control" required></div>
+                            <div class="form-group"><label>شیفت</label><select id="anom-shift" class="form-control"><option value="روز">روز</option><option value="عصر">عصر</option><option value="شب">شب</option></select></div>
+                            <div class="form-group"><label>نوع</label><select id="anom-type" class="form-control"><option value="شرایط ناایمن">شرایط ناایمن</option><option value="عمل ناایمن">عمل ناایمن</option></select></div>
+                            <div class="form-group"><label>ریسک</label><select id="anom-risk" class="form-control"><option value="بحرانی">بحرانی</option><option value="بالا">بالا</option><option value="متوسط" selected>متوسط</option><option value="پایین">پایین</option></select></div>
+                            <div class="form-group"><label>محدوده / جبهه</label><input type="text" id="anom-loc" class="form-control" required></div>
+                            <div class="form-group"><label>پیمانکار / واحد</label><input type="text" id="anom-contractor" class="form-control"></div>
+                            <div class="form-group"><label>وضعیت</label><select id="anom-status" class="form-control"><option value="باز">باز</option><option value="در حال اقدام">در حال اقدام</option><option value="بسته شده">بسته شده</option></select></div>
+                            <div class="form-group"><label>پیوست</label><input type="file" id="anom-file" class="form-control" accept="image/*,.pdf"></div>
                         </div>
-                        <button type="submit" class="btn btn-safe">💾 ثبت آنومالی</button>
-                    </form>
-                </div>
-                <div class="panel"><div class="table-responsive"><table><thead><tr><th>تاریخ</th><th>محدوده</th><th>ریسک</th><th>شرح</th><th class="no-print">عملیات</th></tr></thead><tbody id="anomalies-table-body"></tbody></table></div></div>
-            </section>
-
-            <!-- 5. INCIDENTS -->
-            <section id="incidents" class="module">
-                <div class="panel no-print">
-                    <div class="panel-hdr"><span class="panel-title">🚨 ثبت حادثه و RCA</span></div>
-                    <form onsubmit="addIncident(event)">
                         <div class="form-grid">
-                            <div class="form-group"><label>نوع</label><select id="inc-type" class="form-control"><option value="شبه‌حادثه">شبه‌حادثه</option><option value="حادثه خسارتی">حادثه خسارتی</option><option value="حادثه انسانی">حادثه انسانی</option></select></div>
-                            <div class="form-group"><label>شرح</label><input id="inc-desc" class="form-control" required></div>
-                            <div class="form-group"><label>RCA</label><input id="inc-rca" class="form-control" required></div>
-                            <div class="form-group"><label>CAPA</label><input id="inc-capa" class="form-control" required></div>
+                            <div class="form-group"><label>شرح دقیق</label><textarea id="anom-desc" class="form-control" rows="2" required></textarea></div>
+                            <div class="form-group"><label>اقدام فوری</label><textarea id="anom-action" class="form-control" rows="2"></textarea></div>
                         </div>
-                        <button type="submit" class="btn btn-safe">💾 ثبت حادثه</button>
+                        <label class="check-inline"><input type="checkbox" id="anom-create-capa" checked> ایجاد خودکار اقدام اصلاحی در CAPA (مهلت ۷ روز)</label>
+                        <button type="submit" class="btn btn-safe">💾 ذخیره آنومالی</button>
                     </form>
                 </div>
-                <div class="panel"><div class="table-responsive"><table><thead><tr><th>نوع</th><th>شرح</th><th>RCA</th><th>CAPA</th><th class="no-print">عملیات</th></tr></thead><tbody id="inc-table-body"></tbody></table></div></div>
+                <div class="panel">
+                    <div class="table-toolbar no-print">
+                        <input class="search-input" placeholder="جست‌وجو در آنومالی‌ها..." oninput="setSearch('anomalies',this.value)">
+                        <select class="flt-sel" onchange="setStatusFilter('anomalies',this.value)"><option value="all">همه</option><option value="باز">باز</option><option value="در حال اقدام">در حال اقدام</option><option value="بسته شده">بسته شده</option></select>
+                    </div>
+                    <div class="table-responsive"><table><thead><tr><th>تاریخ / شیفت</th><th>محدوده</th><th>نوع</th><th>ریسک</th><th>شرح و اقدام</th><th>پیوست</th><th>وضعیت</th><th class="no-print">عملیات</th></tr></thead><tbody id="anomalies-table-body"></tbody></table></div>
+                </div>
             </section>
 
-            <!-- 6. PTW -->
+            <!-- 8. CHECKLISTS -->
+            <section id="checklists" class="module">
+                <div class="panel no-print">
+                    <div class="panel-hdr"><span class="panel-title">✅ چک‌لیست بازرسی HSE</span><span class="badge badge-low" id="chk-live-score">انطباق: 100%</span></div>
+                    <form onsubmit="addChecklist(event)">
+                        <div class="form-grid">
+                            <div class="form-group"><label>نوع</label><select id="chk-category" class="form-control" onchange="renderChecklistQuestions()"><option value="پیش‌ازکار دامپتراک و ماشین‌آلات">پیش‌ازکار دامپتراک و ماشین‌آلات</option><option value="بازرسی جاده و خاکریز ایمنی (Berm)">بازرسی جاده و خاکریز ایمنی (Berm)</option><option value="روشنایی شب و برج نوری">روشنایی شب و برج نوری</option><option value="تجهیزات اضطراری و کارگاه">تجهیزات اضطراری و کارگاه</option></select></div>
+                            <div class="form-group"><label>تاریخ</label><input type="date" id="chk-date" class="form-control" required></div>
+                            <div class="form-group"><label>دستگاه / محدوده</label><input type="text" id="chk-area" class="form-control" required></div>
+                            <div class="form-group"><label>بازرس</label><input type="text" id="chk-inspector" class="form-control" required></div>
+                            <div class="form-group"><label>یادداشت / نواقص NOK</label><input type="text" id="chk-notes" class="form-control"></div>
+                        </div>
+                        <div id="chk-questions-container" style="border:1px solid var(--border-subtle);border-radius:4px;margin-bottom:10px;"></div>
+                        <button type="submit" class="btn btn-safe">💾 ذخیره چک‌لیست</button>
+                    </form>
+                </div>
+                <div class="panel">
+                    <div class="table-toolbar no-print"><input class="search-input" placeholder="جست‌وجو در چک‌لیست‌ها..." oninput="setSearch('checklists',this.value)"></div>
+                    <div class="table-responsive"><table><thead><tr><th>تاریخ</th><th>نوع</th><th>محدوده</th><th>بازرس</th><th>انطباق</th><th>یادداشت</th><th class="no-print">عملیات</th></tr></thead><tbody id="checklists-table-body"></tbody></table></div>
+                </div>
+            </section>
+
+            <!-- 9. MINE OPS -->
+            <section id="mine-ops" class="module">
+                <div class="panel no-print">
+                    <div class="panel-hdr"><span class="panel-title">🏔️ پایش جاده، خاکریز و رادار شیب</span><button type="button" class="btn btn-xs" id="mo-cancel-btn" style="display:none;" onclick="cancelEdit('mineOps')">انصراف</button></div>
+                    <form onsubmit="submitMineOp(event)">
+                        <div class="form-grid">
+                            <div class="form-group"><label>پله / جبهه</label><input type="text" id="mo-zone" class="form-control" required></div>
+                            <div class="form-group"><label>موضوع</label><select id="mo-type" class="form-control"><option value="خاکریز ایمنی (Berm)">خاکریز ایمنی (Berm)</option><option value="رادار پایداری شیب">رادار پایداری شیب</option><option value="سنسور گاز/دما">سنسور گاز/دما</option><option value="روشنایی برج نوری">روشنایی برج نوری</option><option value="آبپاشی و کنترل گردوغبار">آبپاشی و کنترل گردوغبار</option></select></div>
+                            <div class="form-group"><label>شرح وضعیت / عدد سنسور</label><input type="text" id="mo-desc" class="form-control" required></div>
+                            <div class="form-group"><label>وضعیت</label><select id="mo-status" class="form-control"><option value="ایمن و مطابق استاندارد">ایمن و مطابق استاندارد</option><option value="نیازمند اصلاح فوری">نیازمند اصلاح فوری</option></select></div>
+                        </div>
+                        <button type="submit" class="btn btn-safe">💾 ذخیره پایش</button>
+                    </form>
+                </div>
+                <div class="panel">
+                    <div class="table-toolbar no-print"><input class="search-input" placeholder="جست‌وجو..." oninput="setSearch('mineOps',this.value)"></div>
+                    <div class="table-responsive"><table><thead><tr><th>پله</th><th>موضوع</th><th>شرح</th><th>وضعیت</th><th class="no-print">عملیات</th></tr></thead><tbody id="mineops-table-body"></tbody></table></div>
+                </div>
+            </section>
+
+            <!-- 10. PTW -->
             <section id="ptw" class="module">
                 <div class="panel no-print">
-                    <div class="panel-hdr"><span class="panel-title">📋 صدور مجوز کار (PTW / LOTO)</span></div>
-                    <form onsubmit="addPTW(event)">
+                    <div class="panel-hdr"><span class="panel-title">📋 صدور مجوز کار (PTW / LOTO) و TBM</span><button type="button" class="btn btn-xs" id="ptw-cancel-btn" style="display:none;" onclick="cancelEdit('ptw')">انصراف</button></div>
+                    <form onsubmit="submitPTW(event)">
                         <div class="form-grid">
-                            <div class="form-group"><label>شماره</label><input id="ptw-num" class="form-control" required></div>
-                            <div class="form-group"><label>نوع</label><input id="ptw-type" class="form-control" value="LOTO" required></div>
-                            <div class="form-group"><label>محل</label><input id="ptw-loc" class="form-control" required></div>
-                            <div class="form-group"><label>TBM</label><input id="ptw-tbm" class="form-control" required></div>
+                            <div class="form-group"><label>شماره مجوز</label><input type="text" id="ptw-num" class="form-control" required></div>
+                            <div class="form-group"><label>نوع</label><select id="ptw-type" class="form-control"><option value="ایزولاسیون انرژی (LOTO)">ایزولاسیون انرژی (LOTO)</option><option value="کار گرم">کار گرم</option><option value="کار در ارتفاع">کار در ارتفاع</option><option value="باربرداری سنگین">باربرداری سنگین</option><option value="فضای بسته">فضای بسته</option></select></div>
+                            <div class="form-group"><label>محل</label><input type="text" id="ptw-loc" class="form-control" required></div>
+                            <div class="form-group"><label>سرپرست اجرا</label><input type="text" id="ptw-owner" class="form-control"></div>
+                            <div class="form-group"><label>شرح TBM و نفرات</label><input type="text" id="ptw-tbm" class="form-control" required></div>
+                            <div class="form-group"><label>وضعیت</label><select id="ptw-status" class="form-control"><option value="فعال">فعال</option><option value="تمدیدشده">تمدیدشده</option><option value="بسته شده">بسته شده</option></select></div>
                         </div>
-                        <button type="submit" class="btn btn-safe">💾 ثبت مجوز</button>
+                        <button type="submit" class="btn btn-safe">💾 ذخیره مجوز</button>
                     </form>
                 </div>
-                <div class="panel"><div class="table-responsive"><table><thead><tr><th>شماره</th><th>نوع</th><th>محل</th><th>TBM</th><th class="no-print">عملیات</th></tr></thead><tbody id="ptw-table-body"></tbody></table></div></div>
+                <div class="panel">
+                    <div class="table-toolbar no-print"><input class="search-input" placeholder="جست‌وجو در مجوزها..." oninput="setSearch('ptw',this.value)"></div>
+                    <div class="table-responsive"><table><thead><tr><th>شماره</th><th>نوع</th><th>محل</th><th>سرپرست</th><th>TBM</th><th>وضعیت</th><th class="no-print">عملیات</th></tr></thead><tbody id="ptw-table-body"></tbody></table></div>
+                </div>
             </section>
 
-            <!-- 7. BOW TIE -->
+            <!-- 11. BOW TIE -->
             <section id="bowtie" class="module">
                 <div class="panel no-print">
-                    <div class="panel-hdr"><span class="panel-title">🎀 ماتریس Bow Tie</span></div>
-                    <form onsubmit="addBowTie(event)">
+                    <div class="panel-hdr"><span class="panel-title">🎀 ماتریس Bow Tie</span><button type="button" class="btn btn-xs" id="bt-cancel-btn" style="display:none;" onclick="cancelEdit('bowtie')">انصراف</button></div>
+                    <form onsubmit="submitBowTie(event)">
                         <div class="form-grid">
-                            <div class="form-group"><label>شغل</label><input id="bt-job" class="form-control" required></div>
-                            <div class="form-group"><label>رویداد محوری</label><input id="bt-event" class="form-control" required></div>
-                            <div class="form-group"><label>موانع پیشگیرانه</label><input id="bt-prev" class="form-control" required></div>
+                            <div class="form-group"><label>شغل / فرآیند</label><input type="text" id="bt-job" class="form-control" required></div>
+                            <div class="form-group"><label>رویداد محوری</label><input type="text" id="bt-event" class="form-control" required></div>
+                            <div class="form-group"><label>موانع پیشگیرانه</label><input type="text" id="bt-prev" class="form-control" required></div>
+                            <div class="form-group"><label>موانع کاهنده</label><input type="text" id="bt-mit" class="form-control" required></div>
                             <div class="form-group"><label>ریسک</label><select id="bt-level" class="form-control"><option value="بالا">بالا</option><option value="متوسط" selected>متوسط</option><option value="پایین">پایین</option></select></div>
                         </div>
-                        <button type="submit" class="btn btn-safe">💾 ثبت Bow Tie</button>
+                        <button type="submit" class="btn btn-safe">💾 ذخیره</button>
                     </form>
                 </div>
-                <div class="panel"><div class="table-responsive"><table><thead><tr><th>شغل</th><th>رویداد</th><th>پیشگیرانه</th><th>ریسک</th><th class="no-print">عملیات</th></tr></thead><tbody id="bowtie-table-body"></tbody></table></div></div>
+                <div class="panel">
+                    <div class="table-toolbar no-print"><input class="search-input" placeholder="جست‌وجو در Bow Tie..." oninput="setSearch('bowtie',this.value)"></div>
+                    <div class="table-responsive"><table><thead><tr><th>شغل</th><th>رویداد</th><th>پیشگیرانه</th><th>کاهنده</th><th>ریسک</th><th class="no-print">عملیات</th></tr></thead><tbody id="bowtie-table-body"></tbody></table></div>
+                </div>
             </section>
 
-            <!-- 8. AUDIT LOG -->
+            <!-- 12. INCIDENTS -->
+            <section id="incidents" class="module">
+                <div class="panel no-print">
+                    <div class="panel-hdr"><span class="panel-title">🚨 ثبت حادثه، شبه‌حادثه و RCA</span><button type="button" class="btn btn-xs" id="inc-cancel-btn" style="display:none;" onclick="cancelEdit('incidents')">انصراف</button></div>
+                    <form onsubmit="submitIncident(event)">
+                        <div class="form-grid">
+                            <div class="form-group"><label>تاریخ</label><input type="date" id="inc-date" class="form-control" required></div>
+                            <div class="form-group"><label>نوع</label><select id="inc-type" class="form-control"><option value="شبه‌حادثه (Near-Miss)">شبه‌حادثه</option><option value="حادثه خسارتی">حادثه خسارتی</option><option value="حادثه انسانی">حادثه انسانی</option><option value="کمک‌های اولیه">کمک‌های اولیه</option></select></div>
+                            <div class="form-group"><label>محدوده</label><input type="text" id="inc-zone" class="form-control"></div>
+                            <div class="form-group"><label>شرح رویداد</label><input type="text" id="inc-desc" class="form-control" required></div>
+                            <div class="form-group"><label>علت ریشه‌ای (RCA)</label><input type="text" id="inc-rca" class="form-control" required></div>
+                            <div class="form-group"><label>اقدام اصلاحی</label><input type="text" id="inc-capa" class="form-control" required></div>
+                            <div class="form-group"><label>وضعیت</label><select id="inc-status" class="form-control"><option value="در حال پیگیری">در حال پیگیری</option><option value="تایید اثربخشی">تایید اثربخشی</option><option value="انجام و تایید شده">انجام و تایید شده</option></select></div>
+                        </div>
+                        <label class="check-inline"><input type="checkbox" id="inc-create-capa" checked> ایجاد خودکار اقدام در CAPA</label>
+                        <button type="submit" class="btn btn-safe">💾 ذخیره حادثه</button>
+                    </form>
+                </div>
+                <div class="panel">
+                    <div class="table-toolbar no-print"><input class="search-input" placeholder="جست‌وجو در حوادث..." oninput="setSearch('incidents',this.value)"></div>
+                    <div class="table-responsive"><table><thead><tr><th>تاریخ / محدوده</th><th>نوع</th><th>شرح</th><th>RCA</th><th>CAPA</th><th>وضعیت</th><th class="no-print">عملیات</th></tr></thead><tbody id="inc-table-body"></tbody></table></div>
+                </div>
+            </section>
+
+            <!-- 13. HEALTH -->
+            <section id="health" class="module">
+                <div class="panel no-print">
+                    <div class="panel-hdr"><span class="panel-title">🩺 طب کار و عوامل زیان‌آور</span><button type="button" class="btn btn-xs" id="hl-cancel-btn" style="display:none;" onclick="cancelEdit('health')">انصراف</button></div>
+                    <form onsubmit="submitHealth(event)">
+                        <div class="form-grid">
+                            <div class="form-group"><label>پرسنل / واحد</label><input type="text" id="hl-name" class="form-control" required></div>
+                            <div class="form-group"><label>عامل زیان‌آور</label><select id="hl-factor" class="form-control"><option value="گردوغبار آزاد سیلیس">گردوغبار آزاد سیلیس</option><option value="تراز فشار صوت">تراز فشار صوت</option><option value="ارتعاش تمام بدن">ارتعاش تمام بدن</option><option value="معاینات دوره‌ای طب کار">معاینات دوره‌ای طب کار</option></select></div>
+                            <div class="form-group"><label>نتیجه و توصیه</label><input type="text" id="hl-result" class="form-control" required></div>
+                            <div class="form-group"><label>وضعیت</label><select id="hl-status" class="form-control"><option value="بلامانع">بلامانع</option><option value="مشروط">مشروط</option><option value="نیازمند بازبینی">نیازمند بازبینی</option></select></div>
+                        </div>
+                        <button type="submit" class="btn btn-safe">💾 ذخیره پرونده</button>
+                    </form>
+                </div>
+                <div class="panel">
+                    <div class="table-toolbar no-print"><input class="search-input" placeholder="جست‌وجو..." oninput="setSearch('health',this.value)"></div>
+                    <div class="table-responsive"><table><thead><tr><th>پرسنل</th><th>عامل</th><th>نتیجه</th><th>وضعیت</th><th class="no-print">عملیات</th></tr></thead><tbody id="health-table-body"></tbody></table></div>
+                </div>
+            </section>
+
+            <!-- 14. EMERGENCY -->
+            <section id="emergency" class="module">
+                <div class="panel no-print">
+                    <div class="panel-hdr"><span class="panel-title">🚒 واکنش اضطراری و مانورها</span><button type="button" class="btn btn-xs" id="em-cancel-btn" style="display:none;" onclick="cancelEdit('emergency')">انصراف</button></div>
+                    <form onsubmit="submitEmergency(event)">
+                        <div class="form-grid">
+                            <div class="form-group"><label>عنوان مانور</label><input type="text" id="em-title" class="form-control" required></div>
+                            <div class="form-group"><label>تاریخ</label><input type="date" id="em-date" class="form-control" required></div>
+                            <div class="form-group"><label>زمان واکنش (دقیقه)</label><input type="number" id="em-time" class="form-control" value="4" required></div>
+                            <div class="form-group"><label>نقاط بهبود</label><input type="text" id="em-notes" class="form-control" required></div>
+                            <div class="form-group"><label>وضعیت</label><select id="em-status" class="form-control"><option value="آماده عملیاتی">آماده عملیاتی</option><option value="نیازمند بازآموزی">نیازمند بازآموزی</option></select></div>
+                        </div>
+                        <button type="submit" class="btn btn-safe">💾 ذخیره مانور</button>
+                    </form>
+                </div>
+                <div class="panel">
+                    <div class="table-toolbar no-print"><input class="search-input" placeholder="جست‌وجو..." oninput="setSearch('emergency',this.value)"></div>
+                    <div class="table-responsive"><table><thead><tr><th>تاریخ</th><th>عنوان</th><th>زمان</th><th>ارزیابی</th><th>وضعیت</th><th class="no-print">عملیات</th></tr></thead><tbody id="emergency-table-body"></tbody></table></div>
+                </div>
+            </section>
+
+            <!-- 15. CONTRACTORS -->
+            <section id="contractors" class="module">
+                <div class="panel no-print">
+                    <div class="panel-hdr"><span class="panel-title">🚜 ناوگان HD785، خستگی DMS و پیمانکاران</span><button type="button" class="btn btn-xs" id="con-cancel-btn" style="display:none;" onclick="cancelEdit('contractors')">انصراف</button></div>
+                    <form onsubmit="submitContractor(event)">
+                        <div class="form-grid">
+                            <div class="form-group"><label>دستگاه / پیمانکار</label><input type="text" id="con-name" class="form-control" required></div>
+                            <div class="form-group"><label>حوزه</label><input type="text" id="con-area" class="form-control" value="بازرسی فنی HD785" required></div>
+                            <div class="form-group"><label>امتیاز (۱۰۰)</label><input type="number" id="con-score" class="form-control" min="0" max="100" value="90" required></div>
+                            <div class="form-group"><label>توضیحات</label><input type="text" id="con-note" class="form-control" required></div>
+                        </div>
+                        <button type="submit" class="btn btn-safe">💾 ذخیره</button>
+                    </form>
+                </div>
+                <div class="panel">
+                    <div class="table-toolbar no-print"><input class="search-input" placeholder="جست‌وجو..." oninput="setSearch('contractors',this.value)"></div>
+                    <div class="table-responsive"><table><thead><tr><th>نام</th><th>حوزه</th><th>امتیاز</th><th>توضیحات</th><th class="no-print">عملیات</th></tr></thead><tbody id="con-table-body"></tbody></table></div>
+                </div>
+            </section>
+
+            <!-- 16. AUDIT LOG -->
             <section id="audit" class="module">
                 <div class="panel">
                     <div class="panel-hdr"><span class="panel-title">🛡️ لاگ تغییرات و ممیزی امنیتی (Audit Log)</span><span class="badge badge-info">ISO 45001</span></div>
-                    <div class="table-responsive">
-                        <table><thead><tr><th>زمان</th><th>کاربر</th><th>ماژول</th><th>عملیات</th><th>جزئیات</th></tr></thead><tbody id="audit-table-body"></tbody></table>
-                    </div>
+                    <div class="table-responsive"><table><thead><tr><th>زمان</th><th>کاربر</th><th>ماژول</th><th>عملیات</th><th>جزئیات</th></tr></thead><tbody id="audit-table-body"></tbody></table></div>
                 </div>
             </section>
 
-            <!-- 9. SETTINGS -->
+            <!-- 17. SETTINGS -->
             <section id="settings" class="module">
-                <div class="panel" style="max-width:560px;">
-                    <div class="panel-hdr"><span class="panel-title">⚙️ تنظیمات امنیتی و اتصال Gemini</span></div>
-                    <form onsubmit="saveSecureSettings(event)">
+                <div class="panel" style="max-width:600px;">
+                    <div class="panel-hdr"><span class="panel-title">⚙️ تنظیمات سازمان، لوگو و امنیت Gemini API</span></div>
+                    <form onsubmit="saveSettings(event)">
+                        <div class="form-group" style="margin-bottom:10px;"><label>نام سازمان</label><input type="text" id="set-org-name" class="form-control"></div>
+                        <div class="form-group" style="margin-bottom:10px;"><label>زیرعنوان</label><input type="text" id="set-sub-name" class="form-control"></div>
                         <div class="form-group" style="margin-bottom:10px;">
-                            <label>آدرس Supabase Edge Function (پیشنهادی برای مخفی‌سازی کلید)</label>
+                            <label>لینک لوگوی سازمان (مثلاً logo.png) یا آپلود کم‌حجم</label>
+                            <input type="text" id="set-logo-url" class="form-control" placeholder="logo.png">
+                            <div style="display:flex;gap:6px;margin-top:6px;">
+                                <label class="btn btn-safe" style="cursor:pointer;">🖼️ آپلود لوگو<input type="file" accept="image/*" style="display:none;" onchange="uploadLogoImage(event)"></label>
+                                <button type="button" class="btn" onclick="resetLogoImage()">🔄 حذف لوگو</button>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom:10px;">
+                            <label>آدرس Supabase Edge Function (پیشنهادی برای مخفی‌سازی کلید API)</label>
                             <input type="url" id="set-edge-url" class="form-control" placeholder="https://kymqhixelmknhpzffkdh.supabase.co/functions/v1/gemini-proxy">
                         </div>
                         <div class="form-group" style="margin-bottom:12px;">
-                            <label>کلید موقت Gemini API (فقط در sessionStorage همین تب — با بستن تب پاک می‌شود)</label>
+                            <label>کلید موقت Gemini API (فقط در sessionStorage همین تب)</label>
                             <input type="password" id="set-session-key" class="form-control" placeholder="AIzaSy...">
                         </div>
                         <button type="submit" class="btn btn-warn">💾 ذخیره تنظیمات</button>
                     </form>
                 </div>
             </section>
+
+            <div class="print-only print-signatures">
+                <div><strong>تنظیم‌کننده (مدیر ارشد HSE)</strong><br><br>امضاء و مهر: ___________________</div>
+                <div><strong>تاییدکننده (مدیرعامل)</strong><br><br>امضاء و مهر: ___________________</div>
+            </div>
         </main>
     </div>
 
@@ -315,9 +707,10 @@
 
         let currentUser = null;
         let currentRole = 'hse_officer';
+        const editState = {};
         const searchState = {};
+        const statusFilterState = {};
 
-        // ======= XSS SANITIZATION =======
         function escapeHtml(str) {
             return String(str ?? '')
                 .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -329,40 +722,110 @@
             t.textContent = msg; t.style.display = 'block';
             clearTimeout(window._t); window._t = setTimeout(() => t.style.display = 'none', 2800);
         }
-        function toShamsi(iso) {
-            if (!iso) return '-';
-            try { return new Intl.DateTimeFormat('fa-IR', { year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date(iso)); }
-            catch { return escapeHtml(iso); }
+        function toShamsi(iso) { if(!iso) return '-'; try { const d=new Date(iso+(iso.length===10?'T12:00:00':'')); return isNaN(d)?escapeHtml(iso):new Intl.DateTimeFormat('fa-IR',{year:'numeric',month:'2-digit',day:'2-digit'}).format(d); } catch { return escapeHtml(iso); } }
+        function todayShamsi() { return new Intl.DateTimeFormat('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date()); }
+        function addDaysISO(days) { const d = new Date(); d.setDate(d.getDate()+days); return d.toISOString().split('T')[0]; }
+
+        function compressImage(file, maxW=800, quality=0.65) {
+            return new Promise(resolve => {
+                if (!file || !file.type.startsWith('image/')) return resolve(null);
+                const r = new FileReader();
+                r.onload = ev => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const s = Math.min(1, maxW / img.width);
+                        const c = document.createElement('canvas');
+                        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+                        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                        resolve(c.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = () => resolve(ev.target.result);
+                    img.src = ev.target.result;
+                };
+                r.readAsDataURL(file);
+            });
+        }
+        async function uploadFileSmart(file, folder) {
+            if (!file) return { url:'', name:'' };
+            if (hseDb && currentUser) {
+                try {
+                    const path = `${folder}/${Date.now()}_${file.name.replace(/\s+/g,'_')}`;
+                    const { error } = await hseDb.storage.from('hse-files').upload(path, file);
+                    if (!error) { const { data } = hseDb.storage.from('hse-files').getPublicUrl(path); return { url: data.publicUrl, name: file.name }; }
+                } catch {}
+            }
+            if (file.type.startsWith('image/')) return { url: (await compressImage(file, 900, 0.65)) || '', name: file.name };
+            return { url:'', name: file.name };
         }
 
-        // ======= LOCAL STATE (NO PASSWORDS STORED) =======
-        const db = JSON.parse(localStorage.getItem('secure_hse_data_v1')) || {
-            theme: 'deep-control',
-            edgeUrl: '',
-            params: { lti: 1, hours: 480000, chkAvg: 92, trnValid: 88, geo: 85 },
-            capas: [{ title: 'تعویض پروژکتور برج نوری شماره ۳', zone: 'شمالی', owner: 'واحد برق', due: '2026-12-15', priority: 'فوری', status: 'باز' }],
-            anomalies: [], incidents: [], ptw: [],
-            bowtie: [
-                { job: 'حمل بایت با HD785', event: 'خروج از جاده', prev: 'تست هوشیاری و کنترل سرعت', level: 'بالا' },
-                { job: 'حفاری و آتشکاری', event: 'پرتاب سنگ', prev: 'تخلیه شعاع ۵۰۰ متری', level: 'متوسط' }
+        const checklistQuestionsMap = {
+            "پیش‌ازکار دامپتراک و ماشین‌آلات": ["ترمز سرویس و پارکینگ", "بوق دنده‌عقب و چراغ گردان", "وضعیت لاستیک‌ها", "کپسول آتش‌نشانی معتبر", "آینه‌ها و دوربین عقب"],
+            "بازرسی جاده و خاکریز ایمنی (Berm)": ["ارتفاع استاندارد خاکریز", "نبود ترک دیواره", "آب‌پاشی و کنترل گردوغبار", "علائم هشدار سرعت"],
+            "روشنایی شب و برج نوری": ["سلامت پروژکتورها", "عدم لرزش و اتصال بدنه", "پوشش نوری تقاطع‌ها", "تامین سوخت/ژنراتور"],
+            "تجهیزات اضطراری و کارگاه": ["دسترسی به کپسول اطفا", "اعتبار کمک‌های اولیه", "کابل‌کشی ایمن و ارتینگ", "استفاده از PPE"]
+        };
+        const slopeSeries = {
+            '7':  { labels:['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنج‌شنبه','جمعه'], data:[0.6,0.9,1.2,1.5,1.8,2.1,1.9] },
+            '30': { labels:['هفته ۱','هفته ۲','هفته ۳','هفته ۴'], data:[0.8,1.3,1.9,2.2] },
+            '90': { labels:['مهر','آبان','آذر'], data:[0.9,1.6,2.1] }
+        };
+
+        const initialState = {
+            settings: { orgName:'اتاق فرمان HSE معدن', subName:'SECURED • ISO 45001', logoUrl:'', bgUrl:'', edgeUrl:'', theme:'deep-control' },
+            params: { lti:1, hours:480000, geotechScore:85, defaultChk:92 },
+            dms: [
+                { id:'HD785-101', zone:'شمالی', shift:'روز', operator:'رضا کریمی', fatigue:18, alert:'نرمال' },
+                { id:'HD785-104', zone:'شرقی', shift:'روز', operator:'مهدی مرادی', fatigue:34, alert:'نرمال' },
+                { id:'HD785-107', zone:'غربی', shift:'شب', operator:'حسین رضایی', fatigue:76, alert:'هشدار خستگی' },
+                { id:'HD785-112', zone:'باطله', shift:'عصر', operator:'سعید محمدی', fatigue:52, alert:'پایش نزدیک' }
             ],
+            capas: [
+                { title:'تعویض پروژکتورهای برج نوری شماره ۳', zone:'شمالی', source:'بازرسی میدانی', owner:'برق و تاسیسات', due:'2026-12-15', priority:'فوری', status:'باز' },
+                { title:'اصلاح ارتفاع خاکریز رمپ شرقی', zone:'شرقی', source:'آنومالی', owner:'عملیات معدن', due:'2026-12-28', priority:'بالا', status:'در حال اقدام' },
+                { title:'بازبینی DMS دستگاه HD785-107', zone:'غربی', source:'ممیزی HSE', owner:'تعمیرگاه مرکزی', due:'2026-12-18', priority:'فوری', status:'بسته شده' }
+            ],
+            trainings: [
+                { name:'رضا کریمی', role:'اپراتور HD785', course:'رانندگی ایمن معدن', provider:'واحد آموزش HSE', date:'2026-01-10', expiry:'2027-01-10' },
+                { name:'محمد صادقی', role:'تکنسین برق', course:'ایزولاسیون LOTO', provider:'واحد آموزش HSE', date:'2025-11-20', expiry:'2026-11-20' }
+            ],
+            mapPins: [
+                { x:36, y:56, title:'رمپ خروجی پله شمالی ۱۱۲۰ — تردد HD785', level:'بالا', date:'2026-12-20' },
+                { x:64, y:42, title:'نقطه رادار شیب پله شرقی', level:'متوسط', date:'2026-12-21' }
+            ],
+            anomalies: [], checklists: [],
+            mineOps: [{ zone:'پله شمالی ۱۱۲۰', type:'خاکریز ایمنی (Berm)', desc:'ارتفاع ۱.۹ متر مطابق استاندارد', status:'ایمن و مطابق استاندارد' }],
+            bowtie: [
+                { job:'حمل بایت با Komatsu HD785', event:'خروج از جاده', prev:'تست هوشیاری، کنترل سرعت', mit:'خاکریز ایمنی، کابین ROPS', level:'بالا' },
+                { job:'حفاری و آتشکاری', event:'پرتاب سنگ (Flyrock)', prev:'تخلیه شعاع ۵۰۰ متری', mit:'پناهگاه و آژیر', level:'متوسط' }
+            ],
+            ptw: [{ num:'PTW-1405-41', type:'ایزولاسیون انرژی (LOTO)', loc:'سنگ‌شکن اولیه', owner:'سرپرست مکانیک', tbm:'۶ نفر — قفل شخصی', status:'فعال' }],
+            incidents: [{ date:'2026-12-18', zone:'جبهه شمالی', type:'شبه‌حادثه (Near-Miss)', desc:'نزدیک شدن لودر به حریم چال‌ها', rca:'نبود نوار خطر', capa:'فنس‌کشی رنگی', status:'انجام و تایید شده' }],
+            health: [{ name:'اپراتوران حفاری', factor:'گردوغبار آزاد سیلیس', result:'ماسک FFP3', status:'بلامانع' }],
+            emergency: [{ date:'2026-12-10', title:'مانور حریق موتور دامپتراک', time:4, notes:'حضور تیم در ۴ دقیقه', status:'آماده عملیاتی' }],
+            contractors: [{ name:'HD785-101 / پیمانکار استخراج', area:'بازرسی فنی HD785', score:92, note:'آماده عملیاتی' }],
             auditLogs: []
         };
-        function saveLocal() { try { localStorage.setItem('secure_hse_data_v1', JSON.stringify(db)); } catch {} }
 
-        // ======= AUDIT LOGGING =======
+        let db = JSON.parse(localStorage.getItem('openpit_hse_enterprise_secured_v1')) || initialState;
+        if(!db.params) db.params = initialState.params;
+        if(!db.dms) db.dms = initialState.dms;
+        if(!Array.isArray(db.auditLogs)) db.auditLogs = [];
+        ['anomalies','checklists','capas','trainings','mapPins'].forEach(k=>{ if(!Array.isArray(db[k])) db[k]=initialState[k]||[]; });
+
+        function saveDB() {
+            try { localStorage.setItem('openpit_hse_enterprise_secured_v1', JSON.stringify(db)); }
+            catch { toast('حافظه مرورگر پر است؛ از لینک گیت‌هاب یا عکس کم‌حجم‌تر استفاده کنید.', true); }
+            renderAll();
+        }
         async function logAudit(module, action, details) {
-            const entry = {
-                time: new Date().toISOString(),
-                user_email: currentUser?.email || 'unknown',
-                module, action, details
-            };
+            const entry = { time: new Date().toISOString(), user_email: currentUser?.email || 'unknown', module, action, details };
             db.auditLogs.unshift(entry);
-            saveLocal();
+            saveDB();
             if (hseDb && currentUser) {
                 try { await hseDb.from('audit_logs').insert([{ user_email: entry.user_email, module, action, details }]); } catch {}
             }
         }
+        async function insertToCloud(t,p) { if(!hseDb||!currentUser) return; try { await hseDb.from(t).insert([p]); } catch {} }
 
         // ======= SUPABASE AUTH =======
         async function handleSecureLogin(e) {
@@ -373,22 +836,13 @@
             errBox.style.display = 'none';
             if (!hseDb) { errBox.textContent = 'اتصال Supabase در دسترس نیست.'; errBox.style.display = 'block'; return; }
             const { data, error } = await hseDb.auth.signInWithPassword({ email, password });
-            if (error) {
-                errBox.textContent = 'خطای ورود: ' + error.message;
-                errBox.style.display = 'block';
-                return;
-            }
+            if (error) { errBox.textContent = 'خطای ورود: ' + error.message; errBox.style.display = 'block'; return; }
             await applySession(data.session);
             await logAudit('AUTH', 'LOGIN', 'ورود موفق با Supabase Auth');
             await syncAllFromCloud();
         }
-
         async function applySession(session) {
-            if (!session?.user) {
-                currentUser = null;
-                document.getElementById('login-screen').style.display = 'flex';
-                return;
-            }
+            if (!session?.user) { currentUser = null; document.getElementById('login-screen').style.display = 'flex'; return; }
             currentUser = session.user;
             currentRole = 'hse_officer';
             try {
@@ -398,9 +852,9 @@
             document.getElementById('login-screen').style.display = 'none';
             document.getElementById('auth-user-pill').textContent = '🔒 ' + currentUser.email;
             document.getElementById('auth-role-pill').textContent = 'role: ' + currentRole;
+            document.getElementById('print-user-name').textContent = currentUser.email;
             renderAll();
         }
-
         async function handleLogout() {
             await logAudit('AUTH', 'LOGOUT', 'خروج امن کاربر');
             if (hseDb) await hseDb.auth.signOut();
@@ -408,177 +862,240 @@
             currentUser = null;
             document.getElementById('login-screen').style.display = 'flex';
         }
-
         async function syncAllFromCloud() {
-            if (!hseDb || !currentUser) return;
+            const b = document.getElementById('cloud-sync-badge');
+            if(!hseDb||!currentUser) { b.textContent='OFFLINE'; return; }
             try {
-                const [incRes, ptwRes, btRes, audRes] = await Promise.all([
-                    hseDb.from('hse_incidents').select('*').order('id', { ascending: false }),
-                    hseDb.from('hse_ptw').select('*').order('id', { ascending: false }),
-                    hseDb.from('hse_bowtie').select('*').order('id', { ascending: false }),
-                    hseDb.from('audit_logs').select('*').order('created_at', { ascending: false }).limit(50)
+                b.textContent='SYNCING...';
+                const [incRes,moRes,btRes,ptwRes,hlRes,emRes,conRes,audRes] = await Promise.all([
+                    hseDb.from('hse_incidents').select('*').order('id',{ascending:false}),
+                    hseDb.from('hse_mine_ops').select('*').order('id',{ascending:false}),
+                    hseDb.from('hse_bowtie').select('*').order('id',{ascending:false}),
+                    hseDb.from('hse_ptw').select('*').order('id',{ascending:false}),
+                    hseDb.from('hse_health').select('*').order('id',{ascending:false}),
+                    hseDb.from('hse_emergency').select('*').order('id',{ascending:false}),
+                    hseDb.from('hse_contractors').select('*').order('id',{ascending:false}),
+                    hseDb.from('audit_logs').select('*').order('created_at',{ascending:false}).limit(60)
                 ]);
-                if (incRes.data?.length) db.incidents = incRes.data.map(i => ({ type: i.event_type||'', desc: i.description||'', rca: i.rca||'', capa: i.capa||'' }));
-                if (ptwRes.data?.length) db.ptw = ptwRes.data.map(p => ({ num: p.ptw_num||'', type: p.ptw_type||'', loc: p.location||'', tbm: p.tbm||'' }));
-                if (btRes.data?.length) db.bowtie = btRes.data.map(b => ({ job: b.job||'', event: b.top_event||'', prev: b.preventive||'', level: b.risk_level||'متوسط' }));
-                if (audRes.data?.length) db.auditLogs = audRes.data.map(a => ({ time: a.created_at, user_email: a.user_email, module: a.module, action: a.action, details: a.details }));
-                saveLocal(); renderAll(); toast('همگام‌سازی امن با Supabase انجام شد');
-            } catch (err) { toast('خطا در همگام‌سازی RLS', true); }
+                let total=0;
+                if(incRes.data?.length){db.incidents=incRes.data.map(i=>({date:i.event_date||'',zone:i.zone||'',type:i.event_type||'',desc:i.description||'',rca:i.rca||'',capa:i.capa||'',status:i.status||'در حال پیگیری'}));total+=incRes.data.length;}
+                if(moRes.data?.length){db.mineOps=moRes.data.map(i=>({zone:i.zone||'',type:i.op_type||'',desc:i.description||'',status:i.status||'ایمن و مطابق استاندارد'}));total+=moRes.data.length;}
+                if(btRes.data?.length){db.bowtie=btRes.data.map(i=>({job:i.job||'',event:i.top_event||'',prev:i.preventive||'',mit:i.mitigative||'',level:i.risk_level||'متوسط'}));total+=btRes.data.length;}
+                if(ptwRes.data?.length){db.ptw=ptwRes.data.map(i=>({num:i.ptw_num||'',type:i.ptw_type||'',loc:i.location||'',owner:i.owner||'',tbm:i.tbm||'',status:i.status||'فعال'}));total+=ptwRes.data.length;}
+                if(hlRes.data?.length){db.health=hlRes.data.map(i=>({name:i.person_name||'',factor:i.factor||'',result:i.result||'',status:i.status||'بلامانع'}));total+=hlRes.data.length;}
+                if(emRes.data?.length){db.emergency=emRes.data.map(i=>({date:i.drill_date||'',title:i.title||'',time:i.response_time||4,notes:i.notes||'',status:i.status||'آماده عملیاتی'}));total+=emRes.data.length;}
+                if(conRes.data?.length){db.contractors=conRes.data.map(i=>({name:i.name||'',area:i.area||'',score:i.score||0,note:i.note||''}));total+=conRes.data.length;}
+                if(audRes.data?.length){db.auditLogs=audRes.data.map(a=>({time:a.created_at,user_email:a.user_email,module:a.module,action:a.action,details:a.details}));}
+                saveDB();
+                b.textContent=`LIVE | ${total} REC`;
+                toast(`همگام‌سازی امن کامل شد (${total} رکورد)`);
+            } catch { b.textContent='SYNC ERR'; }
         }
 
-        // ======= ROLE-PROTECTED DELETE =======
-        async function delRow(key, idx) {
-            if (currentRole !== 'admin') {
-                toast('فقط کاربر با نقش admin اجازه حذف رکورد را دارد.', true);
-                return;
-            }
-            if (!confirm('حذف این رکورد؟')) return;
-            const removed = db[key].splice(idx, 1);
-            await logAudit(key.toUpperCase(), 'DELETE', JSON.stringify(removed[0] || {}).slice(0, 80));
-            saveLocal(); renderAll();
+        function applyTheme(t) { db.settings.theme=t; document.documentElement.setAttribute('data-theme',t); document.getElementById('theme-toggle-btn').textContent=t==='deep-control'?'☀️ تم روشن':'🌙 تم تیره'; renderCharts(); }
+        function toggleDualTheme() { applyTheme(db.settings.theme==='light-command'?'deep-control':'light-command'); saveDB(); }
+        function setSearch(k,v) { searchState[k]=(v||'').toLowerCase().trim(); renderAll(); }
+        function setStatusFilter(k,v) { statusFilterState[k]=v; renderAll(); }
+        function matchSearch(o,k) { const q=searchState[k]; return !q || JSON.stringify(o).toLowerCase().includes(q); }
+        function cancelEdit(k) { delete editState[k]; const map={capas:'capa',trainings:'tr',anomalies:'anom',mineOps:'mo',ptw:'ptw',bowtie:'bt',incidents:'inc',health:'hl',emergency:'em',contractors:'con'}; const btn=document.getElementById(map[k]+'-cancel-btn'); if(btn) btn.style.display='none'; toast('ویرایش لغو شد'); }
+        function resetGlobalFilters() { ['flt-range','flt-shift','flt-zone','flt-fleet'].forEach(id=>document.getElementById(id).value=id==='flt-range'?'30':'all'); renderAll(); }
+        function switchTab(id, el) { document.querySelectorAll('.module').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active')); if(el){el.classList.add('active');document.getElementById('header-title').textContent=(el.querySelector('.nav-item-label')?.textContent||el.textContent).trim();} }
+        function printExecutiveReport() { document.getElementById('print-date-shamsi').textContent=todayShamsi(); window.print(); }
+        async function uploadLogoImage(e) { const f=e.target.files[0]; if(!f)return; const c=await compressImage(f,320,0.78); if(c){db.settings.logoUrl=c;saveDB();toast('لوگو ذخیره شد');} }
+        function resetLogoImage() { db.settings.logoUrl=''; saveDB(); }
+        function isOverdue(c) { return c.status!=='بسته شده'&&c.due&&new Date(c.due+'T23:59:59')<new Date(); }
+        function trainingStatus(exp) { if(!exp) return {label:'نامشخص',cls:'badge-med',alert:false}; const d=Math.ceil((new Date(exp+'T23:59:59')-new Date())/86400000); if(d<0) return {label:`منقضی (${Math.abs(d)} روز)`,cls:'badge-high',alert:true}; if(d<=30) return {label:`تا ${d} روز`,cls:'badge-med',alert:true}; return {label:`معتبر (${d} روز)`,cls:'badge-low',alert:false}; }
+        function delRow(k,i) { if(currentRole!=='admin'){toast('فقط کاربر admin اجازه حذف رکورد را دارد.',true);return;} if(!confirm('حذف این رکورد؟'))return; const rem=db[k].splice(i,1); logAudit(k.toUpperCase(),'DELETE',JSON.stringify(rem[0]||{}).slice(0,80)); toast('رکورد حذف شد'); }
+        function renderAttachment(u,n){if(!u)return '-';const su=escapeHtml(u),sn=escapeHtml(n||'فایل');if(u.startsWith('data:image')||/\.(jpg|jpeg|png|webp|gif)$/i.test(u))return `<a href="${su}" target="_blank"><img src="${su}" class="thumb"></a>`;return `<a href="${su}" target="_blank" style="color:var(--iso-info)">📎 ${sn}</a>`;}
+
+        function calcAnalytics(capas) {
+            const fr = db.params.hours > 0 ? ((db.params.lti * 1000000) / db.params.hours) : 0;
+            const totalC = capas.length, closedC = capas.filter(c=>c.status==='بسته شده').length;
+            const capaRate = totalC > 0 ? Math.round((closedC / totalC) * 100) : 100;
+            const chk = db.checklists.length ? Math.round(db.checklists.reduce((a,b)=>a+b.score,0)/db.checklists.length) : Number(db.params.defaultChk||92);
+            const trnTotal = db.trainings.length, trnValid = trnTotal > 0 ? Math.round((db.trainings.filter(t=>!trainingStatus(t.expiry).alert).length / trnTotal)*100) : 100;
+            const geo = Number(db.params.geotechScore||85);
+            const hseScore = Math.round((capaRate*0.40)+(chk*0.30)+(trnValid*0.15)+(geo*0.15));
+            return { fr:fr.toFixed(2), totalC, closedC, capaRate, chk, trnValid, geo, hseScore };
         }
 
-        function switchTab(id, el) {
-            document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            if (el) { el.classList.add('active'); document.getElementById('header-title').textContent = el.innerText.trim(); }
-        }
-        function toggleDualTheme() {
-            db.theme = db.theme === 'deep-control' ? 'light-command' : 'deep-control';
-            document.documentElement.setAttribute('data-theme', db.theme);
-            document.getElementById('theme-toggle-btn').textContent = db.theme === 'deep-control' ? '☀️ تم روشن' : '🌙 تم تیره';
-            saveLocal(); renderCharts();
-        }
-        function setSearch(k, v) { searchState[k] = (v || '').toLowerCase(); renderAll(); }
-        function isOverdue(c) { return c.status !== 'بسته شده' && c.due && new Date(c.due + 'T23:59:59') < new Date(); }
+        function updateSandboxParams() { db.params.lti=Math.max(0,Number(document.getElementById('sb-lti').value)||0); db.params.hours=Math.max(1000,Number(document.getElementById('sb-hours').value)||1000); db.params.geotechScore=Math.min(100,Math.max(0,Number(document.getElementById('sb-geo').value)||0)); db.params.defaultChk=Math.min(100,Math.max(0,Number(document.getElementById('sb-chk').value)||0)); saveDB(); }
+        function addCapaQuick(e){e.preventDefault();const it={title:document.getElementById('q-title').value,zone:document.getElementById('q-zone').value,source:'شبیه‌ساز',owner:document.getElementById('q-owner').value,due:addDaysISO(7),priority:document.getElementById('q-prio').value,status:'باز'};db.capas.unshift(it);logAudit('CAPA','CREATE',it.title);e.target.reset();toast('CAPA اضافه شد');}
 
-        async function addCapa(e) {
-            e.preventDefault();
-            const item = { title: document.getElementById('capa-title').value, zone: document.getElementById('capa-zone').value, owner: document.getElementById('capa-owner').value, due: document.getElementById('capa-due').value, priority: document.getElementById('capa-priority').value, status: 'باز' };
-            db.capas.unshift(item); await logAudit('CAPA', 'CREATE', item.title); e.target.reset(); saveLocal(); renderAll();
-        }
-        async function closeCapa(i) { db.capas[i].status = 'بسته شده'; await logAudit('CAPA', 'CLOSE', db.capas[i].title); saveLocal(); renderAll(); }
-        async function addAnomaly(e) {
-            e.preventDefault();
-            const item = { date: document.getElementById('anom-date').value, loc: document.getElementById('anom-loc').value, risk: document.getElementById('anom-risk').value, desc: document.getElementById('anom-desc').value };
-            db.anomalies.unshift(item); await logAudit('ANOMALY', 'CREATE', item.loc); e.target.reset(); saveLocal(); renderAll();
-        }
-        async function addIncident(e) {
-            e.preventDefault();
-            const item = { type: document.getElementById('inc-type').value, desc: document.getElementById('inc-desc').value, rca: document.getElementById('inc-rca').value, capa: document.getElementById('inc-capa').value };
-            db.incidents.unshift(item);
-            if (hseDb && currentUser) await hseDb.from('hse_incidents').insert([{ event_date: new Date().toISOString().split('T')[0], event_type: item.type, description: item.desc, rca: item.rca, capa: item.capa, status: 'در حال پیگیری' }]);
-            await logAudit('INCIDENT', 'CREATE', item.desc); e.target.reset(); saveLocal(); renderAll();
-        }
-        async function addPTW(e) {
-            e.preventDefault();
-            const item = { num: document.getElementById('ptw-num').value, type: document.getElementById('ptw-type').value, loc: document.getElementById('ptw-loc').value, tbm: document.getElementById('ptw-tbm').value };
-            db.ptw.unshift(item);
-            if (hseDb && currentUser) await hseDb.from('hse_ptw').insert([{ ptw_num: item.num, ptw_type: item.type, location: item.loc, tbm: item.tbm, status: 'فعال' }]);
-            await logAudit('PTW', 'CREATE', item.num); e.target.reset(); saveLocal(); renderAll();
-        }
-        async function addBowTie(e) {
-            e.preventDefault();
-            const item = { job: document.getElementById('bt-job').value, event: document.getElementById('bt-event').value, prev: document.getElementById('bt-prev').value, level: document.getElementById('bt-level').value };
-            db.bowtie.unshift(item);
-            if (hseDb && currentUser) await hseDb.from('hse_bowtie').insert([{ job: item.job, top_event: item.event, preventive: item.prev, risk_level: item.level }]);
-            await logAudit('BOWTIE', 'CREATE', item.job); e.target.reset(); saveLocal(); renderAll();
-        }
+        function submitCapa(e){e.preventDefault();const it={title:document.getElementById('capa-title').value,zone:document.getElementById('capa-zone').value,source:document.getElementById('capa-source').value,owner:document.getElementById('capa-owner').value,due:document.getElementById('capa-due').value,priority:document.getElementById('capa-priority').value,status:document.getElementById('capa-status').value};if(editState.capas!==undefined){db.capas[editState.capas]=it;logAudit('CAPA','UPDATE',it.title);cancelEdit('capas');}else{db.capas.unshift(it);logAudit('CAPA','CREATE',it.title);}e.target.reset();toast('CAPA ذخیره شد');}
+        function editCapa(i){const c=db.capas[i];editState.capas=i;document.getElementById('capa-title').value=c.title;document.getElementById('capa-zone').value=c.zone||'شرقی';document.getElementById('capa-source').value=c.source||'بازرسی میدانی';document.getElementById('capa-owner').value=c.owner;document.getElementById('capa-due').value=c.due||'';document.getElementById('capa-priority').value=c.priority||'متوسط';document.getElementById('capa-status').value=c.status||'باز';document.getElementById('capa-cancel-btn').style.display='inline-flex';window.scrollTo({top:0,behavior:'smooth'});}
+        function advanceCapa(i){const ord=['باز','در حال اقدام','تایید اثربخشی','بسته شده'];db.capas[i].status=ord[Math.min(3,ord.indexOf(db.capas[i].status)+1)];logAudit('CAPA','STATUS',db.capas[i].title+' -> '+db.capas[i].status);toast('وضعیت ارتقا یافت');}
 
-        function saveSecureSettings(e) {
-            e.preventDefault();
-            db.edgeUrl = document.getElementById('set-edge-url').value.trim();
-            const sKey = document.getElementById('set-session-key').value.trim();
-            if (sKey) sessionStorage.setItem('gemini_session_key', sKey);
-            saveLocal(); toast('تنظیمات امنیتی ذخیره شد');
-        }
+        function submitTraining(e){e.preventDefault();const it={name:document.getElementById('tr-name').value,role:document.getElementById('tr-role').value,course:document.getElementById('tr-course').value,provider:document.getElementById('tr-provider').value||'واحد آموزش HSE',date:document.getElementById('tr-date').value,expiry:document.getElementById('tr-expiry').value};if(editState.trainings!==undefined){db.trainings[editState.trainings]=it;logAudit('TRAINING','UPDATE',it.name);cancelEdit('trainings');}else{db.trainings.unshift(it);logAudit('TRAINING','CREATE',it.name);}e.target.reset();toast('گواهینامه ذخیره شد');}
+        function editTraining(i){const t=db.trainings[i];editState.trainings=i;document.getElementById('tr-name').value=t.name;document.getElementById('tr-role').value=t.role||'';document.getElementById('tr-course').value=t.course;document.getElementById('tr-provider').value=t.provider||'';document.getElementById('tr-date').value=t.date;document.getElementById('tr-expiry').value=t.expiry;document.getElementById('tr-cancel-btn').style.display='inline-flex';window.scrollTo({top:0,behavior:'smooth'});}
 
-        async function callGeminiSecure(mode) {
-            const box = document.getElementById('ai-output-box');
-            const prompt = `یک گزارش کوتاه ${mode === 'ceo' ? 'مدیریتی برای مدیرعامل' : 'تحلیل ریسک'} HSE معدن روباز سنگ آهن بنویس. CAPA=${db.capas.length}, Incidents=${db.incidents.length}, BowTieHigh=${db.bowtie.filter(b => b.level === 'بالا').length}`;
-            const edgeUrl = (db.edgeUrl || '').trim();
-            const sessionKey = (sessionStorage.getItem('gemini_session_key') || '').trim();
+        async function submitAnomaly(e){
+            e.preventDefault();
+            const f=document.getElementById('anom-file').files[0];
+            const up = f ? await uploadFileSmart(f,'anomalies') : (editState.anomalies!==undefined?{url:db.anomalies[editState.anomalies].fileUrl,name:db.anomalies[editState.anomalies].fileName}:{url:'',name:''});
+            const it={date:document.getElementById('anom-date').value,shift:document.getElementById('anom-shift').value,type:document.getElementById('anom-type').value,risk:document.getElementById('anom-risk').value,loc:document.getElementById('anom-loc').value,contractor:document.getElementById('anom-contractor').value,status:document.getElementById('anom-status').value,desc:document.getElementById('anom-desc').value,action:document.getElementById('anom-action').value,fileUrl:up.url,fileName:up.name};
+            if(editState.anomalies!==undefined){db.anomalies[editState.anomalies]=it;logAudit('ANOMALY','UPDATE',it.loc);cancelEdit('anomalies');}
+            else{db.anomalies.unshift(it);if(document.getElementById('anom-create-capa').checked&&it.status!=='بسته شده')db.capas.unshift({title:`رفع آنومالی: ${it.loc} - ${it.desc.slice(0,28)}`,zone:it.loc,source:'آنومالی',owner:it.contractor||'واحد HSE',due:addDaysISO(7),priority:it.risk==='بحرانی'?'فوری':'بالا',status:'باز'});logAudit('ANOMALY','CREATE',it.loc);}
+            e.target.reset();document.getElementById('anom-date').value=new Date().toISOString().split('T')[0];toast('آنومالی ذخیره شد');
+        }
+        function editAnomaly(i){const a=db.anomalies[i];editState.anomalies=i;document.getElementById('anom-date').value=a.date;document.getElementById('anom-shift').value=a.shift;document.getElementById('anom-type').value=a.type;document.getElementById('anom-risk').value=a.risk;document.getElementById('anom-loc').value=a.loc;document.getElementById('anom-contractor').value=a.contractor||'';document.getElementById('anom-status').value=a.status;document.getElementById('anom-desc').value=a.desc;document.getElementById('anom-action').value=a.action||'';document.getElementById('anom-cancel-btn').style.display='inline-flex';window.scrollTo({top:0,behavior:'smooth'});}
+
+        function submitMineOp(e){e.preventDefault();const it={zone:document.getElementById('mo-zone').value,type:document.getElementById('mo-type').value,desc:document.getElementById('mo-desc').value,status:document.getElementById('mo-status').value};if(editState.mineOps!==undefined){db.mineOps[editState.mineOps]=it;cancelEdit('mineOps');}else{db.mineOps.unshift(it);insertToCloud('hse_mine_ops',{zone:it.zone,op_type:it.type,description:it.desc,status:it.status});}logAudit('MINE_OPS','SAVE',it.zone);e.target.reset();toast('پایش ذخیره شد');}
+        function editMineOp(i){const x=db.mineOps[i];editState.mineOps=i;document.getElementById('mo-zone').value=x.zone;document.getElementById('mo-type').value=x.type;document.getElementById('mo-desc').value=x.desc;document.getElementById('mo-status').value=x.status;document.getElementById('mo-cancel-btn').style.display='inline-flex';window.scrollTo({top:0,behavior:'smooth'});}
+
+        function submitPTW(e){e.preventDefault();const it={num:document.getElementById('ptw-num').value,type:document.getElementById('ptw-type').value,loc:document.getElementById('ptw-loc').value,owner:document.getElementById('ptw-owner').value,tbm:document.getElementById('ptw-tbm').value,status:document.getElementById('ptw-status').value};if(editState.ptw!==undefined){db.ptw[editState.ptw]=it;cancelEdit('ptw');}else{db.ptw.unshift(it);insertToCloud('hse_ptw',{ptw_num:it.num,ptw_type:it.type,location:it.loc,tbm:it.tbm,status:it.status});}logAudit('PTW','SAVE',it.num);e.target.reset();toast('مجوز ذخیره شد');}
+        function editPTW(i){const x=db.ptw[i];editState.ptw=i;document.getElementById('ptw-num').value=x.num;document.getElementById('ptw-type').value=x.type;document.getElementById('ptw-loc').value=x.loc;document.getElementById('ptw-owner').value=x.owner||'';document.getElementById('ptw-tbm').value=x.tbm;document.getElementById('ptw-status').value=x.status;document.getElementById('ptw-cancel-btn').style.display='inline-flex';window.scrollTo({top:0,behavior:'smooth'});}
+
+        function submitBowTie(e){e.preventDefault();const it={job:document.getElementById('bt-job').value,event:document.getElementById('bt-event').value,prev:document.getElementById('bt-prev').value,mit:document.getElementById('bt-mit').value,level:document.getElementById('bt-level').value};if(editState.bowtie!==undefined){db.bowtie[editState.bowtie]=it;cancelEdit('bowtie');}else{db.bowtie.unshift(it);insertToCloud('hse_bowtie',{job:it.job,top_event:it.event,preventive:it.prev,mitigative:it.mit,risk_level:it.level});}logAudit('BOWTIE','SAVE',it.job);e.target.reset();toast('Bow Tie ذخیره شد');}
+        function editBowTie(i){const x=db.bowtie[i];editState.bowtie=i;document.getElementById('bt-job').value=x.job;document.getElementById('bt-event').value=x.event;document.getElementById('bt-prev').value=x.prev;document.getElementById('bt-mit').value=x.mit;document.getElementById('bt-level').value=x.level;document.getElementById('bt-cancel-btn').style.display='inline-flex';window.scrollTo({top:0,behavior:'smooth'});}
+
+        function submitIncident(e){e.preventDefault();const it={date:document.getElementById('inc-date').value,zone:document.getElementById('inc-zone').value||'عمومی',type:document.getElementById('inc-type').value,desc:document.getElementById('inc-desc').value,rca:document.getElementById('inc-rca').value,capa:document.getElementById('inc-capa').value,status:document.getElementById('inc-status').value};if(editState.incidents!==undefined){db.incidents[editState.incidents]=it;cancelEdit('incidents');}else{db.incidents.unshift(it);if(document.getElementById('inc-create-capa').checked&&it.status!=='انجام و تایید شده')db.capas.unshift({title:`اقدام حادثه: ${it.capa.slice(0,30)}`,zone:it.zone,source:'حادثه / RCA',owner:'واحد HSE',due:addDaysISO(5),priority:'فوری',status:'باز'});insertToCloud('hse_incidents',{event_date:it.date,event_type:it.type,risk_level:'متوسط',zone:it.zone,unit:'عمومی',description:it.desc,rca:it.rca,capa:it.capa,owner:'HSE',status:it.status});}logAudit('INCIDENT','SAVE',it.desc);e.target.reset();document.getElementById('inc-date').value=new Date().toISOString().split('T')[0];toast('حادثه ذخیره شد');}
+        function editIncident(i){const x=db.incidents[i];editState.incidents=i;document.getElementById('inc-date').value=x.date||'';document.getElementById('inc-zone').value=x.zone||'';document.getElementById('inc-type').value=x.type;document.getElementById('inc-desc').value=x.desc;document.getElementById('inc-rca').value=x.rca;document.getElementById('inc-capa').value=x.capa;document.getElementById('inc-status').value=x.status;document.getElementById('inc-cancel-btn').style.display='inline-flex';window.scrollTo({top:0,behavior:'smooth'});}
+
+        function submitHealth(e){e.preventDefault();const it={name:document.getElementById('hl-name').value,factor:document.getElementById('hl-factor').value,result:document.getElementById('hl-result').value,status:document.getElementById('hl-status').value};if(editState.health!==undefined){db.health[editState.health]=it;cancelEdit('health');}else{db.health.unshift(it);insertToCloud('hse_health',{person_name:it.name,factor:it.factor,result:it.result,status:it.status});}logAudit('HEALTH','SAVE',it.name);e.target.reset();toast('طب کار ذخیره شد');}
+        function editHealth(i){const x=db.health[i];editState.health=i;document.getElementById('hl-name').value=x.name;document.getElementById('hl-factor').value=x.factor;document.getElementById('hl-result').value=x.result;document.getElementById('hl-status').value=x.status;document.getElementById('hl-cancel-btn').style.display='inline-flex';window.scrollTo({top:0,behavior:'smooth'});}
+
+        function submitEmergency(e){e.preventDefault();const it={date:document.getElementById('em-date').value,title:document.getElementById('em-title').value,time:parseInt(document.getElementById('em-time').value),notes:document.getElementById('em-notes').value,status:document.getElementById('em-status').value};if(editState.emergency!==undefined){db.emergency[editState.emergency]=it;cancelEdit('emergency');}else{db.emergency.unshift(it);insertToCloud('hse_emergency',{title:it.title,response_time:it.time,notes:it.notes,status:it.status});}logAudit('EMERGENCY','SAVE',it.title);e.target.reset();document.getElementById('em-date').value=new Date().toISOString().split('T')[0];toast('مانور ذخیره شد');}
+        function editEmergency(i){const x=db.emergency[i];editState.emergency=i;document.getElementById('em-date').value=x.date||'';document.getElementById('em-title').value=x.title;document.getElementById('em-time').value=x.time;document.getElementById('em-notes').value=x.notes;document.getElementById('em-status').value=x.status;document.getElementById('em-cancel-btn').style.display='inline-flex';window.scrollTo({top:0,behavior:'smooth'});}
+
+        function submitContractor(e){e.preventDefault();const it={name:document.getElementById('con-name').value,area:document.getElementById('con-area').value,score:parseInt(document.getElementById('con-score').value),note:document.getElementById('con-note').value};if(editState.contractors!==undefined){db.contractors[editState.contractors]=it;cancelEdit('contractors');}else{db.contractors.unshift(it);insertToCloud('hse_contractors',{name:it.name,area:it.area,score:it.score,note:it.note});}logAudit('CONTRACTOR','SAVE',it.name);e.target.reset();toast('ارزیابی ذخیره شد');}
+        function editContractor(i){const x=db.contractors[i];editState.contractors=i;document.getElementById('con-name').value=x.name;document.getElementById('con-area').value=x.area;document.getElementById('con-score').value=x.score;document.getElementById('con-note').value=x.note;document.getElementById('con-cancel-btn').style.display='inline-flex';window.scrollTo({top:0,behavior:'smooth'});}
+
+        function addMapPin(e){if(e.target.classList.contains('risk-pin'))return;const r=e.currentTarget.getBoundingClientRect();const t=document.getElementById('pin-title').value.trim()||`نقطه #${db.mapPins.length+1}`;db.mapPins.unshift({x:Math.round(((e.clientX-r.left)/r.width)*1000)/10,y:Math.round(((e.clientY-r.top)/r.height)*1000)/10,title:t,level:document.getElementById('pin-level').value,date:new Date().toISOString().split('T')[0]});document.getElementById('pin-title').value='';logAudit('MAP_PIN','CREATE',t);toast('پین ثبت شد');}
+        function renderChecklistQuestions(){const qs=checklistQuestionsMap[document.getElementById('chk-category').value]||[];document.getElementById('chk-questions-container').innerHTML=qs.map((q,i)=>`<div class="chk-row"><span>${i+1}. ${escapeHtml(q)}</span><div class="chk-opts"><label style="color:#10b981"><input type="radio" name="chk_q_${i}" value="OK" checked onchange="calcLiveChecklistScore()"> OK</label><label style="color:#ef4444"><input type="radio" name="chk_q_${i}" value="NOK" onchange="calcLiveChecklistScore()"> NOK</label></div></div>`).join('');calcLiveChecklistScore();}
+        function calcLiveChecklistScore(){const qs=checklistQuestionsMap[document.getElementById('chk-category').value]||[];let ok=0,t=0;qs.forEach((_,i)=>{const el=document.querySelector(`input[name="chk_q_${i}"]:checked`);if(el){t++;if(el.value==='OK')ok++;}});const pct=t?Math.round((ok/t)*100):0;document.getElementById('chk-live-score').textContent=`انطباق: ${pct}%`;return pct;}
+        function addChecklist(e){e.preventDefault();const it={date:document.getElementById('chk-date').value,category:document.getElementById('chk-category').value,area:document.getElementById('chk-area').value,inspector:document.getElementById('chk-inspector').value,notes:document.getElementById('chk-notes').value,score:calcLiveChecklistScore()};db.checklists.unshift(it);logAudit('CHECKLIST','CREATE',it.area);e.target.reset();document.getElementById('chk-date').value=new Date().toISOString().split('T')[0];renderChecklistQuestions();toast('چک‌لیست ذخیره شد');}
+
+        function saveSettings(e){e.preventDefault();db.settings.orgName=document.getElementById('set-org-name').value;db.settings.subName=document.getElementById('set-sub-name').value;const l=document.getElementById('set-logo-url').value.trim();if(l)db.settings.logoUrl=l;db.settings.edgeUrl=document.getElementById('set-edge-url').value.trim();const sk=document.getElementById('set-session-key').value.trim();if(sk)sessionStorage.setItem('gemini_session_key',sk);saveDB();toast('تنظیمات امنیتی ذخیره شد');}
+
+        async function callGeminiSecure(mode, targetId) {
+            const box = document.getElementById(targetId);
+            const zone = document.getElementById('flt-zone').value;
+            const capas = db.capas.filter(c=>zone==='all'||(c.zone||'').includes(zone));
+            const m = calcAnalytics(capas);
+            const prompt = `به عنوان مدیر ارشد HSE معدن روباز سنگ آهن، یک گزارش کوتاه و عددی (${mode==='predict'?'پیش‌بینی ژئوتکنیک و خستگی DMS':mode==='ceo'?'اجرایی برای مدیرعامل':'تحلیل چندبعدی ریسک'}) بنویس: FR=${m.fr}, HSE_Score=${m.hseScore}%, CAPA_Rate=${m.capaRate}%, DMS_Alerts=${db.dms.filter(d=>d.fatigue>=65).length}`;
+            const edgeUrl = (db.settings.edgeUrl||'').trim();
+            const sessionKey = (sessionStorage.getItem('gemini_session_key')||'').trim();
             box.textContent = '⏳ در حال ارسال امن درخواست...';
             try {
                 let res;
-                if (edgeUrl) {
-                    res = await fetch(edgeUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt }) });
-                } else if (sessionKey) {
-                    res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(sessionKey)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) });
-                } else {
-                    box.textContent = 'ابتدا در بخش تنظیمات آدرس Edge Function یا کلید موقت نشست را وارد کنید.'; return;
-                }
+                if (edgeUrl) res = await fetch(edgeUrl, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ prompt }) });
+                else if (sessionKey) res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(sessionKey)}`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ contents:[{ parts:[{ text: prompt }] }] }) });
+                else { box.textContent = `📊 تحلیل محلی (${todayShamsi()}):\n• FR = ${m.fr}\n• امتیاز وزنی HSE = ${m.hseScore}%\n• نرخ بسته‌شدن CAPA = ${m.capaRate}%\n(برای تحلیل هوش مصنوعی، آدرس Edge Function یا کلید موقت نشست را در تنظیمات وارد کنید.)`; return; }
                 const data = await res.json();
                 box.textContent = data?.candidates?.[0]?.content?.parts?.[0]?.text || JSON.stringify(data);
-                await logAudit('AI', 'REPORT', mode);
-            } catch (err) { box.textContent = 'خطا در ارتباط با سرویس هوش مصنوعی: ' + err.message; }
+                logAudit('AI','REPORT',mode);
+            } catch (err) { box.textContent = 'خطا در اتصال Gemini: ' + err.message; }
         }
 
-        let slopeChart = null, riskChart = null;
+        let slopeChart=null, trendChart=null, riskChart=null;
         function renderAll() {
-            document.documentElement.setAttribute('data-theme', db.theme || 'deep-control');
-            document.getElementById('topbar-shamsi-date').textContent = '📅 ' + new Intl.DateTimeFormat('fa-IR', { year:'numeric', month:'long', day:'numeric' }).format(new Date());
-            document.getElementById('set-edge-url').value = db.edgeUrl || '';
+            const bg = db.settings.bgUrl || 'mine_bg.jpg';
+            document.getElementById('dash-spatial-img').src = bg;
+            document.getElementById('pit-map-img').src = bg;
+            document.getElementById('topbar-shamsi-date').textContent = `📅 ${todayShamsi()}`;
+            document.getElementById('print-date-shamsi').textContent = todayShamsi();
+            document.getElementById('sidebar-org-name').textContent = db.settings.orgName;
+            document.getElementById('sidebar-sub-name').textContent = db.settings.subName;
+            document.getElementById('login-org-title').textContent = db.settings.orgName;
+            document.getElementById('print-org-name').textContent = db.settings.orgName;
+            const lHtml = db.settings.logoUrl ? `<img src="${escapeHtml(db.settings.logoUrl)}">` : 'HSE';
+            document.getElementById('sidebar-logo').innerHTML = lHtml;
+            const pl = document.getElementById('print-logo-img'); if(db.settings.logoUrl){pl.src=db.settings.logoUrl;pl.style.display='block';}else pl.style.display='none';
+            document.getElementById('set-org-name').value = db.settings.orgName;
+            document.getElementById('set-sub-name').value = db.settings.subName;
+            document.getElementById('set-logo-url').value = (db.settings.logoUrl&&!db.settings.logoUrl.startsWith('data:'))?db.settings.logoUrl:'';
+            document.getElementById('set-edge-url').value = db.settings.edgeUrl || '';
 
-            const overdue = db.capas.filter(isOverdue).length;
-            const closed = db.capas.filter(c => c.status === 'بسته شده').length;
-            const capaRate = db.capas.length ? Math.round((closed / db.capas.length) * 100) : 100;
-            const score = Math.round(capaRate * 0.40 + db.params.chkAvg * 0.30 + db.params.trnValid * 0.15 + db.params.geo * 0.15);
-            const fr = ((db.params.lti * 1000000) / db.params.hours).toFixed(2);
+            const fltShift=document.getElementById('flt-shift').value, fltZone=document.getElementById('flt-zone').value, fltFleet=document.getElementById('flt-fleet').value;
+            const filtCapas=db.capas.filter(c=>fltZone==='all'||(c.zone||'').includes(fltZone));
+            const filtDms=db.dms.filter(d=>(fltShift==='all'||d.shift===fltShift)&&(fltZone==='all'||d.zone===fltZone)&&(fltFleet==='all'||d.id===fltFleet));
+            const filtPins=db.mapPins.filter(p=>fltZone==='all'||(p.title||'').includes(fltZone));
+            const m=calcAnalytics(filtCapas);
+            const overdueList=db.capas.filter(isOverdue), expTr=db.trainings.filter(t=>trainingStatus(t.expiry).alert).length, dmsAlerts=filtDms.filter(d=>d.fatigue>=65).length;
 
-            document.getElementById('kpi-score').textContent = score + '%';
-            document.getElementById('kpi-fr').textContent = fr;
-            document.getElementById('kpi-overdue').textContent = overdue;
-            document.getElementById('kpi-capa-sub').textContent = `از مجموع ${db.capas.length} اقدام`;
-            document.getElementById('kpi-audit-count').textContent = db.auditLogs.length;
+            document.getElementById('spatial-hud-label').textContent=`RADAR OVERLAY • ${fltZone==='all'?'ALL ZONES':fltZone} • ${fltShift==='all'?'ALL SHIFTS':fltShift}`;
+            document.getElementById('kpi-fr-display').textContent=m.fr;
+            document.getElementById('kpi-fr-formula').textContent=`(${db.params.lti} × 1,000,000) ÷ ${Number(db.params.hours).toLocaleString('fa-IR')}`;
+            document.getElementById('kpi-overdue-count').textContent=overdueList.length;
+            document.getElementById('kpi-capa-sub').textContent=`از مجموع ${db.capas.filter(c=>c.status!=='بسته شده').length} اقدام باز`;
+            document.getElementById('kpi-open-inc').textContent=db.incidents.filter(i=>i.status!=='انجام و تایید شده').length;
+            document.getElementById('kpi-dms-alerts').textContent=dmsAlerts;
+            document.getElementById('kpi-train-sub').textContent=`گواهینامه رو به اتمام: ${expTr}`;
+            document.getElementById('kpi-score').textContent=`${m.hseScore}%`;
+            document.getElementById('kpi-score-bar').style.width=`${m.hseScore}%`;
+            document.getElementById('kpi-capa-rate').textContent=`${m.capaRate}%`;
+            document.getElementById('kpi-capa-counts').textContent=`${m.closedC} بسته / ${m.totalC} کل`;
+            document.getElementById('kpi-chk-avg').textContent=`${m.chk}%`;
+            document.getElementById('kpi-chk-count-sub').textContent=`${db.checklists.length} چک‌لیست`;
+            document.getElementById('kpi-ptw-count').textContent=db.ptw.filter(p=>p.status==='فعال').length;
+            document.getElementById('kpi-audit-sub').textContent=`لاگ امنیتی: ${db.auditLogs.length}`;
+            document.getElementById('w-capa').textContent=`${m.capaRate}%`; document.getElementById('w-chk').textContent=`${m.chk}%`; document.getElementById('w-trn').textContent=`${m.trnValid}%`; document.getElementById('w-geo').textContent=`${m.geo}%`;
 
-            const nb = document.getElementById('nav-capa-badge');
-            if (overdue) { nb.style.display = 'inline-flex'; nb.textContent = overdue; } else nb.style.display = 'none';
+            document.getElementById('sb-lti').value=db.params.lti; document.getElementById('sb-hours').value=db.params.hours; document.getElementById('sb-geo').value=db.params.geotechScore; document.getElementById('sb-chk').value=db.params.defaultChk;
+            document.getElementById('sb-preview').textContent=`خروجی زنده:\n• FR = ${m.fr}\n• امتیاز وزنی HSE = (${m.capaRate}×0.40) + (${m.chk}×0.30) + (${m.trnValid}×0.15) + (${m.geo}×0.15) = ${m.hseScore}%`;
 
-            const canDel = currentRole === 'admin';
-            document.getElementById('capa-table-body').innerHTML = db.capas
-                .map((c, i) => ({ c, i }))
-                .filter(({ c }) => !searchState.capas || JSON.stringify(c).toLowerCase().includes(searchState.capas))
-                .map(({ c, i }) => `<tr>
-                    <td><strong>${escapeHtml(c.title)}</strong></td>
-                    <td>${escapeHtml(c.zone)}</td>
-                    <td>${escapeHtml(c.owner)}</td>
-                    <td>${toShamsi(c.due)}</td>
-                    <td><span class="badge ${c.priority==='فوری'?'badge-high':'badge-med'}">${escapeHtml(c.priority)}</span></td>
-                    <td><span class="badge ${c.status==='بسته شده'?'badge-low':isOverdue(c)?'badge-high':'badge-med'}">${isOverdue(c)?'عقب‌افتاده':escapeHtml(c.status)}</span></td>
-                    <td class="no-print">
-                        ${c.status!=='بسته شده'?`<button class="btn btn-xs btn-safe" onclick="closeCapa(${i})">✓</button> `:''}
-                        ${canDel?`<button class="btn btn-xs btn-danger" onclick="delRow('capas',${i})">حذف</button>`:''}
-                    </td>
-                </tr>`).join('');
+            const cb=document.getElementById('nav-capa-badge'); if(overdueList.length){cb.style.display='inline-flex';cb.textContent=overdueList.length;}else cb.style.display='none';
+            const tb=document.getElementById('nav-train-badge'); if(expTr){tb.style.display='inline-flex';tb.textContent=expTr;}else tb.style.display='none';
+            const bn=document.getElementById('dashboard-overdue-banner'); if(overdueList.length||dmsAlerts){bn.style.display='flex';document.getElementById('dashboard-overdue-text').textContent=`⚠️ هشدار: ${overdueList.length} اقدام CAPA عقب‌افتاده | ${dmsAlerts} هشدار خستگی DMS`;}else bn.style.display='none';
 
-            document.getElementById('anomalies-table-body').innerHTML = db.anomalies.map((a, i) => `<tr><td>${toShamsi(a.date)}</td><td>${escapeHtml(a.loc)}</td><td>${escapeHtml(a.risk)}</td><td>${escapeHtml(a.desc)}</td><td class="no-print">${canDel?`<button class="btn btn-xs btn-danger" onclick="delRow('anomalies',${i})">حذف</button>`:'-'}</td></tr>`).join('');
-            document.getElementById('inc-table-body').innerHTML = db.incidents.map((x, i) => `<tr><td>${escapeHtml(x.type)}</td><td>${escapeHtml(x.desc)}</td><td>${escapeHtml(x.rca)}</td><td>${escapeHtml(x.capa)}</td><td class="no-print">${canDel?`<button class="btn btn-xs btn-danger" onclick="delRow('incidents',${i})">حذف</button>`:'-'}</td></tr>`).join('');
-            document.getElementById('ptw-table-body').innerHTML = db.ptw.map((p, i) => `<tr><td>${escapeHtml(p.num)}</td><td>${escapeHtml(p.type)}</td><td>${escapeHtml(p.loc)}</td><td>${escapeHtml(p.tbm)}</td><td class="no-print">${canDel?`<button class="btn btn-xs btn-danger" onclick="delRow('ptw',${i})">حذف</button>`:'-'}</td></tr>`).join('');
-            document.getElementById('bowtie-table-body').innerHTML = db.bowtie.map((b, i) => `<tr><td>${escapeHtml(b.job)}</td><td>${escapeHtml(b.event)}</td><td>${escapeHtml(b.prev)}</td><td><span class="badge ${b.level==='بالا'?'badge-high':b.level==='متوسط'?'badge-med':'badge-low'}">${escapeHtml(b.level)}</span></td><td class="no-print">${canDel?`<button class="btn btn-xs btn-danger" onclick="delRow('bowtie',${i})">حذف</button>`:'-'}</td></tr>`).join('');
-            document.getElementById('audit-table-body').innerHTML = db.auditLogs.map(a => `<tr><td>${toShamsi(a.time)}</td><td>${escapeHtml(a.user_email)}</td><td>${escapeHtml(a.module)}</td><td><span class="badge badge-info">${escapeHtml(a.action)}</span></td><td>${escapeHtml(a.details)}</td></tr>`).join('');
+            document.getElementById('fleet-count-badge').textContent=`${filtDms.length} دستگاه`;
+            document.getElementById('dash-dms-list').innerHTML=filtDms.map(d=>`<div class="item-row"><div><strong>${escapeHtml(d.id)}</strong> — ${escapeHtml(d.operator)}<br><span style="color:var(--text-secondary);font-size:10px;">جبهه ${escapeHtml(d.zone)} • شیفت ${escapeHtml(d.shift)} • خستگی ${d.fatigue}/100</span></div><span class="badge ${d.fatigue>=65?'badge-high':d.fatigue>=45?'badge-med':'badge-low'}">${escapeHtml(d.alert)}</span></div>`).join('');
+            document.getElementById('dash-spatial-pins').innerHTML=filtPins.map((p,i)=>`<div class="risk-pin ${p.level==='بالا'?'pin-high':p.level==='متوسط'?'pin-med':'pin-low'}" style="left:${p.x}%;top:${p.y}%;" title="${escapeHtml(p.title)}">${i+1}</div>`).join('');
+            document.getElementById('pit-map-pins').innerHTML=db.mapPins.map((p,i)=>`<div class="risk-pin ${p.level==='بالا'?'pin-high':p.level==='متوسط'?'pin-med':'pin-low'}" style="left:${p.x}%;top:${p.y}%;" title="${escapeHtml(p.title)}">${i+1}</div>`).join('');
+
+            const delBtn = (k,i) => currentRole==='admin' ? `<button class="btn btn-xs btn-danger" onclick="delRow('${k}',${i})">حذف</button>` : '';
+
+            document.getElementById('pins-table-body').innerHTML=db.mapPins.map((p,i)=>({p,i})).filter(({p})=>matchSearch(p,'mapPins')).map(({p,i})=>`<tr><td>#${i+1}</td><td>${escapeHtml(p.title)}</td><td><span class="badge ${p.level==='بالا'?'badge-high':p.level==='متوسط'?'badge-med':'badge-low'}">${escapeHtml(p.level)}</span></td><td>${p.x}, ${p.y}</td><td>${toShamsi(p.date)}</td><td class="no-print">${delBtn('mapPins',i)}</td></tr>`).join('');
+            const cf=statusFilterState.capas||'all';
+            document.getElementById('capa-table-body').innerHTML=db.capas.map((c,i)=>({c,i})).filter(({c})=>matchSearch(c,'capas')&&(cf==='all'||(cf==='overdue'?isOverdue(c):c.status===cf))).map(({c,i})=>`<tr><td><strong>${escapeHtml(c.title)}</strong></td><td>${escapeHtml(c.zone||'-')}<br><small style="color:var(--text-muted)">${escapeHtml(c.source||'')}</small></td><td>${escapeHtml(c.owner)}</td><td>${toShamsi(c.due)}</td><td><span class="badge ${c.priority==='فوری'||c.priority==='بالا'?'badge-high':'badge-med'}">${escapeHtml(c.priority)}</span></td><td><span class="badge ${c.status==='بسته شده'?'badge-low':isOverdue(c)?'badge-high':'badge-med'}">${isOverdue(c)?'عقب‌افتاده':escapeHtml(c.status)}</span></td><td class="no-print">${c.status!=='بسته شده'?`<button class="btn btn-xs btn-safe" onclick="advanceCapa(${i})">مرحله بعد</button> `:''}<button class="btn btn-xs btn-cyan" onclick="editCapa(${i})">ویرایش</button> ${delBtn('capas',i)}</td></tr>`).join('');
+            document.getElementById('training-table-body').innerHTML=db.trainings.map((t,i)=>({t,i})).filter(({t})=>matchSearch(t,'trainings')).map(({t,i})=>{const s=trainingStatus(t.expiry);return `<tr><td><strong>${escapeHtml(t.name)}</strong></td><td>${escapeHtml(t.role||'-')}</td><td>${escapeHtml(t.course)}</td><td>${escapeHtml(t.provider||'-')}</td><td>${toShamsi(t.date)}</td><td>${toShamsi(t.expiry)}</td><td><span class="badge ${s.cls}">${s.label}</span></td><td class="no-print"><button class="btn btn-xs btn-cyan" onclick="editTraining(${i})">ویرایش</button> ${delBtn('trainings',i)}</td></tr>`;}).join('');
+            const af=statusFilterState.anomalies||'all';
+            document.getElementById('anomalies-table-body').innerHTML=db.anomalies.map((a,i)=>({a,i})).filter(({a})=>matchSearch(a,'anomalies')&&(af==='all'||a.status===af)).map(({a,i})=>`<tr><td>${toShamsi(a.date)} / ${escapeHtml(a.shift)}</td><td>${escapeHtml(a.loc)}</td><td>${escapeHtml(a.type)}</td><td><span class="badge ${a.risk==='بحرانی'||a.risk==='بالا'?'badge-high':'badge-med'}">${escapeHtml(a.risk)}</span></td><td>${escapeHtml(a.desc)}<br><small style="color:var(--iso-safe)">${escapeHtml(a.action||'')}</small></td><td>${renderAttachment(a.fileUrl,a.fileName)}</td><td><span class="badge ${a.status==='بسته شده'?'badge-low':'badge-med'}">${escapeHtml(a.status)}</span></td><td class="no-print"><button class="btn btn-xs btn-cyan" onclick="editAnomaly(${i})">ویرایش</button> ${delBtn('anomalies',i)}</td></tr>`).join('');
+            document.getElementById('checklists-table-body').innerHTML=db.checklists.map((c,i)=>({c,i})).filter(({c})=>matchSearch(c,'checklists')).map(({c,i})=>`<tr><td>${toShamsi(c.date)}</td><td>${escapeHtml(c.category)}</td><td>${escapeHtml(c.area)}</td><td>${escapeHtml(c.inspector)}</td><td><span class="badge ${c.score>=85?'badge-low':'badge-med'}">${c.score}%</span></td><td>${escapeHtml(c.notes||'-')}</td><td class="no-print">${delBtn('checklists',i)}</td></tr>`).join('');
+            document.getElementById('mineops-table-body').innerHTML=db.mineOps.map((x,i)=>({x,i})).filter(({x})=>matchSearch(x,'mineOps')).map(({x,i})=>`<tr><td>${escapeHtml(x.zone)}</td><td>${escapeHtml(x.type)}</td><td>${escapeHtml(x.desc)}</td><td><span class="badge ${x.status==='ایمن و مطابق استاندارد'?'badge-low':'badge-high'}">${escapeHtml(x.status)}</span></td><td class="no-print"><button class="btn btn-xs btn-cyan" onclick="editMineOp(${i})">ویرایش</button> ${delBtn('mineOps',i)}</td></tr>`).join('');
+            document.getElementById('ptw-table-body').innerHTML=db.ptw.map((p,i)=>({p,i})).filter(({p})=>matchSearch(p,'ptw')).map(({p,i})=>`<tr><td><strong>${escapeHtml(p.num)}</strong></td><td>${escapeHtml(p.type)}</td><td>${escapeHtml(p.loc)}</td><td>${escapeHtml(p.owner||'-')}</td><td>${escapeHtml(p.tbm)}</td><td><span class="badge ${p.status==='فعال'?'badge-med':'badge-low'}">${escapeHtml(p.status)}</span></td><td class="no-print"><button class="btn btn-xs btn-cyan" onclick="editPTW(${i})">ویرایش</button> ${delBtn('ptw',i)}</td></tr>`).join('');
+            document.getElementById('bowtie-table-body').innerHTML=db.bowtie.map((b,i)=>({b,i})).filter(({b})=>matchSearch(b,'bowtie')).map(({b,i})=>`<tr><td>${escapeHtml(b.job)}</td><td>${escapeHtml(b.event)}</td><td>${escapeHtml(b.prev)}</td><td>${escapeHtml(b.mit)}</td><td><span class="badge ${b.level==='بالا'?'badge-high':b.level==='متوسط'?'badge-med':'badge-low'}">${escapeHtml(b.level)}</span></td><td class="no-print"><button class="btn btn-xs btn-cyan" onclick="editBowTie(${i})">ویرایش</button> ${delBtn('bowtie',i)}</td></tr>`).join('');
+            document.getElementById('inc-table-body').innerHTML=db.incidents.map((x,i)=>({x,i})).filter(({x})=>matchSearch(x,'incidents')).map(({x,i})=>`<tr><td>${toShamsi(x.date)}<br><small style="color:var(--text-muted)">${escapeHtml(x.zone||'')}</small></td><td>${escapeHtml(x.type)}</td><td>${escapeHtml(x.desc)}</td><td>${escapeHtml(x.rca)}</td><td>${escapeHtml(x.capa)}</td><td><span class="badge ${x.status==='در حال پیگیری'?'badge-high':'badge-low'}">${escapeHtml(x.status)}</span></td><td class="no-print"><button class="btn btn-xs btn-cyan" onclick="editIncident(${i})">ویرایش</button> ${delBtn('incidents',i)}</td></tr>`).join('');
+            document.getElementById('health-table-body').innerHTML=db.health.map((h,i)=>({h,i})).filter(({h})=>matchSearch(h,'health')).map(({h,i})=>`<tr><td>${escapeHtml(h.name)}</td><td>${escapeHtml(h.factor)}</td><td>${escapeHtml(h.result)}</td><td><span class="badge ${h.status==='بلامانع'?'badge-low':'badge-med'}">${escapeHtml(h.status)}</span></td><td class="no-print"><button class="btn btn-xs btn-cyan" onclick="editHealth(${i})">ویرایش</button> ${delBtn('health',i)}</td></tr>`).join('');
+            document.getElementById('emergency-table-body').innerHTML=db.emergency.map((e,i)=>({e,i})).filter(({e})=>matchSearch(e,'emergency')).map(({e,i})=>`<tr><td>${toShamsi(e.date)}</td><td>${escapeHtml(e.title)}</td><td>${escapeHtml(e.time)} دقیقه</td><td>${escapeHtml(e.notes)}</td><td><span class="badge ${e.status==='آماده عملیاتی'?'badge-low':'badge-med'}">${escapeHtml(e.status)}</span></td><td class="no-print"><button class="btn btn-xs btn-cyan" onclick="editEmergency(${i})">ویرایش</button> ${delBtn('emergency',i)}</td></tr>`).join('');
+            document.getElementById('con-table-body').innerHTML=db.contractors.map((c,i)=>({c,i})).filter(({c})=>matchSearch(c,'contractors')).map(({c,i})=>`<tr><td>${escapeHtml(c.name)}</td><td>${escapeHtml(c.area)}</td><td><span class="badge ${c.score>=85?'badge-low':'badge-med'}">${c.score}/100</span></td><td>${escapeHtml(c.note)}</td><td class="no-print"><button class="btn btn-xs btn-cyan" onclick="editContractor(${i})">ویرایش</button> ${delBtn('contractors',i)}</td></tr>`).join('');
+            document.getElementById('audit-table-body').innerHTML=db.auditLogs.map(a=>`<tr><td>${toShamsi(a.time)}</td><td>${escapeHtml(a.user_email)}</td><td>${escapeHtml(a.module)}</td><td><span class="badge badge-info">${escapeHtml(a.action)}</span></td><td>${escapeHtml(a.details)}</td></tr>`).join('');
 
             renderCharts();
         }
 
         function renderCharts() {
-            const txt = db.theme === 'light-command' ? '#475569' : '#8b9db8';
+            const isLight = db.settings.theme === 'light-command';
+            const txt = isLight ? '#475569' : '#8b9db8';
+            const grid = isLight ? 'rgba(148,163,184,0.28)' : 'rgba(44,65,96,0.45)';
+            const s = slopeSeries[document.getElementById('flt-range').value] || slopeSeries['30'];
+            const m = calcAnalytics(db.capas.filter(c=>document.getElementById('flt-zone').value==='all'||(c.zone||'').includes(document.getElementById('flt-zone').value)));
+
             const c0 = document.getElementById('slopeChart').getContext('2d');
-            if (slopeChart) slopeChart.destroy();
-            slopeChart = new Chart(c0, { type: 'line', data: { labels: ['هفته ۱','هفته ۲','هفته ۳','هفته ۴'], datasets: [{ label: 'جابه‌جایی (mm/h)', data: [0.8,1.3,1.9,2.2], borderColor: '#f59e0b', fill: true, backgroundColor: 'rgba(245,158,11,0.18)', tension: 0.4 }, { label: 'آستانه', data: [5,5,5,5], borderColor: '#ef4444', borderDash: [5,5], pointRadius: 0 }] }, options: { responsive: true, plugins: { legend: { labels: { color: txt } } } } });
-            const h = db.bowtie.filter(b => b.level === 'بالا').length || 1, m = db.bowtie.filter(b => b.level === 'متوسط').length || 1, l = db.bowtie.filter(b => b.level === 'پایین').length || 1;
-            const c1 = document.getElementById('riskChart').getContext('2d');
-            if (riskChart) riskChart.destroy();
-            riskChart = new Chart(c1, { type: 'doughnut', data: { labels: ['بالا','متوسط','پایین'], datasets: [{ data: [h,m,l], backgroundColor: ['#ef4444','#f59e0b','#10b981'], borderWidth: 0 }] }, options: { responsive: true, cutout: '65%', plugins: { legend: { position: 'bottom', labels: { color: txt } } } } });
+            if(slopeChart) slopeChart.destroy();
+            slopeChart = new Chart(c0, { type:'line', data:{ labels:s.labels, datasets:[{label:'جابه‌جایی (mm/h)',data:s.data,borderColor:'#f59e0b',backgroundColor:'rgba(245,158,11,0.18)',fill:true,tension:0.4},{label:'آستانه تخلیه',data:s.labels.map(()=>5),borderColor:'#ef4444',borderDash:[5,5],pointRadius:0,fill:false}] }, options:{ responsive:true, plugins:{legend:{labels:{color:txt,font:{family:'Vazirmatn'}}}}, scales:{x:{ticks:{color:txt},grid:{color:grid}},y:{ticks:{color:txt},grid:{color:grid},suggestedMax:5.5}} } });
+
+            const c1 = document.getElementById('trendChart').getContext('2d');
+            if(trendChart) trendChart.destroy();
+            trendChart = new Chart(c1, { type:'line', data:{ labels:['تیر','مرداد','شهریور','مهر','آبان','جاری'], datasets:[{label:'امتیاز وزنی HSE (%)',data:[75,79,78,84,82,m.hseScore],borderColor:'#10b981',backgroundColor:'rgba(16,185,129,0.18)',fill:true,tension:0.4},{label:'هدف 85%',data:[85,85,85,85,85,85],borderColor:'#06b6d4',borderDash:[5,5],pointRadius:0,fill:false}] }, options:{ responsive:true, plugins:{legend:{labels:{color:txt,font:{family:'Vazirmatn'}}}}, scales:{x:{ticks:{color:txt},grid:{color:grid}},y:{ticks:{color:txt},grid:{color:grid},min:45,max:100}} } });
+
+            const h=db.bowtie.filter(b=>b.level==='بالا').length||1, md=db.bowtie.filter(b=>b.level==='متوسط').length||1, l=db.bowtie.filter(b=>b.level==='پایین').length||1;
+            const c2 = document.getElementById('riskChart').getContext('2d');
+            if(riskChart) riskChart.destroy();
+            riskChart = new Chart(c2, { type:'doughnut', data:{ labels:['بحرانی / بالا','متوسط','کنترل‌شده'], datasets:[{data:[h,md,l],backgroundColor:['#ef4444','#f59e0b','#10b981'],borderColor:isLight?'#fff':'#0b111d',borderWidth:2}] }, options:{ responsive:true, cutout:'66%', plugins:{legend:{position:'bottom',labels:{color:txt,font:{family:'Vazirmatn'}}}} } });
         }
 
-        // Init session check
-        if (hseDb) {
-            hseDb.auth.getSession().then(({ data }) => { if (data?.session) applySession(data.session); });
-        }
-        document.getElementById('capa-due').value = new Date().toISOString().split('T')[0];
-        document.getElementById('anom-date').value = new Date().toISOString().split('T')[0];
+        function exportToCSV(){let csv="\uFEFFبخش,عنوان,جزئیات,وضعیت\n";db.capas.forEach(x=>csv+=`CAPA,"${x.title}","${x.owner}","${x.status}"\n`);db.anomalies.forEach(x=>csv+=`آنومالی,"${x.loc}","${x.desc}","${x.status}"\n`);db.incidents.forEach(x=>csv+=`حادثه,"${x.type}","${x.desc}","${x.status}"\n`);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download=`HSE_Secured_${new Date().toISOString().slice(0,10)}.csv`;a.click();}
+        function backupJSON(){const a=document.createElement('a');a.href="data:text/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(db,null,2));a.download=`HSE_Backup_${new Date().toISOString().slice(0,10)}.json`;a.click();}
+        function restoreJSON(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{db=JSON.parse(ev.target.result);saveDB();toast('اطلاعات بازیابی شد');}catch{alert('فایل نامعتبر است.');}};r.readAsText(f);}
+
+        const td=new Date().toISOString().split('T')[0];
+        ['anom-date','chk-date','capa-due','tr-date','inc-date','em-date'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=td;});
+        renderChecklistQuestions();
+        applyTheme(db.settings.theme || 'deep-control');
+        renderAll();
+        if (hseDb) hseDb.auth.getSession().then(({ data }) => { if (data?.session) applySession(data.session); });
     </script>
 </body>
 </html>
