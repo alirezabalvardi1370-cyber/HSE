@@ -130,6 +130,7 @@
         .bpmn-box { background: var(--bg-input); border: 1px solid var(--border-active); border-radius: 8px; padding: 12px; overflow-x: auto; }
         .bpmn-box svg { min-width: 780px; width: 100%; height: auto; display: block; }
         .ai-console { background: var(--bg-input); border: 1px solid var(--border-active); border-radius: 6px; padding: 12px; font-size: 12px; line-height: 1.85; min-height: 105px; white-space: pre-line; margin-top: 8px; }
+        .ai-solution-box { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.45); border-right: 4px solid var(--iso-safe); border-radius: 6px; padding: 12px; font-size: 12px; line-height: 1.9; min-height: 110px; white-space: pre-line; margin-top: 8px; }
         .badge { padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; white-space: nowrap; display: inline-block; }
         .badge-low { background: rgba(16,185,129,0.15); color: var(--iso-safe); border: 1px solid rgba(16,185,129,0.35); }
         .badge-med { background: rgba(245,158,11,0.15); color: var(--iso-warn); border: 1px solid rgba(245,158,11,0.35); }
@@ -161,7 +162,7 @@
             <div class="login-logo-box" id="login-logo">OC</div>
             <div style="font-size:10px;color:#eab308;margin-bottom:6px;font-weight:700;letter-spacing:1px;">HSE-OC • BPMN 2.0 • 15-BENCH 3D PIT • ISO 45001</div>
             <h2 id="login-org-title">مرکز کنترل عملیات HSE معدن</h2>
-            <p style="font-size:11.5px;color:#8b9db8;margin:6px 0 18px;">شرکت معدنی و صنعتی گهر پویش گام (معدن شماره ۲)</p>
+            <p id="login-sub-title" style="font-size:11.5px;color:#8b9db8;margin:6px 0 18px;">شرکت معدنی و صنعتی گهر پویش گام (معدن شماره ۲)</p>
             <form onsubmit="handleSecureLogin(event)">
                 <div class="form-group" style="text-align:right;margin-bottom:10px;"><label>ایمیل سازمانی / Email</label><input type="email" id="login-email" class="form-control" style="background:#090f19;color:#fff;" placeholder="alireza.balvardi1370@gmail.com" required autocomplete="username"></div>
                 <div class="form-group" style="text-align:right;margin-bottom:14px;"><label>رمز عبور / Password</label><input type="password" id="login-pass" class="form-control" style="background:#090f19;color:#fff;" required autocomplete="current-password"></div>
@@ -177,7 +178,7 @@
             <div class="brand-logo" id="sidebar-logo">OC</div>
             <div class="brand-text">
                 <h2 id="sidebar-org-name">HSE-OC | کنترل عملیات</h2>
-                <span id="sidebar-sub-name">BPMN • 3D PIT (15 پله) • ISO 45001</span>
+                <span id="sidebar-sub-name">شرکت معدنی و صنعتی گهر پویش گام (معدن شماره ۲)</span>
             </div>
         </div>
         <ul class="nav-menu">
@@ -206,7 +207,7 @@
             <li class="nav-item" onclick="switchTab('esg', this)"><span class="nav-item-label" data-i18n="nav_esg">🌱 محیط زیست و ESG</span></li>
 
             <div class="nav-cat" data-i18n="cat_sec">INTELLIGENCE &amp; SECURITY</div>
-            <li class="nav-item" onclick="switchTab('ai-assistant', this)"><span class="nav-item-label" data-i18n="nav_ai">🧠 پیش‌بینی و پیشگیری AI</span></li>
+            <li class="nav-item" onclick="switchTab('ai-assistant', this)"><span class="nav-item-label" data-i18n="nav_ai">🧠 پیش‌بینی و راه حل AI</span></li>
             <li class="nav-item" onclick="switchTab('audit', this)"><span class="nav-item-label" data-i18n="nav_aud">🛡️ لاگ تغییرات (Audit Log)</span></li>
             <li class="nav-item" onclick="switchTab('settings', this)"><span class="nav-item-label" data-i18n="nav_set">⚙️ تنظیمات، لوگو و درگاه SMS</span></li>
         </ul>
@@ -241,7 +242,7 @@
                         <span class="panel-title" data-i18n="hub_title">🏠 داشبورد جامع عملکرد HSE-OC</span>
                         <span class="badge badge-info">BPMN 2.0 • 15-Bench 3D • ISO 45001 • SMS</span>
                     </div>
-                    <p style="color:var(--text-secondary);margin-bottom:14px;line-height:1.8;" data-i18n="hub_desc">برای دسترسی سریع به هر یک از ماژول‌های عملیاتی، نقشه سه‌بعدی ۱۵ پله‌ای معدن، گزارش‌گیری BBS، پرمیت‌های تفکیک‌شده، هشدار SMS ریزش دیواره و حوادث ISO 45001 روی کارت مربوطه کلیک کنید.</p>
+                    <p style="color:var(--text-secondary);margin-bottom:14px;line-height:1.8;" data-i18n="hub_desc">برای دسترسی سریع به هر یک از ماژول‌های عملیاتی، نقشه سه‌بعدی ۱۵ پله‌ای معدن، گزارش‌گیری BBS، پرمیت‌های تفکیک‌شده، هشدار SMS ریزش دیواره، پیش‌بینی و راه حل هوش مصنوعی و حوادث ISO 45001 روی کارت مربوطه کلیک کنید.</p>
                     <div class="hub-grid">
                         <div class="hub-tile" onclick="goNav('dashboard',1)">📊 داشبورد KPI و BI<small>LTIFR / TRIFR / سنسورها</small></div>
                         <div class="hub-tile" onclick="goNav('pit-3d',2)">🧊 نقشه سه‌بعدی ۱۵ پله‌ای<small>دامپتراک واقعی روی پله</small></div>
@@ -260,7 +261,7 @@
                         <div class="hub-tile" onclick="goNav('health',15)">🩺 طب کار و بهداشت<small>ثبت، ویرایش و حذف</small></div>
                         <div class="hub-tile" onclick="goNav('emergency',16)">🚒 واکنش اضطراری<small>مانورها و زمان واکنش</small></div>
                     </div>
-                    <button class="btn btn-warn" onclick="goNav('ai-assistant',18)">🧠 ورود به موتور هوش مصنوعی پیش‌بینی و پیشگیری از حوادث</button>
+                    <button class="btn btn-warn" onclick="goNav('ai-assistant',18)">🧠 ورود به موتور هوش مصنوعی پیش‌بینی و راه حل</button>
                 </div>
             </section>
 
@@ -271,18 +272,26 @@
                         <span data-i18n="flt_lbl">🔍 فیلترهای پویا:</span>
                         <select id="flt-zone" class="flt-sel" onchange="renderAll()">
                             <option value="all" data-i18n="z_all">جبهه: همه</option>
-                            <option value="شمال غربی">شمال غربی</option>
-                            <option value="شمال شرقی">شمال شرقی</option>
-                            <option value="شمال جنوبی">شمال جنوبی</option>
-                            <option value="جنوب شمالی">جنوب شمالی</option>
-                            <option value="جنوب شرقی">جنوب شرقی</option>
-                            <option value="جنوب غربی">جنوب غربی</option>
-                            <option value="جبهه شمالی" data-i18n="z_north">جبهه شمالی</option>
-                            <option value="جبهه جنوبی" data-i18n="z_south">جبهه جنوبی</option>
-                            <option value="جبهه شرقی" data-i18n="z_east">جبهه شرقی</option>
-                            <option value="جبهه غربی" data-i18n="z_west">جبهه غربی</option>
-                            <option value="دامپ سنگ آهن" data-i18n="z_ore">دامپ سنگ آهن</option>
-                            <option value="دپوی باطله" data-i18n="z_waste">دپوی باطله</option>
+                            <optgroup label="جبهه‌های اصلی">
+                                <option value="جبهه جنوب">جبهه جنوب</option>
+                                <option value="جبهه شمال">جبهه شمال</option>
+                                <option value="جبهه شرق">جبهه شرق</option>
+                                <option value="جبهه غرب">جبهه غرب</option>
+                            </optgroup>
+                            <optgroup label="زیرجبهه‌های شمال">
+                                <option value="شمال غربی">شمال غربی</option>
+                                <option value="شمال شرقی">شمال شرقی</option>
+                                <option value="شمال جنوبی">شمال جنوبی</option>
+                            </optgroup>
+                            <optgroup label="زیرجبهه‌های جنوب">
+                                <option value="جنوب شمالی">جنوب شمالی</option>
+                                <option value="جنوب شرقی">جنوب شرقی</option>
+                                <option value="جنوب غربی">جنوب غربی</option>
+                            </optgroup>
+                            <optgroup label="سایر محدوده‌ها">
+                                <option value="دامپ سنگ آهن">دامپ سنگ آهن</option>
+                                <option value="دپوی باطله">دپوی باطله</option>
+                            </optgroup>
                         </select>
                         <select id="flt-shift" class="flt-sel" onchange="renderAll()">
                             <option value="all" data-i18n="s_all">شیفت: همه</option>
@@ -356,13 +365,8 @@
                 <div class="panel no-print">
                     <div class="panel-hdr"><span class="panel-title">🗺️ نقشه فضایی جبهه کارها (کلیک برای ثبت پین ریسک)</span></div>
                     <div class="form-grid">
-                        <div class="form-group"><label>عنوان نقطه ریسک</label><input id="pin-title" class="form-control" placeholder="مثلاً: ترک دیواره جبهه جنوبی"></div>
-                        <div class="form-group"><label>جبهه / محدوده</label><select id="pin-zone" class="form-control">
-                            <option>شمال غربی</option><option>شمال شرقی</option><option>شمال جنوبی</option>
-                            <option>جنوب شمالی</option><option>جنوب شرقی</option><option>جنوب غربی</option>
-                            <option>جبهه شمالی</option><option>جبهه جنوبی</option><option>جبهه شرقی</option><option>جبهه غربی</option>
-                            <option>دامپ سنگ آهن</option><option>دپوی باطله</option>
-                        </select></div>
+                        <div class="form-group"><label>عنوان نقطه ریسک</label><input id="pin-title" class="form-control" placeholder="مثلاً: ترک دیواره جبهه جنوب"></div>
+                        <div class="form-group"><label>جبهه / محدوده</label><select id="pin-zone" class="form-control zone-select"></select></div>
                         <div class="form-group"><label>سطح ریسک</label><select id="pin-level" class="form-control"><option value="بالا">قرمز - بحرانی</option><option value="متوسط" selected>کهربایی - متوسط</option><option value="پایین">سبز - پایین</option></select></div>
                     </div>
                     <div class="spatial-map" onclick="addMapPin(event)">
@@ -413,7 +417,7 @@
                 <div class="panel"><div class="table-responsive"><table><thead><tr><th>رویداد MUE</th><th>کنترل بحرانی</th><th>معیار عملکرد</th><th>سلامت</th><th>وضعیت</th><th class="no-print">عملیات</th></tr></thead><tbody id="ccm-table-body"></tbody></table></div></div>
             </section>
 
-            <!-- 7. PTW (SPLIT HOT WORK, ELECTRICAL, SERVICE, MAINTENANCE, NAMED OTHER) -->
+            <!-- 7. PTW -->
             <section id="ptw" class="module">
                 <div class="panel no-print">
                     <div class="panel-hdr"><span class="panel-title">📋 صدور پرمیت کار تفکیک‌شده (PTW / LOTO)</span></div>
@@ -440,11 +444,7 @@
                             </select>
                         </div>
                         <div class="form-group" id="ptw-other-wrap" style="display:none;"><label>نام شغل / فعالیت (سایر مشاغل معدنی)</label><input id="ptw-other-name" class="form-control" placeholder="مثلاً: نقشه‌برداری پله، پمپ‌زنی و..."></div>
-                        <div class="form-group"><label>محل / جبهه</label><select id="ptw-loc" class="form-control">
-                            <option>شمال غربی</option><option>شمال شرقی</option><option>شمال جنوبی</option>
-                            <option>جنوب شمالی</option><option>جنوب شرقی</option><option>جنوب غربی</option>
-                            <option>دامپ سنگ آهن</option><option>دپوی باطله</option><option>کارگاه مرکزی</option>
-                        </select></div>
+                        <div class="form-group"><label>محل / جبهه</label><select id="ptw-loc" class="form-control zone-select"></select></div>
                         <div class="form-group"><label>سرپرست</label><input id="ptw-owner" class="form-control"></div>
                         <div class="form-group"><label>تاییدیه واحد HSE</label><select id="ptw-hse" class="form-control"><option>در انتظار تایید واحد HSE</option><option>تایید شده توسط واحد HSE</option><option>تعلیق</option></select></div>
                         <div class="form-group"><label>TBM و نفرات</label><input id="ptw-tbm" class="form-control" required></div>
@@ -489,24 +489,12 @@
                 <div class="panel"><div class="table-responsive"><table><thead><tr><th>تاریخ</th><th>نوع</th><th>دستگاه</th><th>بازرس</th><th>انطباق</th><th class="no-print">عملیات</th></tr></thead><tbody id="checklists-table-body"></tbody></table></div></div>
             </section>
 
-            <!-- 10. MINE OPS (FULL ZONES, ROAD WIDTH, SIGNAGE, WARNING SIGNS, WALL COLLAPSE SMS CONTACTS) -->
+            <!-- 10. MINE OPS -->
             <section id="mine-ops" class="module">
                 <div class="panel no-print">
                     <div class="panel-hdr"><span class="panel-title">🏔️ پایش جاده، خاکریز، تابلوگذاری، علائم ترافیکی و ریزش دیواره</span><span class="badge badge-high">SMS خودکار برای ریزش دیواره</span></div>
                     <form onsubmit="submitMineOp(event)"><div class="form-grid">
-                        <div class="form-group"><label>پله / جبهه</label>
-                            <select id="mo-zone" class="form-control">
-                                <optgroup label="جبهه‌های شمال">
-                                    <option>شمال غربی</option><option>شمال شرقی</option><option>شمال جنوبی</option>
-                                </optgroup>
-                                <optgroup label="جبهه‌های جنوب">
-                                    <option>جنوب شمالی</option><option>جنوب شرقی</option><option>جنوب غربی</option>
-                                </optgroup>
-                                <optgroup label="سایر محدوده‌ها">
-                                    <option>دامپ سنگ آهن</option><option>دپوی باطله</option>
-                                </optgroup>
-                            </select>
-                        </div>
+                        <div class="form-group"><label>پله / جبهه</label><select id="mo-zone" class="form-control zone-select"></select></div>
                         <div class="form-group"><label>موضوع پایش</label>
                             <select id="mo-type" class="form-control">
                                 <option value="ریزش دیواره">ریزش دیواره (ارسال خودکار SMS)</option>
@@ -524,7 +512,6 @@
                     </div><button type="submit" class="btn btn-safe">💾 ذخیره پایش (و ارسال SMS در صورت ریزش دیواره)</button></form>
                 </div>
 
-                <!-- WALL COLLAPSE RESPONSIBLE CONTACTS FOR AUTO SMS -->
                 <div class="panel no-print">
                     <div class="panel-hdr"><span class="panel-title">📲 مسئولان پایش و واکنش به ریزش دیواره (دریافت‌کنندگان SMS خودکار)</span></div>
                     <form onsubmit="submitWallContact(event)"><div class="form-grid">
@@ -544,7 +531,7 @@
                     <div class="panel-hdr"><span class="panel-title">⚠️ ثبت آنومالی و یافته‌ها (Findings)</span></div>
                     <form onsubmit="submitAnomaly(event)"><div class="form-grid">
                         <div class="form-group"><label>تاریخ</label><input type="date" id="anom-date" class="form-control" required></div>
-                        <div class="form-group"><label>محدوده</label><select id="anom-loc" class="form-control"><option>شمال غربی</option><option>شمال شرقی</option><option>شمال جنوبی</option><option>جنوب شمالی</option><option>جنوب شرقی</option><option>جنوب غربی</option><option>دامپ سنگ آهن</option><option>دپوی باطله</option></select></div>
+                        <div class="form-group"><label>محدوده</label><select id="anom-loc" class="form-control zone-select"></select></div>
                         <div class="form-group"><label>ریسک</label><select id="anom-risk" class="form-control"><option>بحرانی</option><option>بالا</option><option selected>متوسط</option><option>پایین</option></select></div>
                         <div class="form-group"><label>مالک آنومالی</label><input id="anom-owner" class="form-control" required></div>
                         <div class="form-group"><label>مسئول اقدام</label><input id="anom-resp" class="form-control" required></div>
@@ -562,7 +549,7 @@
                     <div class="panel-hdr"><span class="panel-title">⏱️ اقدامات اصلاحی (CAPA)</span></div>
                     <form onsubmit="submitCapa(event)"><div class="form-grid">
                         <div class="form-group"><label>عنوان</label><input id="capa-title" class="form-control" required></div>
-                        <div class="form-group"><label>جبهه</label><select id="capa-zone" class="form-control"><option>شمال غربی</option><option>شمال شرقی</option><option>شمال جنوبی</option><option>جنوب شمالی</option><option>جنوب شرقی</option><option>جنوب غربی</option><option>دامپ سنگ آهن</option><option>دپوی باطله</option></select></div>
+                        <div class="form-group"><label>جبهه</label><select id="capa-zone" class="form-control zone-select"></select></div>
                         <div class="form-group"><label>مسئول</label><input id="capa-owner" class="form-control" required></div>
                         <div class="form-group"><label>سررسید</label><input type="date" id="capa-due" class="form-control" required></div>
                         <div class="form-group"><label>اولویت</label><select id="capa-priority" class="form-control"><option>فوری</option><option>بالا</option><option selected>متوسط</option></select></div>
@@ -571,7 +558,7 @@
                 <div class="panel"><div class="table-responsive"><table><thead><tr><th>عنوان</th><th>جبهه</th><th>مسئول</th><th>سررسید</th><th>اولویت</th><th>وضعیت</th><th class="no-print">عملیات</th></tr></thead><tbody id="capa-table-body"></tbody></table></div></div>
             </section>
 
-            <!-- 13. INCIDENTS (ISO 45001 CLAUSE 10.2) -->
+            <!-- 13. INCIDENTS (ISO 45001) -->
             <section id="incidents" class="module">
                 <div class="panel no-print">
                     <div class="panel-hdr"><span class="panel-title">🚨 مدیریت حوادث و شبه‌حوادث (مبتنی بر ISO 45001 — بند ۱۰.۲)</span><span class="badge badge-info">ISO 45001:2018</span></div>
@@ -586,7 +573,7 @@
                             <option>حادثه خسارتی (PD)</option>
                             <option>بیماری / عارضه شغلی</option>
                         </select></div>
-                        <div class="form-group"><label>جبهه / محل</label><select id="inc-zone" class="form-control"><option>شمال غربی</option><option>شمال شرقی</option><option>شمال جنوبی</option><option>جنوب شمالی</option><option>جنوب شرقی</option><option>جنوب غربی</option><option>دامپ سنگ آهن</option><option>دپوی باطله</option></select></div>
+                        <div class="form-group"><label>جبهه / محل</label><select id="inc-zone" class="form-control zone-select"></select></div>
                         <div class="form-group"><label>شرح رویداد</label><input id="inc-desc" class="form-control" required></div>
                         <div class="form-group"><label>علت مستقیم (Immediate Cause)</label><input id="inc-imm" class="form-control" placeholder="عمل/شرایط ناایمن" required></div>
                         <div class="form-group"><label>علت ریشه‌ای (RCA)</label><input id="inc-rca" class="form-control" required></div>
@@ -598,7 +585,7 @@
                 <div class="panel"><div class="table-responsive"><table><thead><tr><th>تاریخ / جبهه</th><th>طبقه‌بندی</th><th>شرح</th><th>علت مستقیم</th><th>RCA</th><th>CAPA</th><th>اثربخشی / مشارکت</th><th class="no-print">عملیات</th></tr></thead><tbody id="inc-table-body"></tbody></table></div></div>
             </section>
 
-            <!-- 14. BBS (WITH REPORTING, STATS & CSV EXPORT) -->
+            <!-- 14. BBS -->
             <section id="bbs" class="module">
                 <div class="kpi-grid">
                     <div class="kpi-card"><div class="kpi-lbl"><span>کل مشاهدات BBS</span><span>Total</span></div><div class="kpi-val" id="bbs-tot">0</div></div>
@@ -616,7 +603,7 @@
                     <form onsubmit="submitBBS(event)"><div class="form-grid">
                         <div class="form-group"><label>تاریخ</label><input type="date" id="bbs-date" class="form-control" required></div>
                         <div class="form-group"><label>نوع مشاهده</label><select id="bbs-type" class="form-control"><option>مشاهده مثبت</option><option>رفتار ناایمن</option><option>توقف کار (Stop Work)</option></select></div>
-                        <div class="form-group"><label>محل / جبهه</label><select id="bbs-loc" class="form-control"><option>شمال غربی</option><option>شمال شرقی</option><option>شمال جنوبی</option><option>جنوب شمالی</option><option>جنوب شرقی</option><option>جنوب غربی</option><option>دامپ سنگ آهن</option><option>دپوی باطله</option></select></div>
+                        <div class="form-group"><label>محل / جبهه</label><select id="bbs-loc" class="form-control zone-select"></select></div>
                         <div class="form-group"><label>شرح رفتار</label><input id="bbs-desc" class="form-control" required></div>
                     </div><button type="submit" class="btn btn-safe">💾 ثبت</button></form>
                 </div>
@@ -693,16 +680,27 @@
                 <div class="panel"><div class="table-responsive"><table><thead><tr><th>تاریخ</th><th>حوزه</th><th>عنوان</th><th>امتیاز</th><th>وضعیت</th><th class="no-print">عملیات</th></tr></thead><tbody id="esg-table-body"></tbody></table></div></div>
             </section>
 
-            <!-- 19. AI ASSISTANT -->
+            <!-- 19. AI ASSISTANT (WITH AI SOLUTION FIELD) -->
             <section id="ai-assistant" class="module">
                 <div class="panel">
-                    <div class="panel-hdr"><span class="panel-title">🧠 هوش مصنوعی پیش‌بینی و پیشگیری از حوادث (Gemini AI)</span></div>
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
-                        <button class="btn btn-warn" onclick="callGeminiSecure('predict')">🔮 پیش‌بینی حوادث ۷۲ ساعت آینده</button>
-                        <button class="btn btn-cyan" onclick="callGeminiSecure('prevent')">🛡️ برنامه پیشگیری CCM</button>
-                        <button class="btn btn-safe" onclick="callGeminiSecure('ceo')">📑 گزارش مدیرعامل</button>
+                    <div class="panel-hdr"><span class="panel-title">🧠 هوش مصنوعی پیش‌بینی حوادث و ارائه راه حل (Gemini AI)</span></div>
+                    <div class="form-group" style="margin-bottom:10px;">
+                        <label>شرح وضعیت، خطر یا مسئله دلخواه (اختیاری — برای دریافت تحلیل و راه حل اختصاصی)</label>
+                        <input id="ai-custom-issue" class="form-control" placeholder="مثلاً: ترک کششی در دیواره جبهه جنوب شرقی همراه با گردوغبار زیاد">
                     </div>
-                    <div id="ai-output-box" class="ai-console" style="min-height:200px;">آماده تحلیل داده‌های زنده معدن...</div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+                        <button class="btn btn-warn" onclick="callGeminiSecure('predict')">🔮 پیش‌بینی حوادث + راه حل AI</button>
+                        <button class="btn btn-cyan" onclick="callGeminiSecure('prevent')">🛡️ تحلیل ریسک CCM + راه حل</button>
+                        <button class="btn btn-safe" onclick="callGeminiSecure('ceo')">📑 گزارش مدیرعامل + راه حل</button>
+                    </div>
+                    <div style="margin-top:12px;">
+                        <label style="font-size:11.5px;color:var(--text-secondary);font-weight:700;">📊 تحلیل و پیش‌بینی AI:</label>
+                        <div id="ai-output-box" class="ai-console" style="min-height:110px;">آماده تحلیل داده‌های زنده معدن...</div>
+                    </div>
+                    <div style="margin-top:12px;">
+                        <label style="font-size:11.5px;color:var(--iso-safe);font-weight:700;">✅ راه حل و اقدامات پیشگیرانه پیشنهادی هوش مصنوعی:</label>
+                        <div id="ai-solution-box" class="ai-solution-box">پس از اجرای تحلیل، راه حل‌های عملیاتی و اولویت‌بندی‌شده توسط هوش مصنوعی اینجا نمایش داده می‌شود.</div>
+                    </div>
                 </div>
             </section>
 
@@ -712,12 +710,13 @@
                 <div class="table-responsive"><table><thead><tr><th>زمان</th><th>کاربر</th><th>ماژول</th><th>عملیات</th><th>جزئیات</th></tr></thead><tbody id="audit-table-body"></tbody></table></div></div>
             </section>
 
-            <!-- 21. SETTINGS -->
+            <!-- 21. SETTINGS (WITH ORG SUBTITLE) -->
             <section id="settings" class="module">
                 <div class="panel" style="max-width:600px;">
-                    <div class="panel-hdr"><span class="panel-title">⚙️ تنظیمات سازمان، آپلود لوگو، درگاه SMS و امنیت</span></div>
+                    <div class="panel-hdr"><span class="panel-title">⚙️ تنظیمات سازمان، زیرنام سازمان، آپلود لوگو، درگاه SMS و امنیت</span></div>
                     <form onsubmit="saveSettings(event)">
-                        <div class="form-group" style="margin-bottom:10px;"><label>نام سازمان</label><input id="set-org-name" class="form-control"></div>
+                        <div class="form-group" style="margin-bottom:10px;"><label>نام سازمان / Organization Name</label><input id="set-org-name" class="form-control"></div>
+                        <div class="form-group" style="margin-bottom:10px;"><label>زیرنام سازمان / Organization Subtitle</label><input id="set-sub-name" class="form-control" placeholder="مثلاً: شرکت معدنی و صنعتی گهر پویش گام (معدن شماره ۲)"></div>
                         <div class="form-group" style="margin-bottom:10px;">
                             <label>آپلود لوگوی سازمان</label>
                             <div style="display:flex;gap:8px;"><label class="btn btn-safe" style="cursor:pointer;">🖼️ انتخاب لوگو<input type="file" accept="image/*" style="display:none;" onchange="uploadLogoImage(event)"></label><button type="button" class="btn" onclick="resetLogoImage()">حذف لوگو</button></div>
@@ -741,12 +740,36 @@
         const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt5bXFoaXhlbG1rbmhwemZma2RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0OTcwODIsImV4cCI6MjExMzA3MzA4Mn0.rMoFgYQcXKHaj-zOjlRu-kH7T28YJqQxkumt5xBakFA';
         const hseDb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
+        const ZONES_HTML = `
+            <optgroup label="جبهه‌های اصلی">
+                <option value="جبهه جنوب">جبهه جنوب</option>
+                <option value="جبهه شمال">جبهه شمال</option>
+                <option value="جبهه شرق">جبهه شرق</option>
+                <option value="جبهه غرب">جبهه غرب</option>
+            </optgroup>
+            <optgroup label="زیرجبهه‌های شمال">
+                <option value="شمال غربی">شمال غربی</option>
+                <option value="شمال شرقی">شمال شرقی</option>
+                <option value="شمال جنوبی">شمال جنوبی</option>
+            </optgroup>
+            <optgroup label="زیرجبهه‌های جنوب">
+                <option value="جنوب شمالی">جنوب شمالی</option>
+                <option value="جنوب شرقی">جنوب شرقی</option>
+                <option value="جنوب غربی">جنوب غربی</option>
+            </optgroup>
+            <optgroup label="سایر محدوده‌ها">
+                <option value="دامپ سنگ آهن">دامپ سنگ آهن</option>
+                <option value="دپوی باطله">دپوی باطله</option>
+            </optgroup>
+        `;
+        document.querySelectorAll('.zone-select').forEach(sel => sel.innerHTML = ZONES_HTML);
+
         const DEFAULT_TRUCK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 70"><rect x="8" y="18" width="68" height="32" rx="4" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><polygon points="8,18 28,8 74,8 76,18" fill="#eab308" stroke="#78350f" stroke-width="2"/><rect x="76" y="24" width="28" height="26" rx="4" fill="#fbbf24" stroke="#78350f" stroke-width="2"/><rect x="82" y="29" width="16" height="10" rx="2" fill="#0ea5e9"/><rect x="104" y="40" width="8" height="10" fill="#334155"/><circle cx="30" cy="54" r="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><circle cx="30" cy="54" r="5" fill="#eab308"/><circle cx="88" cy="54" r="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><circle cx="88" cy="54" r="5" fill="#eab308"/></svg>`);
         const truckImg = new Image();
 
         const i18n = {
-            fa: { cat_home:'صفحه اصلی و معماری', cat_ctrl:'کنترل و CCM', cat_act:'واکنش، یافته‌ها و BBS', cat_sec:'هوش مصنوعی و امنیت', nav_home:'🏠 صفحه اصلی (هاب ماژول‌ها)', nav_dash:'📊 داشبورد KPI و BI', nav_3d:'🧊 نقشه سه‌بعدی ۱۵ پله‌ای', nav_spatial:'🗺️ نقشه فضایی جبهه کارها', nav_bpmn:'🔁 فرایندهای BPMN 2.0', nav_ccm:'🛡️ کنترل‌های بحرانی (CCM)', nav_ptw:'📋 پرمیت کار (PTW / LOTO)', nav_bowtie:'🎀 Bow-Tie / MUE', nav_chk:'✅ چک‌لیست ماشین‌آلات و سبک', nav_mine:'🏔️ جاده، تابلو، دیواره و SMS', nav_anom:'⚠️ آنومالی و یافته‌ها', nav_capa:'⏱️ اقدامات اصلاحی (CAPA)', nav_inc:'🚨 حوادث (ISO 45001)', nav_bbs:'👷 ایمنی مبتنی بر رفتار (BBS)', nav_trn:'🎓 آموزش و کارت صلاحیت', nav_hl:'🩺 طب کار و عوامل زیان‌آور', nav_emg:'🚒 واکنش اضطراری و مانور', nav_esg:'🌱 محیط زیست و ESG', nav_ai:'🧠 پیش‌بینی و پیشگیری AI', nav_aud:'🛡️ لاگ تغییرات (Audit Log)', nav_set:'⚙️ تنظیمات، لوگو و درگاه SMS', btn_sync:'همگام‌سازی', btn_print:'چاپ', btn_csv:'اکسل', btn_logout:'خروج', flt_lbl:'🔍 فیلترهای پویا:', z_all:'جبهه: همه', z_north:'جبهه شمالی', z_south:'جبهه جنوبی', z_east:'جبهه شرقی', z_west:'جبهه غربی', z_ore:'دامپ سنگ آهن', z_waste:'دپوی باطله', s_all:'شیفت: همه', s_day:'روز', s_eve:'عصر', s_night:'شب' },
-            en: { cat_home:'HOME & ARCHITECTURE', cat_ctrl:'CONTROL & CCM', cat_act:'ACT, FINDINGS & BBS', cat_sec:'AI & SECURITY', nav_home:'🏠 Home (Module Hub)', nav_dash:'📊 KPI & BI Dashboard', nav_3d:'🧊 3D 15-Bench Pit', nav_spatial:'🗺️ Spatial Risk Map', nav_bpmn:'🔁 BPMN 2.0 Workflows', nav_ccm:'🛡️ Critical Controls (CCM)', nav_ptw:'📋 Permit to Work (PTW)', nav_bowtie:'🎀 Bow-Tie / MUE', nav_chk:'✅ Equipment Checklists', nav_mine:'🏔️ Roads, Signs & Wall SMS', nav_anom:'⚠️ Anomalies & Findings', nav_capa:'⏱️ CAPA Tracker', nav_inc:'🚨 Incidents (ISO 45001)', nav_bbs:'👷 Behavior Safety (BBS)', nav_trn:'🎓 Training & Cards', nav_hl:'🩺 Occupational Health', nav_emg:'🚒 Emergency & Drills', nav_esg:'🌱 Environment & ESG', nav_ai:'🧠 Predictive AI', nav_aud:'🛡️ Audit Log', nav_set:'⚙️ Settings, Logo & SMS', btn_sync:'Sync', btn_print:'Print', btn_csv:'CSV', btn_logout:'Logout', flt_lbl:'🔍 Dynamic Filters:', z_all:'Zone: All', z_north:'North Face', z_south:'South Face', z_east:'East Face', z_west:'West Face', z_ore:'Iron Ore Dump', z_waste:'Waste Dump', s_all:'Shift: All', s_day:'Day', s_eve:'Evening', s_night:'Night' }
+            fa: { cat_home:'صفحه اصلی و معماری', cat_ctrl:'کنترل و CCM', cat_act:'واکنش، یافته‌ها و BBS', cat_sec:'هوش مصنوعی و امنیت', nav_home:'🏠 صفحه اصلی (هاب ماژول‌ها)', nav_dash:'📊 داشبورد KPI و BI', nav_3d:'🧊 نقشه سه‌بعدی ۱۵ پله‌ای', nav_spatial:'🗺️ نقشه فضایی جبهه کارها', nav_bpmn:'🔁 فرایندهای BPMN 2.0', nav_ccm:'🛡️ کنترل‌های بحرانی (CCM)', nav_ptw:'📋 پرمیت کار (PTW / LOTO)', nav_bowtie:'🎀 Bow-Tie / MUE', nav_chk:'✅ چک‌لیست ماشین‌آلات و سبک', nav_mine:'🏔️ جاده، تابلو، دیواره و SMS', nav_anom:'⚠️ آنومالی و یافته‌ها', nav_capa:'⏱️ اقدامات اصلاحی (CAPA)', nav_inc:'🚨 حوادث (ISO 45001)', nav_bbs:'👷 ایمنی مبتنی بر رفتار (BBS)', nav_trn:'🎓 آموزش و کارت صلاحیت', nav_hl:'🩺 طب کار و عوامل زیان‌آور', nav_emg:'🚒 واکنش اضطراری و مانور', nav_esg:'🌱 محیط زیست و ESG', nav_ai:'🧠 پیش‌بینی و راه حل AI', nav_aud:'🛡️ لاگ تغییرات (Audit Log)', nav_set:'⚙️ تنظیمات، لوگو و درگاه SMS', btn_sync:'همگام‌سازی', btn_print:'چاپ', btn_csv:'اکسل', btn_logout:'خروج', flt_lbl:'🔍 فیلترهای پویا:', z_all:'جبهه: همه', s_all:'شیفت: همه', s_day:'روز', s_eve:'عصر', s_night:'شب' },
+            en: { cat_home:'HOME & ARCHITECTURE', cat_ctrl:'CONTROL & CCM', cat_act:'ACT, FINDINGS & BBS', cat_sec:'AI & SECURITY', nav_home:'🏠 Home (Module Hub)', nav_dash:'📊 KPI & BI Dashboard', nav_3d:'🧊 3D 15-Bench Pit', nav_spatial:'🗺️ Spatial Risk Map', nav_bpmn:'🔁 BPMN 2.0 Workflows', nav_ccm:'🛡️ Critical Controls (CCM)', nav_ptw:'📋 Permit to Work (PTW)', nav_bowtie:'🎀 Bow-Tie / MUE', nav_chk:'✅ Equipment Checklists', nav_mine:'🏔️ Roads, Signs & Wall SMS', nav_anom:'⚠️ Anomalies & Findings', nav_capa:'⏱️ CAPA Tracker', nav_inc:'🚨 Incidents (ISO 45001)', nav_bbs:'👷 Behavior Safety (BBS)', nav_trn:'🎓 Training & Cards', nav_hl:'🩺 Occupational Health', nav_emg:'🚒 Emergency & Drills', nav_esg:'🌱 Environment & ESG', nav_ai:'🧠 AI Forecast & Solution', nav_aud:'🛡️ Audit Log', nav_set:'⚙️ Settings, Logo & SMS', btn_sync:'Sync', btn_print:'Print', btn_csv:'CSV', btn_logout:'Logout', flt_lbl:'🔍 Dynamic Filters:', z_all:'Zone: All', s_all:'Shift: All', s_day:'Day', s_eve:'Evening', s_night:'Night' }
         };
 
         let currentUser = null, currentRole = 'hse_officer';
@@ -756,7 +779,7 @@
         function compressImage(file, maxW=700, q=0.68) { return new Promise(res=>{ if(!file) return res(''); const r=new FileReader(); r.onload=e=>{ const img=new Image(); img.onload=()=>{ const c=document.createElement('canvas'); const s=Math.min(1,maxW/img.width); c.width=img.width*s; c.height=img.height*s; c.getContext('2d').drawImage(img,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',q)); }; img.src=e.target.result; }; r.readAsDataURL(file); }); }
 
         const defaultDB = {
-            settings: { orgName:'HSE-OC | کنترل عملیات معدن', logoUrl:'', truckUrl:'', smsUrl:'', edgeUrl:'', theme:'deep-control', lang:'fa' },
+            settings: { orgName:'HSE-OC | کنترل عملیات معدن', subName:'شرکت معدنی و صنعتی گهر پویش گام (معدن شماره ۲)', logoUrl:'', truckUrl:'', smsUrl:'', edgeUrl:'', theme:'deep-control', lang:'fa' },
             wallContacts: [
                 { name:'مهندس علیرضا بلوردی', role:'مدیر HSE', phone:'09120000000' },
                 { name:'مسئول ژئوتکنیک معدن', role:'سرپرست پایداری شیب', phone:'09130000000' }
@@ -783,9 +806,10 @@
             esg: [{ date:'2026-12-22', cat:'مدیریت پسماند', title:'تفکیک پسماندهای صنعتی و روغن سوخته', score:92, status:'سبز / مطابق هدف' }],
             auditLogs: []
         };
-        let db = JSON.parse(localStorage.getItem('hse_oc_full_iso_sms_v1')) || defaultDB;
+        let db = JSON.parse(localStorage.getItem('hse_oc_full_iso_sms_v2')) || defaultDB;
+        if(!db.settings.subName) db.settings.subName = defaultDB.settings.subName;
         if(!Array.isArray(db.wallContacts)) db.wallContacts = defaultDB.wallContacts;
-        function saveDB() { try { localStorage.setItem('hse_oc_full_iso_sms_v1', JSON.stringify(db)); } catch {} renderAll(); }
+        function saveDB() { try { localStorage.setItem('hse_oc_full_iso_sms_v2', JSON.stringify(db)); } catch {} renderAll(); }
         async function logAudit(mod, act, det) { const e={ time:new Date().toISOString(), user_email:currentUser?.email||'local', module:mod, action:act, details:det }; db.auditLogs.unshift(e); saveDB(); if(hseDb&&currentUser) try { await hseDb.from('audit_logs').insert([{ user_email:e.user_email, module:mod, action:act, details:det }]); } catch {} }
 
         // LANGUAGE, LOGO & TRUCK
@@ -796,14 +820,12 @@
         async function uploadTruckImage(e){ const f=e.target.files[0]; if(!f) return; const u=await compressImage(f,260,0.85); if(u){db.settings.truckUrl=u;truckImg.src=u;saveDB();toast('عکس دامپتراک به‌روز شد');} }
         function resetTruckImage(){ db.settings.truckUrl=''; truckImg.src=DEFAULT_TRUCK_SVG; saveDB(); }
 
-        // PTW OTHER JOB TOGGLE
         function toggleOtherJobField(){
             const isOther = document.getElementById('ptw-type').value === 'سایر مشاغل معدنی';
             document.getElementById('ptw-other-wrap').style.display = isOther ? 'flex' : 'none';
             document.getElementById('ptw-other-name').required = isOther;
         }
 
-        // AUTO SMS FOR WALL COLLAPSE
         async function sendWallCollapseSMS(zone, desc){
             if(!db.wallContacts.length){ toast('مسئولی برای دریافت SMS ریزش دیواره تعریف نشده است!', true); return; }
             const msg = `⚠️ هشدار فوری ریزش دیواره\nجبهه: ${zone}\nشرح: ${desc}\nلطفاً فوراً بررسی و اقدامات ایمنی انجام شود.`;
@@ -817,7 +839,7 @@
                     toast(`⚠️ خطا در اتصال درگاه پیامک؛ متن هشدار در لاگ ثبت شد (${phones.length} مخاطب).`, true);
                 }
             } else {
-                toast(`📲 SMS آماده ارسال به ${phones.length} مسئول (${phones.join('، ')}). برای ارسال واقعی آدرس Webhook را در تنظیمات وارد کنید.`);
+                toast(`📲 SMS آماده ارسال به ${phones.length} مسئول (${phones.join('، ')}).`);
             }
             await logAudit('SMS_ALERT', 'WALL_COLLAPSE', `مخاطبان: ${phones.join(', ')} | جبهه: ${zone}`);
         }
@@ -867,7 +889,7 @@
         function editEmergency(i){const x=db.emergency[i];document.getElementById('em-title').value=x.title;document.getElementById('em-date').value=x.date;document.getElementById('em-time').value=x.time;document.getElementById('em-team').value=x.team;document.getElementById('em-status').value=x.status;document.getElementById('em-edit-idx').value=i;}
         function submitESG(e){e.preventDefault();const rec={cat:document.getElementById('esg-cat').value,title:document.getElementById('esg-title').value,score:Number(document.getElementById('esg-score').value),date:document.getElementById('esg-date').value,status:document.getElementById('esg-status').value};const i=Number(document.getElementById('esg-edit-idx').value);if(i>=0){db.esg[i]=rec;document.getElementById('esg-edit-idx').value=-1;}else db.esg.unshift(rec);logAudit('ESG','SAVE','ESG');e.target.reset();}
         function editESG(i){const x=db.esg[i];document.getElementById('esg-cat').value=x.cat;document.getElementById('esg-title').value=x.title;document.getElementById('esg-score').value=x.score;document.getElementById('esg-date').value=x.date;document.getElementById('esg-status').value=x.status;document.getElementById('esg-edit-idx').value=i;}
-        function saveSettings(e){e.preventDefault();db.settings.orgName=document.getElementById('set-org-name').value;db.settings.smsUrl=document.getElementById('set-sms-url').value.trim();db.settings.edgeUrl=document.getElementById('set-edge-url').value.trim();const k=document.getElementById('set-session-key').value.trim();if(k)sessionStorage.setItem('gemini_session_key',k);saveDB();toast('تنظیمات ذخیره شد');}
+        function saveSettings(e){e.preventDefault();db.settings.orgName=document.getElementById('set-org-name').value;db.settings.subName=document.getElementById('set-sub-name').value;db.settings.smsUrl=document.getElementById('set-sms-url').value.trim();db.settings.edgeUrl=document.getElementById('set-edge-url').value.trim();const k=document.getElementById('set-session-key').value.trim();if(k)sessionStorage.setItem('gemini_session_key',k);saveDB();toast('تنظیمات و زیرنام سازمان ذخیره شد');}
 
         const chkQs = ['ترمز و بوق دنده‌عقب','چراغ گردان و پرچم','کپسول اطفا و PPE','نبود نشتی روغن/سوخت'];
         function renderChecklistQuestions(){document.getElementById('chk-questions-container').innerHTML=chkQs.map((q,i)=>`<div class="chk-row"><span>${i+1}. ${q}</span><span><label><input type="radio" name="cq${i}" value="1" checked onchange="calcChk()"> OK</label> <label><input type="radio" name="cq${i}" value="0" onchange="calcChk()"> NOK</label></span></div>`).join('');calcChk();}
@@ -875,18 +897,35 @@
         function addChecklist(e){e.preventDefault();db.checklists.unshift({date:document.getElementById('chk-date').value,cat:document.getElementById('chk-category').value,area:document.getElementById('chk-area').value,insp:document.getElementById('chk-inspector').value,score:calcChk()});logAudit('CHECKLIST','CREATE','ثبت چک‌لیست');e.target.reset();}
 
         async function callGeminiSecure(mode) {
-            const box=document.getElementById('ai-output-box');
+            const box = document.getElementById('ai-output-box');
+            const solBox = document.getElementById('ai-solution-box');
+            const customIssue = (document.getElementById('ai-custom-issue').value || '').trim();
             const ccmAvg = db.ccm.length ? Math.round(db.ccm.reduce((a,b)=>a+b.pct,0)/db.ccm.length) : 88;
-            const prompt = `به عنوان متخصص ارشد HSE معدن روباز، یک گزارش ${mode==='predict'?'پیش‌بینی حوادث ۷۲ ساعت آینده':mode==='prevent'?'برنامه پیشگیری و تقویت CCM':'اجرایی مدیرعامل'} بنویس: CAPA_Open=${db.capas.filter(c=>c.status!=='بسته شده').length}, CCM_Health=${ccmAvg}%, Incidents=${db.incidents.length}, BBS=${db.bbs.length}`;
+            const prompt = `به عنوان متخصص ارشد HSE معدن روباز، خروجی را دقیقاً با دو بخش مجزا با عنوان «تحلیل و پیش‌بینی:» و «راه حل پیشنهادی:» بنویس. موضوع: ${customIssue || (mode==='predict'?'پیش‌بینی حوادث ۷۲ ساعت آینده':mode==='prevent'?'تقویت کنترل‌های بحرانی CCM':'گزارش اجرایی مدیرعامل')}. داده‌ها: CAPA_Open=${db.capas.filter(c=>c.status!=='بسته شده').length}, CCM_Health=${ccmAvg}%, Incidents=${db.incidents.length}, BBS=${db.bbs.length}`;
             const edge=(db.settings.edgeUrl||'').trim(), key=(sessionStorage.getItem('gemini_session_key')||'').trim();
             box.textContent='⏳ در حال تحلیل هوش مصنوعی...';
+            solBox.textContent='⏳ در حال تولید راه حل پیشنهادی...';
             try {
                 let res;
                 if(edge) res=await fetch(edge,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});
                 else if(key) res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
-                else { box.textContent=`📊 تحلیل محلی هوشمند (${mode}):\n• سلامت کنترل‌های بحرانی (CCM): ${ccmAvg}%\n• توصیه فوری: پایش مستمر جبهه‌های جنوب شرقی و دامپ سنگ آهن در شیفت شب.`; return; }
-                const data=await res.json(); box.textContent=data?.candidates?.[0]?.content?.parts?.[0]?.text || JSON.stringify(data); logAudit('AI','REPORT',mode);
-            } catch(e){ box.textContent='خطا: '+e.message; }
+                else {
+                    box.textContent=`📊 تحلیل محلی هوشمند (${mode}):\n• سلامت کنترل‌های بحرانی (CCM): ${ccmAvg}%\n• مسئله بررسی‌شده: ${customIssue || 'پایش عمومی جبهه‌ها و ناوگان'}\n• تمرکز هشدار: جبهه‌های جنوب شرقی و دامپ سنگ آهن در شیفت شب.`;
+                    solBox.textContent=`۱. توقف موقت تردد در محدوده ترک‌دار تا تایید ژئوتکنیک.\n۲. افزایش ارتفاع خاکریز ایمنی (Berm) و بازبینی تابلوگذاری پله‌ها.\n۳. ارسال هشدار SMS به مسئولان ریزش دیواره در صورت افزایش سرعت جابه‌جایی رادار بالای 3 mm/h.\n۴. برگزاری TBM اضطراری با اپراتوران دامپتراک پیش از شروع شیفت شب.`;
+                    return;
+                }
+                const data = await res.json();
+                const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || JSON.stringify(data);
+                if(text.includes('راه حل')){
+                    const parts = text.split(/راه حل پیشنهادی[:：]?|راه حل[:：]?/);
+                    box.textContent = parts[0].trim();
+                    solBox.textContent = (parts[1] || '').trim() || text;
+                } else {
+                    box.textContent = text;
+                    solBox.textContent = text;
+                }
+                logAudit('AI','REPORT_SOLUTION',mode);
+            } catch(e){ box.textContent='خطا: '+e.message; solBox.textContent='دریافت راه حل ناموفق بود.'; }
         }
 
         // INTERACTIVE 3D 15-BENCH MINE WITH DUMP TRUCK PHOTO
@@ -953,8 +992,11 @@
             applyLang(db.settings.lang||'fa');
             document.getElementById('topbar-shamsi-date').textContent='📅 '+new Intl.DateTimeFormat(db.settings.lang==='en'?'en-US':'fa-IR',{year:'numeric',month:'long',day:'numeric'}).format(new Date());
             document.getElementById('sidebar-org-name').textContent=db.settings.orgName||'HSE-OC';
+            document.getElementById('sidebar-sub-name').textContent=db.settings.subName||'';
             document.getElementById('login-org-title').textContent=db.settings.orgName||'HSE-OC';
+            document.getElementById('login-sub-title').textContent=db.settings.subName||'';
             document.getElementById('set-org-name').value=db.settings.orgName||'';
+            document.getElementById('set-sub-name').value=db.settings.subName||'';
             document.getElementById('set-sms-url').value=db.settings.smsUrl||'';
             document.getElementById('set-edge-url').value=db.settings.edgeUrl||'';
             const logoHtml = db.settings.logoUrl ? `<img src="${escapeHtml(db.settings.logoUrl)}" alt="Logo">` : 'OC';
@@ -972,7 +1014,6 @@
             document.getElementById('esg-overall-kpi').textContent=esgAvg+'%';
             document.getElementById('esg-comp-kpi').textContent=db.esg.filter(x=>x.cat==='شکایت جامعه محلی'&&x.status!=='سبز / مطابق هدف').length;
 
-            // BBS Stats & Filter
             document.getElementById('bbs-tot').textContent=db.bbs.length;
             document.getElementById('bbs-pos').textContent=db.bbs.filter(b=>b.type==='مشاهده مثبت').length;
             document.getElementById('bbs-neg').textContent=db.bbs.filter(b=>b.type==='رفتار ناایمن').length;
