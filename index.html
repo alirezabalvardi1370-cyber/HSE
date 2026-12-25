@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enterprise HSE Command &amp; Control Center | Secured Full</title>
+    <title>HSE-OC | مرکز کنترل عملیات و هوش ایمنی معدن</title>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -37,14 +37,14 @@
         .login-logo-box img { width: 100%; height: 100%; object-fit: cover; }
 
         /* SIDEBAR */
-        .sidebar { width: 258px; background: var(--bg-sidebar); color: #eef2f8; border-left: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; flex-shrink: 0; position: sticky; top: 0; height: 100vh; }
+        .sidebar { width: 262px; background: var(--bg-sidebar); color: #eef2f8; border-left: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; flex-shrink: 0; position: sticky; top: 0; height: 100vh; }
         .brand { padding: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 10px; }
         .brand-logo { width: 40px; height: 40px; border-radius: 6px; background: #1e293b; border: 1px solid rgba(16,185,129,0.5); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #10b981; overflow: hidden; flex-shrink: 0; }
         .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
-        .brand-text h2 { font-size: 12.5px; font-weight: 800; color: #fff; }
-        .brand-text span { font-size: 9.5px; color: #38bdf8; }
+        .brand-text h2 { font-size: 12px; font-weight: 800; color: #fff; }
+        .brand-text span { font-size: 9px; color: #38bdf8; }
         .nav-menu { list-style: none; padding: 8px; flex-grow: 1; overflow-y: auto; }
-        .nav-cat { font-size: 9.5px; color: #64748b; padding: 11px 10px 4px; font-weight: 700; }
+        .nav-cat { font-size: 9.5px; color: #64748b; padding: 11px 10px 4px; font-weight: 700; letter-spacing: 0.3px; }
         .nav-item { padding: 7.5px 10px; margin-bottom: 2px; border-radius: 5px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #cbd5e1; border-right: 2px solid transparent; transition: 0.15s; }
         .nav-item-label { display: flex; align-items: center; gap: 7px; }
         .nav-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
@@ -76,7 +76,7 @@
         @keyframes fadeIn { from{opacity:0;transform:translateY(3px);} to{opacity:1;transform:translateY(0);} }
 
         /* FILTERS & ALERTS */
-        .filter-strip { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 9px 14px; margin-bottom: 13px; box-shadow: var(--shadow); }
+        .filter-strip { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 9px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
         .filter-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--text-secondary); font-weight: 600; }
         .flt-sel { padding: 5px 9px; border-radius: 4px; border: 1px solid var(--border-active); background: var(--bg-input); color: var(--text-primary); font-size: 11.5px; font-weight: 600; }
         .alert-banner { display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: rgba(239,68,68,0.10); border: 1px solid rgba(239,68,68,0.45); border-right: 3px solid var(--iso-danger); color: var(--iso-danger); border-radius: 5px; padding: 9px 14px; margin-bottom: 13px; font-size: 12px; font-weight: 700; }
@@ -164,8 +164,8 @@
     <div id="login-screen">
         <div class="login-box">
             <div class="login-logo-box" id="login-logo">🔒</div>
-            <div style="font-size:10px;color:#10b981;margin-bottom:8px;letter-spacing:1px;font-weight:700;">SUPABASE AUTH • RLS • AUDIT LOG</div>
-            <h2 id="login-org-title">مرکز فرماندهی هوشمند HSE</h2>
+            <div style="font-size:10px;color:#10b981;margin-bottom:8px;letter-spacing:1px;font-weight:700;">HSE-OC • SUPABASE AUTH • RLS • AUDIT LOG</div>
+            <h2 id="login-org-title">HSE-OC | مرکز کنترل عملیات معدن</h2>
             <p style="font-size:11.5px;color:#8b9db8;margin:6px 0 18px;">شرکت معدنی و صنعتی گهر پویش گام (معدن شماره ۲)</p>
             <form onsubmit="handleSecureLogin(event)">
                 <div class="form-group" style="text-align:right;margin-bottom:10px;">
@@ -177,43 +177,45 @@
                     <input type="password" id="login-pass" class="form-control" style="background:#090f19;color:#fff;" required autocomplete="current-password">
                 </div>
                 <div id="login-err" style="color:#f87171;font-size:11.5px;margin-bottom:10px;display:none;"></div>
-                <button type="submit" class="btn btn-safe" style="width:100%;justify-content:center;padding:10px;">🔐 ورود امن به اتاق فرمان</button>
+                <button type="submit" class="btn btn-safe" style="width:100%;justify-content:center;padding:10px;">🔐 ورود امن به مرکز کنترل عملیات</button>
             </form>
         </div>
     </div>
 
-    <!-- SIDEBAR (ALL 17 MODULES) -->
+    <!-- SIDEBAR (4-LAYER HSE-OC + BI ARCHITECTURE) -->
     <aside class="sidebar">
         <div class="brand">
-            <div class="brand-logo" id="sidebar-logo">HSE</div>
+            <div class="brand-logo" id="sidebar-logo">OC</div>
             <div class="brand-text">
-                <h2 id="sidebar-org-name">اتاق فرمان HSE معدن</h2>
-                <span id="sidebar-sub-name">SECURED • ISO 45001</span>
+                <h2 id="sidebar-org-name">HSE-OC | کنترل عملیات معدن</h2>
+                <span id="sidebar-sub-name">OPERATIONS CENTER • BI &amp; ISO 45001</span>
             </div>
         </div>
         <ul class="nav-menu">
-            <div class="nav-cat">COMMAND &amp; ANALYTICS</div>
-            <li class="nav-item active" onclick="switchTab('dashboard', this)"><span class="nav-item-label">🛰️ اتاق فرمان و KPI</span></li>
-            <li class="nav-item" onclick="switchTab('sandbox', this)"><span class="nav-item-label">🧪 شبیه‌ساز فرمول (Sandbox)</span></li>
-            <li class="nav-item" onclick="switchTab('ai-assistant', this)"><span class="nav-item-label">🧠 دستیار Gemini AI</span></li>
+            <div class="nav-cat">LAYER 1 • MONITOR (پایش لحظه‌ای)</div>
+            <li class="nav-item active" onclick="switchTab('dashboard', this)"><span class="nav-item-label">🛰️ اتاق کنترل عملیات (OC)</span></li>
             <li class="nav-item" onclick="switchTab('risk-map', this)"><span class="nav-item-label">🗺️ نقشه فضایی جبهه‌ها</span></li>
+            <li class="nav-item" onclick="switchTab('mine-ops', this)"><span class="nav-item-label">🏔️ جاده، خاکریز، دیواره و گسل</span></li>
+            <li class="nav-item" onclick="switchTab('contractors', this)"><span class="nav-item-label">🚜 ناوگان HD785 و DMS</span></li>
 
-            <div class="nav-cat">ACTIONS &amp; COMPETENCY</div>
-            <li class="nav-item" onclick="switchTab('capa', this)"><span class="nav-item-label">⏱️ پیگیری CAPA</span><span class="nav-badge" id="nav-capa-badge" style="display:none;">0</span></li>
-            <li class="nav-item" onclick="switchTab('training', this)"><span class="nav-item-label">🎓 آموزش، صلاحیت و کارت‌ها</span><span class="nav-badge warn" id="nav-train-badge" style="display:none;">0</span></li>
-
-            <div class="nav-cat">FIELD OPERATIONS</div>
-            <li class="nav-item" onclick="switchTab('anomalies', this)"><span class="nav-item-label">⚠️ آنومالی‌ها و تاییدیه</span></li>
-            <li class="nav-item" onclick="switchTab('checklists', this)"><span class="nav-item-label">✅ چک‌لیست ماشین‌آلات و سبک</span></li>
-            <li class="nav-item" onclick="switchTab('mine-ops', this)"><span class="nav-item-label">🏔️ جاده، خاکریز و دیواره</span></li>
+            <div class="nav-cat">LAYER 2 • CONTROL (کنترل عملیاتی)</div>
             <li class="nav-item" onclick="switchTab('ptw', this)"><span class="nav-item-label">📋 پرمیت کار (PTW / LOTO)</span></li>
             <li class="nav-item" onclick="switchTab('bowtie', this)"><span class="nav-item-label">🎀 ارزیابی ریسک (Bow-Tie / MUE)</span></li>
-
-            <div class="nav-cat">INCIDENTS, FLEET &amp; SECURITY</div>
-            <li class="nav-item" onclick="switchTab('incidents', this)"><span class="nav-item-label">🚨 حوادث و RCA</span></li>
+            <li class="nav-item" onclick="switchTab('checklists', this)"><span class="nav-item-label">✅ چک‌لیست ماشین‌آلات و سبک</span></li>
+            <li class="nav-item" onclick="switchTab('training', this)"><span class="nav-item-label">🎓 آموزش، صلاحیت و کارت‌ها</span><span class="nav-badge warn" id="nav-train-badge" style="display:none;">0</span></li>
             <li class="nav-item" onclick="switchTab('health', this)"><span class="nav-item-label">🩺 طب کار و عوامل زیان‌آور</span></li>
+
+            <div class="nav-cat">LAYER 3 • ACT (واکنش و پیگیری)</div>
+            <li class="nav-item" onclick="switchTab('anomalies', this)"><span class="nav-item-label">⚠️ آنومالی‌ها و تاییدیه</span></li>
+            <li class="nav-item" onclick="switchTab('capa', this)"><span class="nav-item-label">⏱️ پیگیری CAPA</span><span class="nav-badge" id="nav-capa-badge" style="display:none;">0</span></li>
+            <li class="nav-item" onclick="switchTab('incidents', this)"><span class="nav-item-label">🚨 حوادث و RCA</span></li>
             <li class="nav-item" onclick="switchTab('emergency', this)"><span class="nav-item-label">🚒 واکنش اضطراری و مانور</span></li>
-            <li class="nav-item" onclick="switchTab('contractors', this)"><span class="nav-item-label">🚜 ناوگان HD785 و پیمانکاران</span></li>
+
+            <div class="nav-cat">LAYER 4 • BI &amp; INTELLIGENCE</div>
+            <li class="nav-item" onclick="switchTab('sandbox', this)"><span class="nav-item-label">🧪 شبیه‌ساز فرمول (Sandbox)</span></li>
+            <li class="nav-item" onclick="switchTab('ai-assistant', this)"><span class="nav-item-label">🧠 دستیار Gemini AI</span></li>
+
+            <div class="nav-cat">SYSTEM &amp; SECURITY</div>
             <li class="nav-item" onclick="switchTab('audit', this)"><span class="nav-item-label">🛡️ لاگ تغییرات (Audit Log)</span></li>
             <li class="nav-item" onclick="switchTab('settings', this)"><span class="nav-item-label">⚙️ تنظیمات، لوگو و امنیت</span></li>
         </ul>
@@ -224,7 +226,7 @@
         <header class="topbar">
             <div class="topbar-left">
                 <span class="live-dot"></span>
-                <span class="page-title" id="header-title">اتاق فرمان امن و پیش‌بینانه HSE</span>
+                <span class="page-title" id="header-title">اتاق کنترل عملیات (HSE-OC)</span>
                 <span class="pill pill-date" id="topbar-shamsi-date">📅 امروز</span>
                 <span class="pill pill-sec" id="auth-user-pill">🔒 احراز هویت نشده</span>
                 <span class="pill" id="auth-role-pill">role: -</span>
@@ -247,7 +249,7 @@
                     <img id="print-logo-img" class="print-logo" style="display:none;" alt="Logo">
                     <div>
                         <h2 id="print-org-name" style="font-size:17px;">شرکت معدنی و صنعتی گهر پویش گام (معدن شماره ۲)</h2>
-                        <div style="font-size:11.5px;color:#475569;">گزارش اجرایی Secured HSE Command Center</div>
+                        <div style="font-size:11.5px;color:#475569;">گزارش اجرایی HSE-OC (Operations Center &amp; BI)</div>
                     </div>
                 </div>
                 <div style="text-align:left;font-size:11.5px;"><div>تاریخ: <strong id="print-date-shamsi"></strong></div><div>کاربر: <strong id="print-user-name">-</strong></div></div>
@@ -276,9 +278,17 @@
                     <button class="btn" onclick="resetGlobalFilters()">پاک‌سازی فیلتر</button>
                 </div>
 
+                <!-- 4-LAYER HSE-OC STATUS BAR -->
+                <div class="weights-bar no-print" style="margin-bottom:12px;">
+                    <div class="weight-chip" style="border-right:3px solid var(--iso-info);"><span>۱. پایش (Monitor)</span><strong style="color:var(--iso-info);">LIVE</strong></div>
+                    <div class="weight-chip" style="border-right:3px solid var(--iso-warn);"><span>۲. کنترل (Control)</span><strong style="color:var(--iso-warn);">PTW / Bow-Tie</strong></div>
+                    <div class="weight-chip" style="border-right:3px solid var(--iso-danger);"><span>۳. واکنش (Act)</span><strong style="color:var(--iso-danger);">CAPA / RCA</strong></div>
+                    <div class="weight-chip" style="border-right:3px solid var(--iso-safe);"><span>۴. هوش (BI)</span><strong style="color:var(--iso-safe);">KPI / Gemini</strong></div>
+                </div>
+
                 <div id="dashboard-overdue-banner" class="alert-banner no-print">
                     <span id="dashboard-overdue-text">⚠️ هشدار عملیاتی</span>
-                    <button class="btn btn-danger" onclick="switchTab('capa', document.querySelectorAll('.nav-item')[4])">بازبینی CAPA</button>
+                    <button class="btn btn-danger" onclick="switchTab('capa', document.querySelectorAll('.nav-item')[10])">بازبینی CAPA</button>
                 </div>
 
                 <div class="group-hdr"><span>شاخص‌های پسرو (Lagging) — محاسبه‌ی زنده با فرمول استاندارد معدنی</span><span class="tag tag-lag">LAGGING</span></div>
@@ -306,8 +316,8 @@
 
                 <div class="grid-2">
                     <div class="panel" style="margin-bottom:0;">
-                        <div class="panel-hdr"><span class="panel-title">🗺️ نمایشگر فضایی جبهه‌های استخراج</span><button class="btn btn-cyan no-print" onclick="switchTab('risk-map', document.querySelectorAll('.nav-item')[3])">ثبت پین جدید</button></div>
-                        <div class="spatial-map" onclick="switchTab('risk-map', document.querySelectorAll('.nav-item')[3])">
+                        <div class="panel-hdr"><span class="panel-title">🗺️ نمایشگر فضایی جبهه‌های استخراج</span><button class="btn btn-cyan no-print" onclick="switchTab('risk-map', document.querySelectorAll('.nav-item')[1])">ثبت پین جدید</button></div>
+                        <div class="spatial-map" onclick="switchTab('risk-map', document.querySelectorAll('.nav-item')[1])">
                             <img id="dash-spatial-img" src="mine_bg.jpg" alt="Spatial Map">
                             <div class="spatial-grid"></div>
                             <div class="spatial-hud" id="spatial-hud-label">RADAR OVERLAY • ALL ZONES</div>
@@ -315,7 +325,7 @@
                         </div>
                     </div>
                     <div class="panel" style="margin-bottom:0;display:flex;flex-direction:column;">
-                        <div class="panel-hdr"><span class="panel-title">🧠 دستیار هوشمند (Gemini AI Secure)</span><span class="badge badge-info">Proxy / Session</span></div>
+                        <div class="panel-hdr"><span class="panel-title">🧠 دستیار هوشمند (Gemini AI Secure)</span><span class="badge badge-info">BI Layer</span></div>
                         <div style="display:flex;gap:6px;flex-wrap:wrap;" class="no-print">
                             <button class="btn btn-warn" onclick="callGeminiSecure('risk','dash-ai-console')">⚡ تحلیل چندبعدی</button>
                             <button class="btn btn-cyan" onclick="callGeminiSecure('predict','dash-ai-console')">🔮 پیش‌بینی خطرات</button>
@@ -348,7 +358,7 @@
             <section id="sandbox" class="module">
                 <div class="grid-equal">
                     <div class="panel">
-                        <div class="panel-hdr"><span class="panel-title">🧮 شبیه‌ساز زنده‌ی فرمول FR و پارامترهای وزنی</span></div>
+                        <div class="panel-hdr"><span class="panel-title">🧮 شبیه‌ساز زنده‌ی فرمول FR و پارامترهای وزنی (BI)</span></div>
                         <div class="form-grid">
                             <div class="form-group"><label>تعداد حوادث (LTI)</label><input type="number" id="sb-lti" class="form-control" min="0" oninput="updateSandboxParams()"></div>
                             <div class="form-group"><label>نفر‌ساعت کارکرد</label><input type="number" id="sb-hours" class="form-control" min="1000" step="10000" oninput="updateSandboxParams()"></div>
@@ -433,7 +443,7 @@
                 </div>
             </section>
 
-            <!-- 6. TRAINING & COMPETENCY CARDS (UPDATED WITH PHOTO UPLOAD) -->
+            <!-- 6. TRAINING & COMPETENCY CARDS -->
             <section id="training" class="module">
                 <div class="panel no-print">
                     <div class="panel-hdr"><span class="panel-title">🎓 ثبت آموزش، کلیه دوره‌های ایمنی معدن و کارت‌های صلاحیت</span><button type="button" class="btn btn-xs" id="tr-cancel-btn" style="display:none;" onclick="cancelEdit('trainings')">انصراف</button></div>
@@ -471,7 +481,7 @@
                 </div>
             </section>
 
-            <!-- 7. ANOMALIES (UPDATED: OWNER, ACTION RESPONSIBLE, HSE MANAGER APPROVAL) -->
+            <!-- 7. ANOMALIES -->
             <section id="anomalies" class="module">
                 <div class="panel no-print">
                     <div class="panel-hdr"><span class="panel-title">⚠️ ثبت آنومالی (مالک آنومالی، مسئول اقدام و تاییدیه رئیس HSE)</span><button type="button" class="btn btn-xs" id="anom-cancel-btn" style="display:none;" onclick="cancelEdit('anomalies')">انصراف</button></div>
@@ -506,7 +516,7 @@
                 </div>
             </section>
 
-            <!-- 8. CHECKLISTS (UPDATED: ALL MINING & LIGHT VEHICLES) -->
+            <!-- 8. CHECKLISTS -->
             <section id="checklists" class="module">
                 <div class="panel no-print">
                     <div class="panel-hdr"><span class="panel-title">✅ چک‌لیست کلیه ماشین‌آلات معدنی و سبک</span><span class="badge badge-low" id="chk-live-score">انطباق: 100%</span></div>
@@ -537,7 +547,7 @@
                 </div>
             </section>
 
-            <!-- 9. MINE OPS (UPDATED: WALL COLLAPSE, BENCH FRACTURE, FAULT/CRACK) -->
+            <!-- 9. MINE OPS -->
             <section id="mine-ops" class="module">
                 <div class="panel no-print">
                     <div class="panel-hdr"><span class="panel-title">🏔️ پایش جاده، خاکریز، ریزش دیواره، شکستگی پله و گسل</span><button type="button" class="btn btn-xs" id="mo-cancel-btn" style="display:none;" onclick="cancelEdit('mineOps')">انصراف</button></div>
@@ -567,7 +577,7 @@
                 </div>
             </section>
 
-            <!-- 10. PTW (UPDATED: ALL MINING JOBS + HSE UNIT APPROVAL) -->
+            <!-- 10. PTW -->
             <section id="ptw" class="module">
                 <div class="panel no-print">
                     <div class="panel-hdr"><span class="panel-title">📋 صدور پرمیت کار در معدن‌کاری برای همه مشاغل + تاییدیه واحد HSE</span><button type="button" class="btn btn-xs" id="ptw-cancel-btn" style="display:none;" onclick="cancelEdit('ptw')">انصراف</button></div>
@@ -604,7 +614,7 @@
                 </div>
             </section>
 
-            <!-- 11. BOW-TIE RISK ASSESSMENT (UPDATED: HAZARD, THREATS, CONSEQUENCE, FAILURE CAUSES, EXISTING CONTROLS, MUE, EMERGENCY) -->
+            <!-- 11. BOW-TIE RISK ASSESSMENT -->
             <section id="bowtie" class="module">
                 <div class="panel no-print">
                     <div class="panel-hdr"><span class="panel-title">🎀 ارزیابی ریسک بر اساس مدل Bow-Tie (خطر، تهدید، پیامد، MUE و وضعیت اضطراری)</span><button type="button" class="btn btn-xs" id="bt-cancel-btn" style="display:none;" onclick="cancelEdit('bowtie')">انصراف</button></div>
@@ -834,7 +844,7 @@
         };
 
         const initialState = {
-            settings: { orgName:'اتاق فرمان HSE معدن', subName:'SECURED • ISO 45001', logoUrl:'', bgUrl:'', edgeUrl:'', theme:'deep-control' },
+            settings: { orgName:'HSE-OC | کنترل عملیات معدن', subName:'OPERATIONS CENTER • BI & ISO 45001', logoUrl:'', bgUrl:'', edgeUrl:'', theme:'deep-control' },
             params: { lti:1, hours:480000, geotechScore:85, defaultChk:92 },
             dms: [
                 { id:'HD785-101', zone:'شمالی', shift:'روز', operator:'رضا کریمی', fatigue:18, alert:'نرمال' },
@@ -1072,7 +1082,7 @@
             document.getElementById('sidebar-sub-name').textContent = db.settings.subName;
             document.getElementById('login-org-title').textContent = db.settings.orgName;
             document.getElementById('print-org-name').textContent = db.settings.orgName;
-            const lHtml = db.settings.logoUrl ? `<img src="${escapeHtml(db.settings.logoUrl)}">` : 'HSE';
+            const lHtml = db.settings.logoUrl ? `<img src="${escapeHtml(db.settings.logoUrl)}">` : 'OC';
             document.getElementById('sidebar-logo').innerHTML = lHtml;
             const pl = document.getElementById('print-logo-img'); if(db.settings.logoUrl){pl.src=db.settings.logoUrl;pl.style.display='block';}else pl.style.display='none';
             document.getElementById('set-org-name').value = db.settings.orgName;
@@ -1159,8 +1169,8 @@
             riskChart = new Chart(c2, { type:'doughnut', data:{ labels:['بحرانی / بالا','متوسط','کنترل‌شده'], datasets:[{data:[h,md,l],backgroundColor:['#ef4444','#f59e0b','#10b981'],borderColor:isLight?'#fff':'#0b111d',borderWidth:2}] }, options:{ responsive:true, cutout:'66%', plugins:{legend:{position:'bottom',labels:{color:txt,font:{family:'Vazirmatn'}}}} } });
         }
 
-        function exportToCSV(){let csv="\uFEFFبخش,عنوان,جزئیات,وضعیت\n";db.capas.forEach(x=>csv+=`CAPA,"${x.title}","${x.owner}","${x.status}"\n`);db.anomalies.forEach(x=>csv+=`آنومالی,"${x.loc}","${x.desc} (مالک: ${x.owner||''} / مسئول: ${x.resp||''})","${x.hseApproval||''} - ${x.status}"\n`);db.incidents.forEach(x=>csv+=`حادثه,"${x.type}","${x.desc}","${x.status}"\n`);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download=`HSE_Secured_${new Date().toISOString().slice(0,10)}.csv`;a.click();}
-        function backupJSON(){const a=document.createElement('a');a.href="data:text/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(db,null,2));a.download=`HSE_Backup_${new Date().toISOString().slice(0,10)}.json`;a.click();}
+        function exportToCSV(){let csv="\uFEFFبخش,عنوان,جزئیات,وضعیت\n";db.capas.forEach(x=>csv+=`CAPA,"${x.title}","${x.owner}","${x.status}"\n`);db.anomalies.forEach(x=>csv+=`آنومالی,"${x.loc}","${x.desc} (مالک: ${x.owner||''} / مسئول: ${x.resp||''})","${x.hseApproval||''} - ${x.status}"\n`);db.incidents.forEach(x=>csv+=`حادثه,"${x.type}","${x.desc}","${x.status}"\n`);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download=`HSE_OC_Secured_${new Date().toISOString().slice(0,10)}.csv`;a.click();}
+        function backupJSON(){const a=document.createElement('a');a.href="data:text/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(db,null,2));a.download=`HSE_OC_Backup_${new Date().toISOString().slice(0,10)}.json`;a.click();}
         function restoreJSON(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{db=JSON.parse(ev.target.result);saveDB();toast('اطلاعات بازیابی شد');}catch{alert('فایل نامعتبر است.');}};r.readAsText(f);}
 
         const td=new Date().toISOString().split('T')[0];
