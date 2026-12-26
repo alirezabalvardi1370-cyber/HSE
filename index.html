@@ -54,14 +54,15 @@
         ::-webkit-scrollbar-thumb { background: var(--border-active); border-radius: 3px; }
         .form-control:focus, .flt-sel:focus, .btn:focus-visible { outline: 2px solid var(--iso-info); outline-offset: 2px; border-color: var(--iso-info); }
 
-        /* LOGIN */
+        /* LOGIN WITH FIXED CAT 797F DUMP TRUCK BACKGROUND */
         #login-screen { position: fixed; inset: 0; z-index: 9999; background: radial-gradient(circle at top, #0f1f42, #05080e 75%); display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; }
-        .login-shell { display: grid; grid-template-columns: 1.05fr 1fr; max-width: 900px; width: 100%; background: #0b111d; border: 1px solid #2c4160; border-top: 4px solid #eab308; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.85); }
-        .login-visual { position: relative; background: linear-gradient(160deg, #102042, #060b16); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; min-height: 360px; }
-        .login-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.42; pointer-events: none; }
-        .login-visual-overlay { position: relative; z-index: 2; background: rgba(5,8,14,0.72); border: 1px solid rgba(234,179,8,0.45); border-right: 4px solid #eab308; border-radius: 8px; padding: 14px 16px; color: #eef2f8; }
+        .login-shell { display: grid; grid-template-columns: 1.15fr 1fr; max-width: 940px; width: 100%; background: #0b111d; border: 1px solid #2c4160; border-top: 4px solid #eab308; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.85); }
+        .login-visual { position: relative; background: #060b16; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; min-height: 400px; overflow: hidden; }
+        .login-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0.88; pointer-events: none; }
+        .login-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,8,14,0.92) 0%, rgba(5,8,14,0.45) 45%, rgba(5,8,14,0.12) 100%); pointer-events: none; z-index: 1; }
+        .login-visual-overlay { position: relative; z-index: 2; background: rgba(5,8,14,0.74); backdrop-filter: blur(5px); border: 1px solid rgba(234,179,8,0.5); border-right: 4px solid #eab308; border-radius: 8px; padding: 14px 16px; color: #eef2f8; }
         .login-quote { font-size: 13px; font-weight: 700; line-height: 1.85; color: #fef08a; margin-bottom: 6px; }
-        .login-quote-sub { font-size: 10.5px; color: #cbd5e1; }
+        .login-quote-sub { font-size: 10.5px; color: #e2e8f0; }
         .login-box { padding: 30px; text-align: center; color: #eef2f8; display: flex; flex-direction: column; justify-content: center; }
         .login-logo-box { width: 62px; height: 62px; margin: 0 auto 12px; border-radius: 10px; background: #162447; border: 1px solid #eab308; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #eab308; font-size: 20px; overflow: hidden; }
         .login-logo-box img { width: 100%; height: 100%; object-fit: cover; }
@@ -195,7 +196,7 @@
         @media (max-width: 820px) {
             body { flex-direction: column; }
             .login-shell { grid-template-columns: 1fr; }
-            .login-visual { min-height: 200px; }
+            .login-visual { min-height: 240px; }
             #mobile-menu-btn { display: inline-flex; }
             .sidebar { position: fixed; top: 0; right: 0; height: 100vh; transform: translateX(100%); box-shadow: -8px 0 32px rgba(0,0,0,0.6); }
             [dir="ltr"] .sidebar { right: auto; left: 0; transform: translateX(-100%); }
@@ -220,11 +221,11 @@
         </div>
     </div>
 
-    <!-- SECURED LOGIN WITH FIXED DUMP TRUCK IMAGE & SAFETY QUOTE -->
+    <!-- SECURED LOGIN WITH FIXED CAT 797F DUMP TRUCK PHOTO & SAFETY QUOTE -->
     <div id="login-screen">
         <div class="login-shell">
             <div class="login-visual">
-                <img id="login-truck-bg" src="mine_truck.jpg" alt="Mining Dump Truck" onerror="this.src=DEFAULT_LOGIN_TRUCK_SVG">
+                <img id="login-truck-bg" src="1000208942.jpg" alt="Caterpillar 797F Mining Dump Truck" onerror="this.src=DEFAULT_LOGIN_TRUCK_SVG">
                 <div class="login-visual-overlay">
                     <div class="login-quote">«در معدن، تولید بدون ایمنی پایدار نیست؛ هر پله‌ی ایمن، هر توقف کار به‌موقع و هر بازرسی دقیق، ضامن بازگشت سالم همه‌ی همکاران به خانواده است.»</div>
                     <div class="login-quote-sub">🛡️ فرهنگ پیشگیری — پایش مستمر ریسک‌های بحرانی (CCM) • ISO 45001</div>
@@ -446,7 +447,7 @@
                 <div class="panel"><div class="table-responsive"><table><thead><tr><th>کد</th><th>عنوان</th><th>جبهه</th><th>ریسک</th><th>مختصات</th><th>تاریخ</th><th class="no-print">عملیات</th></tr></thead><tbody id="pins-table-body"></tbody></table></div></div>
             </section>
 
-            <!-- 5. BPMN 2.0 (VISUAL PARADIGM / BIZAGI STANDARD) -->
+            <!-- 5. BPMN 2.0 -->
             <section id="bpmn-flows" class="module">
                 <div class="panel">
                     <div class="panel-hdr">
@@ -586,7 +587,7 @@
                 <div class="panel"><div class="table-responsive"><table><thead><tr><th>شغل / خطر</th><th>تهدیدها</th><th>رویداد</th><th>پیامد</th><th>علل شکست</th><th>کنترل / کاهنده</th><th>MUE / اضطراری</th><th>ریسک</th><th class="no-print">عملیات</th></tr></thead><tbody id="bowtie-table-body"></tbody></table></div></div>
             </section>
 
-            <!-- 9. CHECKLISTS (39 ITEMS FOR LIGHT VEHICLES) -->
+            <!-- 9. CHECKLISTS -->
             <section id="checklists" class="module">
                 <div class="panel no-print">
                     <div class="panel-hdr"><span class="panel-title">✅ چک‌لیست ماشین‌آلات معدنی و سبک (WCM — ۳۹ بند استاندارد خودروهای سبک)</span><span class="badge badge-low" id="chk-live-score">100%</span></div>
@@ -829,7 +830,7 @@
                 <div class="panel"><div class="table-responsive"><table><thead><tr><th>تاریخ</th><th>حوزه</th><th>عنوان</th><th>امتیاز</th><th>وضعیت</th><th>مستند / عکس</th><th class="no-print">عملیات</th></tr></thead><tbody id="esg-table-body"></tbody></table></div></div>
             </section>
 
-            <!-- 21. AI ASSISTANT (DEEP ANALYTICS ENGINE) -->
+            <!-- 21. AI ASSISTANT -->
             <section id="ai-assistant" class="module">
                 <div class="panel">
                     <div class="panel-hdr"><span class="panel-title">🧠 موتور تحلیل پیشرفته، همبستگی ریسک و راه حل (Gemini AI)</span><span class="badge badge-low">Edge Proxy + تحلیلگر پویا آفلاین</span></div>
@@ -874,8 +875,8 @@
                         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
                             <label class="btn btn-safe" style="cursor:pointer;">🖼️ انتخاب لوگو<input type="file" accept="image/*" style="display:none;" onchange="uploadLogoImage(event)"></label>
                             <button type="button" class="btn" onclick="resetLogoImage()">حذف لوگو</button>
-                            <label class="btn btn-cyan" style="cursor:pointer;">🚛 آپلود عکس دامپتراک<input type="file" accept="image/*" style="display:none;" onchange="uploadTruckImage(event)"></label>
-                            <button type="button" class="btn" onclick="resetTruckImage()">پیش‌فرض دامپتراک</button>
+                            <label class="btn btn-cyan" style="cursor:pointer;">🚛 آپلود عکس دامپتراک (نقشه 3D)<input type="file" accept="image/*" style="display:none;" onchange="uploadTruckImage(event)"></label>
+                            <button type="button" class="btn" onclick="resetTruckImage()">پیش‌فرض دامپتراک 3D</button>
                             <button type="submit" class="btn btn-warn">💾 ذخیره تنظیمات</button>
                         </div>
                     </form>
@@ -1027,7 +1028,7 @@
         function saveDB() { try { localStorage.setItem('hse_oc_full_rbac_v4', JSON.stringify(db)); } catch {} renderAll(); }
         async function logAudit(mod, act, det) { const e={ time:new Date().toISOString(), user_email:currentUser?.email||'local', module:mod, action:act, details:det }; db.auditLogs.unshift(e); saveDB(); if(hseDb&&currentUser) try { await hseDb.from('audit_logs').insert([{ user_email:e.user_email, module:mod, action:act, details:det }]); } catch {} }
 
-        // ANALYTICAL SNAPSHOT BUILDER (USED BY DASHBOARD, AI & OFFLINE ENGINE)
+        // ANALYTICAL SNAPSHOT BUILDER
         function computeAnalyticsSnapshot() {
             const today = new Date().toISOString().split('T')[0];
             const openCapas = db.capas.filter(c => c.status !== 'بسته شده');
@@ -1071,8 +1072,8 @@
         function toggleLang(){ applyLang(db.settings.lang==='fa'?'en':'fa'); saveDB(); }
         async function uploadLogoImage(e){ const f=e.target.files[0]; if(!f) return; const u=await compressImage(f,300,0.8); if(u){db.settings.logoUrl=u;saveDB();toast('لوگو ذخیره شد');} }
         function resetLogoImage(){ db.settings.logoUrl=''; saveDB(); }
-        async function uploadTruckImage(e){ const f=e.target.files[0]; if(!f) return; const u=await compressImage(f,400,0.85); if(u){db.settings.truckUrl=u;truckImg.src=u;document.getElementById('login-truck-bg').src=u;saveDB();toast('عکس دامپتراک به‌روز شد');} }
-        function resetTruckImage(){ db.settings.truckUrl=''; truckImg.src=DEFAULT_TRUCK_SVG; document.getElementById('login-truck-bg').src=DEFAULT_LOGIN_TRUCK_SVG; saveDB(); }
+        async function uploadTruckImage(e){ const f=e.target.files[0]; if(!f) return; const u=await compressImage(f,400,0.85); if(u){db.settings.truckUrl=u;truckImg.src=u;saveDB();toast('عکس دامپتراک نقشه سه‌بعدی به‌روز شد');} }
+        function resetTruckImage(){ db.settings.truckUrl=''; truckImg.src=DEFAULT_TRUCK_SVG; saveDB(); }
         function toggleOtherJobField(){ const isOther=document.getElementById('ptw-type').value==='سایر مشاغل معدنی'; document.getElementById('ptw-other-wrap').style.display=isOther?'flex':'none'; document.getElementById('ptw-other-name').required=isOther; }
         function toggleOtherContractorField(){ const isOther=document.getElementById('ptw-loc').value==='کارگاه سایر پیمانکاران'; document.getElementById('ptw-other-contractor-wrap').style.display=isOther?'flex':'none'; document.getElementById('ptw-other-contractor').required=isOther; }
 
@@ -1302,7 +1303,6 @@ ${JSON.stringify(dataPayload, null, 2)}
             document.getElementById('esg-table-body').innerHTML=db.esg.map((x,i)=>`<tr><td>${toShamsi(x.date)}</td><td>${escapeHtml(x.cat)}</td><td><strong>${escapeHtml(x.title)}</strong></td><td>${x.score}%</td><td><span class="badge ${x.status==='سبز / مطابق هدف'?'badge-low':'badge-med'}">${escapeHtml(x.status)}</span></td><td>${x.fileUrl?(x.fileUrl.startsWith('data:image')?`<img src="${x.fileUrl}" class="thumb">`:`<a class="btn btn-xs btn-cyan" download="${escapeHtml(x.fileName||'esg')}" href="${x.fileUrl}">📥 فایل</a>`):'-'}</td><td class="no-print"><button class="btn btn-xs btn-cyan" onclick="editESG(${i})">ویرایش</button> ${del('esg',i)}</td></tr>`).join('');
             document.getElementById('audit-table-body').innerHTML=db.auditLogs.map(a=>`<tr><td>${toShamsi(a.time)}</td><td>${escapeHtml(a.user_email)}</td><td>${escapeHtml(a.module)}</td><td><span class="badge badge-info">${escapeHtml(a.action)}</span></td><td>${escapeHtml(a.details)}</td></tr>`).join('');
 
-            // LIVE SEVERITY COUNTS FROM ANOMALIES & MAP PINS
             const sevCrit = db.anomalies.filter(a=>a.risk==='بحرانی').length;
             const sevHigh = db.anomalies.filter(a=>a.risk==='بالا').length + db.mapPins.filter(p=>p.level==='بالا').length;
             const sevMed  = db.anomalies.filter(a=>a.risk==='متوسط').length + db.mapPins.filter(p=>p.level==='متوسط').length;
@@ -1316,7 +1316,6 @@ ${JSON.stringify(dataPayload, null, 2)}
 
         function exportToCSV(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(["\uFEFFبخش,عنوان,جبهه,وضعیت\n"+db.capas.map(c=>`CAPA,"${c.title}","${c.zone||''}","${c.status}"`).join('\n')],{type:'text/csv;charset=utf-8;'}));a.download='HSE_OC_Report.csv';a.click();}
         truckImg.src = db.settings.truckUrl || DEFAULT_TRUCK_SVG;
-        if(db.settings.truckUrl) document.getElementById('login-truck-bg').src = db.settings.truckUrl;
         renderChecklistQuestions(); renderAll(); init3DMine();
         ['anom-date','chk-date','capa-due','inc-date','bbs-date','hl-date','em-date','esg-date','ins-date','cm-date','cm-due'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=new Date().toISOString().split('T')[0];});
         if(hseDb) hseDb.auth.getSession().then(({data})=>{if(data?.session)applySession(data.session);});
