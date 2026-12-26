@@ -233,7 +233,7 @@
             </div>
             <div class="login-box">
                 <div class="login-logo-box" id="login-logo">OC</div>
-                <div style="font-size:10px;color:#eab308;margin-bottom:6px;font-weight:700;letter-spacing:1px;">HSE-OC • BPMN 2.0 • 15-BENCH 3D PIT • ISO 45001</div>
+                <div style="font-size:10px;color:#eab308;margin-bottom:6px;font-weight:700;letter-spacing:1px;">HSE-OC • CLOUD SYNC • 15-BENCH 3D PIT • ISO 45001</div>
                 <h2 id="login-org-title">مرکز کنترل عملیات HSE معدن</h2>
                 <p id="login-sub-title" style="font-size:11.5px;color:#8b9db8;margin:6px 0 18px;">شرکت معدنی و صنعتی گهر پویش گام (معدن شماره ۲)</p>
                 <form onsubmit="handleSecureLogin(event)">
@@ -305,7 +305,7 @@
                 <button class="btn btn-xs btn-danger" id="crisis-btn" onclick="toggleCrisisMode()">🚨 حالت بحران</button>
                 <button class="btn btn-xs btn-cyan" id="lang-toggle-btn" onclick="toggleLang()">🌐 EN / فارسی</button>
                 <button class="btn btn-xs" id="theme-toggle-btn" onclick="toggleDualTheme()">☀️ تم روشن</button>
-                <button class="btn btn-xs btn-cyan" onclick="syncAllFromCloud()">🔄 <span data-i18n="btn_sync">همگام‌سازی</span></button>
+                <button class="btn btn-xs btn-cyan" onclick="syncAllFromCloud()">🔄 <span data-i18n="btn_sync">همگام‌سازی ابری</span></button>
                 <button class="btn btn-xs btn-warn" onclick="window.print()">📄 <span data-i18n="btn_print">چاپ</span></button>
                 <button class="btn btn-xs" onclick="exportToCSV()">📥 <span data-i18n="btn_csv">اکسل</span></button>
                 <button class="btn btn-xs btn-danger" onclick="handleLogout()">🚪 <span data-i18n="btn_logout">خروج</span></button>
@@ -318,7 +318,7 @@
             <span>🎯 شاخص بلوغ HSE: <strong id="tk-maturity" style="color:var(--iso-safe);">88%</strong></span>
             <span>⏱️ CAPA باز: <strong id="tk-capa" class="tk-alert">0</strong></span>
             <span>🛡️ سلامت CCM: <strong id="tk-ccm">88%</strong></span>
-            <span>🌐 شبکه: <strong id="tk-net">آنلاین</strong></span>
+            <span>☁️ همگام‌سازی: <strong id="tk-net">آنلاین</strong></span>
         </div>
 
         <main class="content">
@@ -327,7 +327,7 @@
                 <div class="panel">
                     <div class="panel-hdr">
                         <span class="panel-title">🏠 داشبورد جامع عملکرد HSE-OC</span>
-                        <span class="badge badge-info">23 Modules • Deep Analytics • BPMN 2.0 • 15-Bench 3D</span>
+                        <span class="badge badge-info">23 Modules • Multi-User Cloud Sync • Deep Analytics • 15-Bench 3D</span>
                     </div>
                     <p style="color:var(--text-secondary);margin-bottom:14px;line-height:1.8;">برای دسترسی سریع به هر یک از ۲۳ ماژول عملیاتی، چک‌لیست ۳۹ بندی خودروهای سبک، جلسات کمیته حفاظت فنی، گزارش بازرسی‌های دوره‌ای، نقشه سه‌بعدی ۱۵ پله‌ای معدن و موتور تحلیل هوش مصنوعی روی کارت مربوطه کلیک کنید (یا <strong>Ctrl + K</strong> بزنید).</p>
                     <div class="hub-grid">
@@ -924,6 +924,12 @@
         const DEFAULT_EDGE_URL = 'https://kymqhixelmknhpzffkdh.supabase.co/functions/v1/gemini-proxy';
         const hseDb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
+        const CLOUD_MODULES = [
+            'mapPins','ccm','ptw','bowtie','checklists','inspections','committee',
+            'mineOps','anomalies','capas','incidents','bbs','trainings',
+            'health','emergency','esg','wallContacts'
+        ];
+
         const DEFAULT_LOGIN_TRUCK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e293b"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><polygon points="0,340 200,260 440,300 640,220 800,280 800,500 0,500" fill="#0f172a"/><polygon points="0,390 260,340 520,380 800,320 800,500 0,500" fill="#1e293b"/><rect x="190" y="210" width="290" height="120" rx="12" fill="#eab308" stroke="#78350f" stroke-width="6"/><polygon points="190,210 260,150 475,150 480,210" fill="#f59e0b" stroke="#78350f" stroke-width="6"/><rect x="480" y="230" width="130" height="100" rx="10" fill="#fbbf24" stroke="#78350f" stroke-width="6"/><rect x="505" y="250" width="75" height="45" rx="6" fill="#0ea5e9"/><circle cx="285" cy="350" r="56" fill="#0f172a" stroke="#64748b" stroke-width="10"/><circle cx="285" cy="350" r="22" fill="#eab308"/><circle cx="545" cy="350" r="56" fill="#0f172a" stroke="#64748b" stroke-width="10"/><circle cx="545" cy="350" r="22" fill="#eab308"/></svg>`);
         const DEFAULT_TRUCK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 70"><rect x="8" y="18" width="68" height="32" rx="4" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><polygon points="8,18 28,8 74,8 76,18" fill="#eab308" stroke="#78350f" stroke-width="2"/><rect x="76" y="24" width="28" height="26" rx="4" fill="#fbbf24" stroke="#78350f" stroke-width="2"/><rect x="82" y="29" width="16" height="10" rx="2" fill="#0ea5e9"/><circle cx="30" cy="54" r="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><circle cx="30" cy="54" r="5" fill="#eab308"/><circle cx="88" cy="54" r="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><circle cx="88" cy="54" r="5" fill="#eab308"/></svg>`);
         const truckImg = new Image();
@@ -967,8 +973,8 @@
         document.querySelectorAll('.zone-select').forEach(sel => sel.innerHTML = ZONES_HTML);
 
         const i18n = {
-            fa: { cat_home:'صفحه اصلی و معماری', cat_ctrl:'کنترل و CCM', cat_act:'واکنش، یافته‌ها و BBS', cat_sec:'هوش مصنوعی و امنیت', nav_home:'🏠 صفحه اصلی (هاب ماژول‌ها)', nav_dash:'📊 داشبورد KPI و BI', nav_3d:'🧊 نقشه سه‌بعدی ۱۵ پله‌ای', nav_spatial:'🗺️ نقشه فضایی جبهه کارها', nav_bpmn:'🔁 فرایندهای BPMN (Bizagi/VP)', nav_ccm:'🛡️ کنترل‌های بحرانی (CCM)', nav_ptw:'📋 پرمیت کار (PTW / LOTO)', nav_bowtie:'🎀 Bow-Tie / MUE', nav_chk:'✅ چک‌لیست ماشین‌آلات و سبک', nav_insp:'🗂️ گزارش بازرسی (روز/هفته/ماه)', nav_mine:'🏔️ جاده، تابلو، دیواره و هشدار', nav_anom:'⚠️ آنومالی و یافته‌ها', nav_capa:'⏱️ اقدامات اصلاحی (CAPA)', nav_comm:'🤝 جلسات کمیته حفاظت فنی', nav_inc:'🚨 حوادث (ISO 45001)', nav_bbs:'👷 ایمنی مبتنی بر رفتار (BBS)', nav_trn:'🎓 آموزش و کارت صلاحیت', nav_hl:'🩺 طب کار و عوامل زیان‌آور', nav_emg:'🚒 واکنش اضطراری و گلدن تایم', nav_esg:'🌱 محیط زیست و ESG', nav_ai:'🧠 تحلیل پیشرفته و راه حل AI', nav_aud:'🛡️ لاگ تغییرات (Audit Log)', nav_set:'⚙️ تنظیمات، کاربران و دسترسی', btn_sync:'همگام‌سازی', btn_print:'چاپ', btn_csv:'اکسل', btn_logout:'خروج', flt_lbl:'🔍 فیلترهای پویا:', z_all:'جبهه: همه', s_all:'شیفت: همه', s_day:'روز', s_eve:'عصر', s_night:'شب' },
-            en: { cat_home:'HOME & ARCHITECTURE', cat_ctrl:'CONTROL & CCM', cat_act:'ACT, FINDINGS & BBS', cat_sec:'AI & SECURITY', nav_home:'🏠 Home (Module Hub)', nav_dash:'📊 KPI & BI Dashboard', nav_3d:'🧊 3D 15-Bench Pit', nav_spatial:'🗺️ Spatial Risk Map', nav_bpmn:'🔁 BPMN 2.0 Workflows', nav_ccm:'🛡️ Critical Controls (CCM)', nav_ptw:'📋 Permit to Work (PTW)', nav_bowtie:'🎀 Bow-Tie / MUE', nav_chk:'✅ Equipment Checklists', nav_insp:'🗂️ Inspection Reports', nav_mine:'🏔️ Roads, Signs & Alerts', nav_anom:'⚠️ Anomalies & Findings', nav_capa:'⏱️ CAPA Tracker', nav_comm:'🤝 Safety Committee', nav_inc:'🚨 Incidents (ISO 45001)', nav_bbs:'👷 Behavior Safety (BBS)', nav_trn:'🎓 Training & Cards', nav_hl:'🩺 Occupational Health', nav_emg:'🚒 Emergency & Golden Time', nav_esg:'🌱 Environment & ESG', nav_ai:'🧠 Deep AI Analytics', nav_aud:'🛡️ Audit Log', nav_set:'⚙️ Settings & Access Control', btn_sync:'Sync', btn_print:'Print', btn_csv:'CSV', btn_logout:'Logout', flt_lbl:'🔍 Dynamic Filters:', z_all:'Zone: All', s_all:'Shift: All', s_day:'Day', s_eve:'Evening', s_night:'Night' }
+            fa: { cat_home:'صفحه اصلی و معماری', cat_ctrl:'کنترل و CCM', cat_act:'واکنش، یافته‌ها و BBS', cat_sec:'هوش مصنوعی و امنیت', nav_home:'🏠 صفحه اصلی (هاب ماژول‌ها)', nav_dash:'📊 داشبورد KPI و BI', nav_3d:'🧊 نقشه سه‌بعدی ۱۵ پله‌ای', nav_spatial:'🗺️ نقشه فضایی جبهه کارها', nav_bpmn:'🔁 فرایندهای BPMN (Bizagi/VP)', nav_ccm:'🛡️ کنترل‌های بحرانی (CCM)', nav_ptw:'📋 پرمیت کار (PTW / LOTO)', nav_bowtie:'🎀 Bow-Tie / MUE', nav_chk:'✅ چک‌لیست ماشین‌آلات و سبک', nav_insp:'🗂️ گزارش بازرسی (روز/هفته/ماه)', nav_mine:'🏔️ جاده، تابلو، دیواره و هشدار', nav_anom:'⚠️ آنومالی و یافته‌ها', nav_capa:'⏱️ اقدامات اصلاحی (CAPA)', nav_comm:'🤝 جلسات کمیته حفاظت فنی', nav_inc:'🚨 حوادث (ISO 45001)', nav_bbs:'👷 ایمنی مبتنی بر رفتار (BBS)', nav_trn:'🎓 آموزش و کارت صلاحیت', nav_hl:'🩺 طب کار و عوامل زیان‌آور', nav_emg:'🚒 واکنش اضطراری و گلدن تایم', nav_esg:'🌱 محیط زیست و ESG', nav_ai:'🧠 تحلیل پیشرفته و راه حل AI', nav_aud:'🛡️ لاگ تغییرات (Audit Log)', nav_set:'⚙️ تنظیمات، کاربران و دسترسی', btn_sync:'همگام‌سازی ابری', btn_print:'چاپ', btn_csv:'اکسل', btn_logout:'خروج', flt_lbl:'🔍 فیلترهای پویا:', z_all:'جبهه: همه', s_all:'شیفت: همه', s_day:'روز', s_eve:'عصر', s_night:'شب' },
+            en: { cat_home:'HOME & ARCHITECTURE', cat_ctrl:'CONTROL & CCM', cat_act:'ACT, FINDINGS & BBS', cat_sec:'AI & SECURITY', nav_home:'🏠 Home (Module Hub)', nav_dash:'📊 KPI & BI Dashboard', nav_3d:'🧊 3D 15-Bench Pit', nav_spatial:'🗺️ Spatial Risk Map', nav_bpmn:'🔁 BPMN 2.0 Workflows', nav_ccm:'🛡️ Critical Controls (CCM)', nav_ptw:'📋 Permit to Work (PTW)', nav_bowtie:'🎀 Bow-Tie / MUE', nav_chk:'✅ Equipment Checklists', nav_insp:'🗂️ Inspection Reports', nav_mine:'🏔️ Roads, Signs & Alerts', nav_anom:'⚠️ Anomalies & Findings', nav_capa:'⏱️ CAPA Tracker', nav_comm:'🤝 Safety Committee', nav_inc:'🚨 Incidents (ISO 45001)', nav_bbs:'👷 Behavior Safety (BBS)', nav_trn:'🎓 Training & Cards', nav_hl:'🩺 Occupational Health', nav_emg:'🚒 Emergency & Golden Time', nav_esg:'🌱 Environment & ESG', nav_ai:'🧠 Deep AI Analytics', nav_aud:'🛡️ Audit Log', nav_set:'⚙️ Settings & Access Control', btn_sync:'Cloud Sync', btn_print:'Print', btn_csv:'CSV', btn_logout:'Logout', flt_lbl:'🔍 Dynamic Filters:', z_all:'Zone: All', s_all:'Shift: All', s_day:'Day', s_eve:'Evening', s_night:'Night' }
         };
 
         const LIGHT_VEHICLE_QS = [
@@ -1025,7 +1031,87 @@
         if(!Array.isArray(db.committee)) db.committee = [];
         if(!Array.isArray(db.wallContacts)) db.wallContacts = defaultDB.wallContacts;
         if(!Array.isArray(db.users) || !db.users.length) db.users = defaultDB.users;
-        function saveDB() { try { localStorage.setItem('hse_oc_full_rbac_v4', JSON.stringify(db)); } catch {} renderAll(); }
+
+        // CLOUD SYNC ENGINE (SUPABASE hse_records + OFFLINE QUEUE)
+        let _pushingCloud = false;
+        async function pushPendingToCloud() {
+            if (!hseDb || !currentUser || !navigator.onLine || _pushingCloud) return;
+            _pushingCloud = true;
+            let changed = false;
+            try {
+                for (const mod of CLOUD_MODULES) {
+                    if (!Array.isArray(db[mod])) continue;
+                    for (const item of db[mod]) {
+                        if (!item._cloudId) {
+                            const { data, error } = await hseDb
+                                .from('hse_records')
+                                .insert([{ module: mod, payload: item, created_by: currentUser.email }])
+                                .select('id')
+                                .single();
+                            if (!error && data?.id) {
+                                item._cloudId = data.id;
+                                changed = true;
+                            }
+                        } else if (item._dirty) {
+                            const copy = { ...item };
+                            delete copy._dirty;
+                            const { error } = await hseDb
+                                .from('hse_records')
+                                .update({ payload: copy })
+                                .eq('id', item._cloudId);
+                            if (!error) {
+                                delete item._dirty;
+                                changed = true;
+                            }
+                        }
+                    }
+                }
+                if (changed) localStorage.setItem('hse_oc_full_rbac_v4', JSON.stringify(db));
+            } catch {}
+            _pushingCloud = false;
+        }
+
+        function saveDB() {
+            try { localStorage.setItem('hse_oc_full_rbac_v4', JSON.stringify(db)); } catch {}
+            renderAll();
+            pushPendingToCloud();
+        }
+
+        async function syncAllFromCloud() {
+            if (!hseDb || !currentUser) return;
+            try {
+                await pushPendingToCloud();
+                const { data: rows, error } = await hseDb
+                    .from('hse_records')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (!error && Array.isArray(rows)) {
+                    const grouped = {};
+                    CLOUD_MODULES.forEach(m => grouped[m] = []);
+                    rows.forEach(r => {
+                        if (grouped[r.module]) {
+                            grouped[r.module].push({ ...r.payload, _cloudId: r.id });
+                        }
+                    });
+                    CLOUD_MODULES.forEach(m => {
+                        if (grouped[m].length) db[m] = grouped[m];
+                    });
+                }
+
+                const r = await hseDb.from('audit_logs').select('*').order('created_at', { ascending: false }).limit(40);
+                if (r.data) db.auditLogs = r.data.map(a => ({ time: a.created_at, user_email: a.user_email, module: a.module, action: a.action, details: a.details }));
+
+                localStorage.setItem('hse_oc_full_rbac_v4', JSON.stringify(db));
+                renderAll();
+                toast('☁️ همگام‌سازی کامل با دیتابیس ابری انجام شد');
+            } catch {
+                toast('⚠️ خطا در همگام‌سازی ابری (اتصال اینترنت را بررسی کنید)', true);
+            }
+        }
+
+        window.addEventListener('online', () => { pushPendingToCloud(); toast('🌐 اینترنت متصل شد؛ داده‌های آفلاین در حال همگام‌سازی هستند.'); });
+
         async function logAudit(mod, act, det) { const e={ time:new Date().toISOString(), user_email:currentUser?.email||'local', module:mod, action:act, details:det }; db.auditLogs.unshift(e); saveDB(); if(hseDb&&currentUser) try { await hseDb.from('audit_logs').insert([{ user_email:e.user_email, module:mod, action:act, details:det }]); } catch {} }
 
         // ANALYTICAL SNAPSHOT BUILDER
@@ -1055,7 +1141,7 @@
         document.addEventListener('keydown', e => { if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();toggleCmdPalette(!document.getElementById('cmd-palette').classList.contains('open'));} if(e.key==='Escape') toggleCmdPalette(false); });
         setInterval(() => {
             const el=document.getElementById('tk-clock'); if(el) el.textContent=new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date());
-            const net=document.getElementById('tk-net'); if(net){net.textContent=navigator.onLine?'آنلاین':'آفلاین';net.style.color=navigator.onLine?'var(--iso-safe)':'var(--iso-warn)';}
+            const net=document.getElementById('tk-net'); if(net){net.textContent=navigator.onLine?'آنلاین (Cloud)':'آفلاین (محلی)';net.style.color=navigator.onLine?'var(--iso-safe)':'var(--iso-warn)';}
         }, 1000);
 
         // RBAC
@@ -1089,13 +1175,20 @@
 
         // AUTH
         async function handleSecureLogin(e) { e.preventDefault(); const err=document.getElementById('login-err'); err.style.display='none'; if(!hseDb){err.textContent='اتصال Supabase در دسترس نیست.';err.style.display='block';return;} const {data,error}=await hseDb.auth.signInWithPassword({email:document.getElementById('login-email').value.trim(),password:document.getElementById('login-pass').value}); if(error){err.textContent='خطای ورود: '+error.message;err.style.display='block';return;} await applySession(data.session); logAudit('AUTH','LOGIN','ورود امن'); syncAllFromCloud(); }
-        async function applySession(s) { if(!s?.user) return; currentUser=s.user; currentRole='hse_officer'; const lr=db.users.find(u=>u.email.toLowerCase()===currentUser.email.toLowerCase()); if(lr?.role)currentRole=lr.role; try{const {data}=await hseDb.from('profiles').select('role').eq('id',currentUser.id).single();if(data?.role)currentRole=data.role;}catch{} document.getElementById('login-screen').style.display='none'; document.getElementById('auth-user-pill').textContent='🔒 '+currentUser.email; document.getElementById('auth-role-pill').textContent='role: '+currentRole; renderAll(); init3DMine(); }
+        async function applySession(s) { if(!s?.user) return; currentUser=s.user; currentRole='hse_officer'; const lr=db.users.find(u=>u.email.toLowerCase()===currentUser.email.toLowerCase()); if(lr?.role)currentRole=lr.role; try{const {data}=await hseDb.from('profiles').select('role').eq('id',currentUser.id).single();if(data?.role)currentRole=data.role;}catch{} document.getElementById('login-screen').style.display='none'; document.getElementById('auth-user-pill').textContent='🔒 '+currentUser.email; document.getElementById('auth-role-pill').textContent='role: '+currentRole; renderAll(); init3DMine(); syncAllFromCloud(); }
         async function handleLogout(){if(hseDb)await hseDb.auth.signOut();currentUser=null;document.getElementById('login-screen').style.display='flex';}
-        async function syncAllFromCloud(){if(!hseDb||!currentUser)return;try{const r=await hseDb.from('audit_logs').select('*').order('created_at',{ascending:false}).limit(40);if(r.data)db.auditLogs=r.data.map(a=>({time:a.created_at,user_email:a.user_email,module:a.module,action:a.action,details:a.details}));saveDB();toast('همگام‌سازی انجام شد');}catch{}}
 
         function switchTab(id, el) { if(!canAccessModule(id)){toast('⛔ دسترسی ندارید.',true);return;} document.querySelectorAll('.module').forEach(m=>m.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active')); const navEl=el||document.querySelector(`.nav-item[data-mod="${id}"]`); if(navEl){navEl.classList.add('active');document.getElementById('header-title').textContent=navEl.innerText.trim();} toggleMobileMenu(false); if(id==='pit-3d') setTimeout(draw3DMine,50); }
         function toggleDualTheme() { db.settings.theme=db.settings.theme==='deep-control'?'light-command':'deep-control'; document.documentElement.setAttribute('data-theme',db.settings.theme); document.getElementById('theme-toggle-btn').textContent=db.settings.theme==='deep-control'?'☀️ تم روشن':'🌙 تم تیره'; saveDB(); }
-        function delRow(k, i) { if(currentRole!=='admin'){toast('فقط admin اجازه حذف دارد',true);return;} db[k].splice(i,1); logAudit(k.toUpperCase(),'DELETE','حذف رکورد'); }
+        async function delRow(k, i) {
+            if(currentRole!=='admin'){toast('فقط admin اجازه حذف دارد',true);return;}
+            const item = db[k]?.[i];
+            if(item?._cloudId && hseDb && navigator.onLine) {
+                try { await hseDb.from('hse_records').delete().eq('id', item._cloudId); } catch {}
+            }
+            db[k].splice(i,1);
+            logAudit(k.toUpperCase(),'DELETE','حذف رکورد');
+        }
 
         // CRUD
         function addMapPin(e){if(e.target.classList.contains('risk-pin'))return;const r=e.currentTarget.getBoundingClientRect();db.mapPins.unshift({x:Math.round(((e.clientX-r.left)/r.width)*1000)/10,y:Math.round(((e.clientY-r.top)/r.height)*1000)/10,title:document.getElementById('pin-title').value.trim()||`نقطه #${db.mapPins.length+1}`,zone:document.getElementById('pin-zone').value,level:document.getElementById('pin-level').value,date:new Date().toISOString().split('T')[0]});document.getElementById('pin-title').value='';logAudit('MAP_PIN','CREATE','پین فضایی');}
@@ -1106,18 +1199,18 @@
         async function submitMineOp(e){e.preventDefault();const zone=document.getElementById('mo-zone').value,type=document.getElementById('mo-type').value,desc=document.getElementById('mo-desc').value,status=document.getElementById('mo-status').value;db.mineOps.unshift({zone,type,desc,status});logAudit('MINE_OPS','CREATE',`${zone} - ${type}`);if(type==='ریزش دیواره')await sendCriticalAutoAlert('هشدار بحرانی ریزش دیواره',zone,desc);e.target.reset();}
         async function submitAnomaly(e){e.preventDefault();const f=document.getElementById('anom-file').files[0];const u=f?await compressImage(f):'';const risk=document.getElementById('anom-risk').value,loc=document.getElementById('anom-loc').value,desc=document.getElementById('anom-desc').value;db.anomalies.unshift({date:document.getElementById('anom-date').value,loc,risk,owner:document.getElementById('anom-owner').value,resp:document.getElementById('anom-resp').value,hse:document.getElementById('anom-hse').value,desc,fileUrl:u});logAudit('ANOMALY','CREATE','ثبت آنومالی');if(risk==='بحرانی')await sendCriticalAutoAlert('ثبت آنومالی بحرانی',loc,desc);e.target.reset();}
         function submitCapa(e){e.preventDefault();db.capas.unshift({title:document.getElementById('capa-title').value,zone:document.getElementById('capa-zone').value,owner:document.getElementById('capa-owner').value,due:document.getElementById('capa-due').value,priority:document.getElementById('capa-priority').value,status:'باز'});logAudit('CAPA','CREATE','ثبت CAPA');e.target.reset();}
-        function closeCapa(i){db.capas[i].status='بسته شده';logAudit('CAPA','CLOSE','بستن CAPA');}
+        function closeCapa(i){db.capas[i].status='بسته شده';db.capas[i]._dirty=true;logAudit('CAPA','CLOSE','بستن CAPA');}
         function submitCommittee(e){e.preventDefault();db.committee.unshift({title:document.getElementById('cm-title').value,date:document.getElementById('cm-date').value,attendees:document.getElementById('cm-attendees').value,agenda:document.getElementById('cm-agenda').value,decisions:document.getElementById('cm-decisions').value,owner:document.getElementById('cm-owner').value,due:document.getElementById('cm-due').value,status:document.getElementById('cm-status').value});logAudit('COMMITTEE','CREATE','ثبت جلسه کمیته');e.target.reset();}
         async function submitInspection(e){e.preventDefault();const f=document.getElementById('ins-file').files[0];const u=f?await readFileAsDataUrl(f):'';db.inspections.unshift({period:document.getElementById('ins-period').value,date:document.getElementById('ins-date').value,zone:document.getElementById('ins-zone').value,by:document.getElementById('ins-by').value,summary:document.getElementById('ins-summary').value,fileUrl:u,fileName:f?f.name:''});logAudit('INSPECTION','CREATE','گزارش بازرسی');e.target.reset();}
         async function submitIncident(e){e.preventDefault();const type=document.getElementById('inc-type').value,zone=document.getElementById('inc-zone').value,desc=document.getElementById('inc-desc').value;db.incidents.unshift({date:document.getElementById('inc-date').value,type,zone,desc,imm:document.getElementById('inc-imm').value,rca:document.getElementById('inc-rca').value,capa:document.getElementById('inc-capa').value,eff:document.getElementById('inc-eff').value,part:document.getElementById('inc-part').value});logAudit('INCIDENT_ISO','CREATE','ثبت حادثه ISO 45001');if(!type.includes('Near-Miss'))await sendCriticalAutoAlert(`ثبت حادثه: ${type}`,zone,desc);e.target.reset();}
         function submitBBS(e){e.preventDefault();db.bbs.unshift({date:document.getElementById('bbs-date').value,type:document.getElementById('bbs-type').value,loc:document.getElementById('bbs-loc').value,desc:document.getElementById('bbs-desc').value});logAudit('BBS','CREATE','ثبت مشاهده');e.target.reset();}
         function exportBBSCSV(){const rows="\uFEFFتاریخ,نوع,محل,شرح\n"+db.bbs.map(b=>`"${b.date||''}","${b.type}","${b.loc}","${b.desc}"`).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows],{type:'text/csv;charset=utf-8;'}));a.download='BBS_Report.csv';a.click();}
         async function submitTraining(e){e.preventDefault();const f=document.getElementById('tr-file').files[0];const u=f?await compressImage(f):'';db.trainings.unshift({name:document.getElementById('tr-name').value,course:document.getElementById('tr-course').value,expiry:document.getElementById('tr-expiry').value,fileUrl:u});logAudit('TRAINING','CREATE','ثبت کارت');e.target.reset();}
-        function submitHealth(e){e.preventDefault();const rec={unit:document.getElementById('hl-unit').value,factor:document.getElementById('hl-factor').value,result:document.getElementById('hl-result').value,date:document.getElementById('hl-date').value,status:document.getElementById('hl-status').value};const i=Number(document.getElementById('hl-edit-idx').value);if(i>=0){db.health[i]=rec;document.getElementById('hl-edit-idx').value=-1;}else db.health.unshift(rec);logAudit('HEALTH','SAVE','طب کار');e.target.reset();}
+        function submitHealth(e){e.preventDefault();const i=Number(document.getElementById('hl-edit-idx').value);const rec={unit:document.getElementById('hl-unit').value,factor:document.getElementById('hl-factor').value,result:document.getElementById('hl-result').value,date:document.getElementById('hl-date').value,status:document.getElementById('hl-status').value};if(i>=0){rec._cloudId=db.health[i]._cloudId;rec._dirty=true;db.health[i]=rec;document.getElementById('hl-edit-idx').value=-1;}else db.health.unshift(rec);logAudit('HEALTH','SAVE','طب کار');e.target.reset();}
         function editHealth(i){const x=db.health[i];document.getElementById('hl-unit').value=x.unit;document.getElementById('hl-factor').value=x.factor;document.getElementById('hl-result').value=x.result;document.getElementById('hl-date').value=x.date;document.getElementById('hl-status').value=x.status;document.getElementById('hl-edit-idx').value=i;}
-        async function submitEmergency(e){e.preventDefault();const f=document.getElementById('em-file').files[0];const u=f?await compressImage(f):'';const i=Number(document.getElementById('em-edit-idx').value);const rec={title:document.getElementById('em-title').value,date:document.getElementById('em-date').value,time:Number(document.getElementById('em-time').value),golden:Number(document.getElementById('em-golden').value),team:document.getElementById('em-team').value,status:document.getElementById('em-status').value,fileUrl:u||(i>=0?db.emergency[i].fileUrl:'')};if(i>=0){db.emergency[i]=rec;document.getElementById('em-edit-idx').value=-1;}else db.emergency.unshift(rec);logAudit('EMERGENCY','SAVE','مانور');e.target.reset();}
+        async function submitEmergency(e){e.preventDefault();const f=document.getElementById('em-file').files[0];const u=f?await compressImage(f):'';const i=Number(document.getElementById('em-edit-idx').value);const rec={title:document.getElementById('em-title').value,date:document.getElementById('em-date').value,time:Number(document.getElementById('em-time').value),golden:Number(document.getElementById('em-golden').value),team:document.getElementById('em-team').value,status:document.getElementById('em-status').value,fileUrl:u||(i>=0?db.emergency[i].fileUrl:'')};if(i>=0){rec._cloudId=db.emergency[i]._cloudId;rec._dirty=true;db.emergency[i]=rec;document.getElementById('em-edit-idx').value=-1;}else db.emergency.unshift(rec);logAudit('EMERGENCY','SAVE','مانور');e.target.reset();}
         function editEmergency(i){const x=db.emergency[i];document.getElementById('em-title').value=x.title;document.getElementById('em-date').value=x.date;document.getElementById('em-time').value=x.time;document.getElementById('em-golden').value=x.golden||5;document.getElementById('em-team').value=x.team;document.getElementById('em-status').value=x.status;document.getElementById('em-edit-idx').value=i;}
-        async function submitESG(e){e.preventDefault();const f=document.getElementById('esg-file').files[0];const u=f?await readFileAsDataUrl(f):'';const i=Number(document.getElementById('esg-edit-idx').value);const rec={cat:document.getElementById('esg-cat').value,title:document.getElementById('esg-title').value,score:Number(document.getElementById('esg-score').value),date:document.getElementById('esg-date').value,status:document.getElementById('esg-status').value,fileUrl:u||(i>=0?db.esg[i].fileUrl:''),fileName:f?f.name:(i>=0?db.esg[i].fileName:'')};if(i>=0){db.esg[i]=rec;document.getElementById('esg-edit-idx').value=-1;}else db.esg.unshift(rec);logAudit('ESG','SAVE','ESG');e.target.reset();}
+        async function submitESG(e){e.preventDefault();const f=document.getElementById('esg-file').files[0];const u=f?await readFileAsDataUrl(f):'';const i=Number(document.getElementById('esg-edit-idx').value);const rec={cat:document.getElementById('esg-cat').value,title:document.getElementById('esg-title').value,score:Number(document.getElementById('esg-score').value),date:document.getElementById('esg-date').value,status:document.getElementById('esg-status').value,fileUrl:u||(i>=0?db.esg[i].fileUrl:''),fileName:f?f.name:(i>=0?db.esg[i].fileName:'')};if(i>=0){rec._cloudId=db.esg[i]._cloudId;rec._dirty=true;db.esg[i]=rec;document.getElementById('esg-edit-idx').value=-1;}else db.esg.unshift(rec);logAudit('ESG','SAVE','ESG');e.target.reset();}
         function editESG(i){const x=db.esg[i];document.getElementById('esg-cat').value=x.cat;document.getElementById('esg-title').value=x.title;document.getElementById('esg-score').value=x.score;document.getElementById('esg-date').value=x.date;document.getElementById('esg-status').value=x.status;document.getElementById('esg-edit-idx').value=i;}
         function saveSettings(e){e.preventDefault();db.settings.orgName=document.getElementById('set-org-name').value;db.settings.subName=document.getElementById('set-sub-name').value;db.settings.ntfyTopic=document.getElementById('set-ntfy-topic').value.trim();db.settings.smsUrl=document.getElementById('set-sms-url').value.trim();db.settings.edgeUrl=document.getElementById('set-edge-url').value.trim()||DEFAULT_EDGE_URL;saveDB();toast('تنظیمات با موفقیت ذخیره شد');}
 
