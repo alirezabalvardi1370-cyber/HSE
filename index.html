@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HSE-OC | مرکز کنترل عملیات، مهارت‌محوری و حاکمیت داده معدن</title>
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#0c1a38">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="HSE-OC">
+    <link rel="apple-touch-icon" href="./icon.svg">
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -240,7 +246,7 @@
             </div>
             <div class="login-box">
                 <div class="login-logo-box" id="login-logo">OC</div>
-                <div style="font-size:10px;color:#eab308;margin-bottom:6px;font-weight:700;letter-spacing:1px;">HSE-OC • SKILL MATRIX • DATA GOVERNANCE • CLOUD SYNC</div>
+                <div style="font-size:10px;color:#eab308;margin-bottom:6px;font-weight:700;letter-spacing:1px;">HSE-OC • PWA APP • SKILL MATRIX • DATA GOVERNANCE</div>
                 <h2 id="login-org-title">مرکز کنترل عملیات HSE معدن</h2>
                 <p id="login-sub-title" style="font-size:11.5px;color:#8b9db8;margin:6px 0 18px;">شرکت معدنی و صنعتی گهر پویش گام (معدن شماره ۲)</p>
                 <form onsubmit="handleSecureLogin(event)">
@@ -308,6 +314,7 @@
                 <span class="pill" id="auth-role-pill">role: -</span>
             </div>
             <div class="toolbar-actions no-print">
+                <button class="btn btn-xs btn-safe" id="pwa-install-btn" style="display:none;" onclick="installPWA()">📲 نصب اپلیکیشن</button>
                 <button class="btn btn-xs btn-cyan" onclick="toggleCmdPalette(true)" title="Ctrl+K">🔍 Ctrl+K</button>
                 <button class="btn btn-xs btn-danger" id="crisis-btn" onclick="toggleCrisisMode()">🚨 حالت بحران</button>
                 <button class="btn btn-xs btn-cyan" id="lang-toggle-btn" onclick="toggleLang()">🌐 EN / فارسی</button>
@@ -334,9 +341,9 @@
                 <div class="panel">
                     <div class="panel-hdr">
                         <span class="panel-title">🏠 داشبورد جامع عملکرد HSE-OC</span>
-                        <span class="badge badge-info">23 Modules • Skill Matrix • Data Governance • Cloud Sync</span>
+                        <span class="badge badge-info">PWA App • 23 Modules • Skill Matrix • Data Governance</span>
                     </div>
-                    <p style="color:var(--text-secondary);margin-bottom:14px;line-height:1.8;">سیستم یکپارچه کنترل عملیات معدن با معماری <strong>مهارت‌محور (Skill-Gated)</strong> و <strong>حاکمیت داده (RLS + قفل تاییدیه)</strong>. برای دسترسی سریع روی هر ماژول کلیک کنید یا <strong>Ctrl + K</strong> بزنید.</p>
+                    <p style="color:var(--text-secondary);margin-bottom:14px;line-height:1.8;">سیستم یکپارچه کنترل عملیات معدن با معماری <strong>مهارت‌محور (Skill-Gated)</strong>، <strong>حاکمیت داده (RLS + قفل تاییدیه)</strong> و قابلیت نصب به عنوان <strong>اپلیکیشن مستقل (PWA)</strong>. برای دسترسی سریع روی هر ماژول کلیک کنید یا <strong>Ctrl + K</strong> بزنید.</p>
                     <div class="hub-grid">
                         <div class="hub-tile" data-mod="dashboard" onclick="switchTab('dashboard')">📊 داشبورد KPI و BI<small>بلوغ HSE / مهارت‌ها / رادار</small></div>
                         <div class="hub-tile" data-mod="training" onclick="switchTab('training')">🎓 ماتریس مهارت (Skill)<small>کنترل خودکار صلاحیت در عملیات</small></div>
@@ -1488,6 +1495,29 @@ ${JSON.stringify(dataPayload, null, 2)}
         renderChecklistQuestions(); renderAll(); init3DMine();
         ['anom-date','chk-date','capa-due','inc-date','bbs-date','hl-date','em-date','esg-date','ins-date','cm-date','cm-due'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=new Date().toISOString().split('T')[0];});
         if(hseDb) hseDb.auth.getSession().then(({data})=>{if(data?.session)applySession(data.session);});
+
+        // PWA REGISTRATION & INSTALL BUTTON
+        let deferredPrompt = null;
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+        window.addEventListener('beforeinstallprompt', e => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const btn = document.getElementById('pwa-install-btn');
+            if (btn) btn.style.display = 'inline-flex';
+        });
+        async function installPWA() {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') toast('✅ اپلیکیشن HSE-OC در حال نصب روی دستگاه شماست.');
+            deferredPrompt = null;
+            const btn = document.getElementById('pwa-install-btn');
+            if (btn) btn.style.display = 'none';
+        }
     </script>
 </body>
 </html>
