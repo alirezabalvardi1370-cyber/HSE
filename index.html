@@ -277,9 +277,9 @@
             <div class="nav-cat">صفحه اصلی و فرماندهی</div>
             <li class="nav-item active" data-mod="home-hub" onclick="switchTab('home-hub', this)"><span class="nav-item-label">🏠 صفحه اصلی (هاب ماژول‌ها)</span></li>
             <li class="nav-item" data-mod="dashboard" onclick="switchTab('dashboard', this)"><span class="nav-item-label">📊 داشبورد KPI و BI</span></li>
-            <li class="nav-item" data-mod="telemetry" onclick="switchTab('telemetry', this)"><span class="nav-item-label">📡 تله‌متری ناوگان و سنسورها</span><span class="nav-badge warn">جدید</span></li>
-            <li class="nav-item" data-mod="playbook" onclick="switchTab('playbook', this)"><span class="nav-item-label">🛡️ موتور اضطراری معدن (Playbook)</span><span class="nav-badge">جدید</span></li>
-            <li class="nav-item" data-mod="risk-3d" onclick="switchTab('risk-3d', this)"><span class="nav-item-label">🎲 ماتریس سه‌بعدی ریسک (L×I×V)</span><span class="nav-badge warn">جدید</span></li>
+            <li class="nav-item" data-mod="telemetry" onclick="switchTab('telemetry', this)"><span class="nav-item-label">📡 تله‌متری ناوگان و سنسورها</span></li>
+            <li class="nav-item" data-mod="playbook" onclick="switchTab('playbook', this)"><span class="nav-item-label">🛡️ موتور اضطراری معدن (Playbook)</span></li>
+            <li class="nav-item" data-mod="risk-3d" onclick="switchTab('risk-3d', this)"><span class="nav-item-label">🎲 ماتریس سه‌بعدی ریسک (L×I×V)</span></li>
             <li class="nav-item" data-mod="pit-3d" onclick="switchTab('pit-3d', this)"><span class="nav-item-label">🧊 نقشه سه‌بعدی ۱۵ پله‌ای</span></li>
             <li class="nav-item" data-mod="risk-map" onclick="switchTab('risk-map', this)"><span class="nav-item-label">🗺️ نقشه فضایی جبهه کارها</span></li>
             <li class="nav-item" data-mod="bpmn-flows" onclick="switchTab('bpmn-flows', this)"><span class="nav-item-label">🔁 فرایندهای BPMN 2.0</span></li>
@@ -364,7 +364,10 @@
                         <div class="hub-tile" data-mod="anomalies" onclick="switchTab('anomalies')">⚠️ یافته‌ها (Findings)<small>قفل تاییدیه رئیس HSE</small></div>
                         <div class="hub-tile" data-mod="settings" onclick="switchTab('settings')">⚙️ تنظیمات و دسترسی کاربران<small>محدودیت ماژول‌به‌ماژول (RBAC)</small></div>
                     </div>
-                    <button class="btn btn-warn" onclick="switchTab('ai-assistant')">🧠 ورود به مهارت‌های هوش مصنوعی و تحلیل ریسک</button>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button class="btn btn-warn" onclick="switchTab('ai-assistant')">🧠 ورود به مهارت‌های هوش مصنوعی و تحلیل ریسک</button>
+                        <button class="btn btn-safe" onclick="switchTab('ai-assistant'); callGeminiSecure('ceo');">📑 گزارش تحلیلی مدیرعامل</button>
+                    </div>
                 </div>
             </section>
 
@@ -880,7 +883,7 @@
                 <div class="panel"><div class="table-responsive"><table><thead><tr><th>تاریخ</th><th>حوزه</th><th>عنوان</th><th>امتیاز</th><th>وضعیت</th><th class="no-print">عملیات</th></tr></thead><tbody id="esg-table-body"></tbody></table></div></div>
             </section>
 
-            <!-- AI SKILLS -->
+            <!-- AI SKILLS (WITH CEO REPORT BUTTON) -->
             <section id="ai-assistant" class="module">
                 <div class="panel">
                     <div class="panel-hdr"><span class="panel-title">🧠 مهارت‌های تخصصی هوش مصنوعی (AI Skills)</span></div>
@@ -889,6 +892,7 @@
                         <button class="btn btn-warn" onclick="callGeminiSecure('predict')">🔮 پیش‌بینی حوادث ۷۲ ساعته</button>
                         <button class="btn btn-cyan" onclick="callGeminiSecure('prevent')">🛡️ تحلیل CCM و مهارت‌ها</button>
                         <button class="btn btn-purple" onclick="callGeminiSecure('governance')">🔒 ممیزی حاکمیت داده</button>
+                        <button class="btn btn-safe" onclick="callGeminiSecure('ceo')">📑 گزارش تحلیلی مدیرعامل</button>
                     </div>
                     <div id="ai-output-box" class="ai-console">آماده اجرای مهارت‌های تحلیلی روی ۲۶ ماژول معدن...</div>
                     <div id="ai-solution-box" class="ai-solution-box">راه حل‌های اولویت‌بندی‌شده اینجا نمایش داده می‌شود.</div>
@@ -1373,9 +1377,37 @@
         function addChecklist(e) { e.preventDefault(); db.checklists.unshift(stampGov({date:document.getElementById('chk-date').value,cat:document.getElementById('chk-category').value,area:document.getElementById('chk-area').value,op:document.getElementById('chk-operator').value,insp:document.getElementById('chk-inspector').value,app:document.getElementById('chk-approver').value,score:calcChk()})); logAudit('CHECKLIST','CREATE','چک‌لیست'); e.target.reset(); renderChecklistQuestions(); }
 
         function callGeminiSecure(mode) {
-            const pb = getActivePb(), q = document.getElementById('ai-custom-issue').value.trim();
-            document.getElementById('ai-output-box').textContent = `📡 تحلیل هوشمند (${mode}) | موضوع: ${q || pb.title}\n• پروتکل فعال: ${pb.code} | امتیاز ریسک فعلی: ${calcRiskScore(pb.inherent)}\n• کل آنومالی‌ها: ${db.anomalies.length} | CAPA باز: ${db.capas.filter(c=>c.status!=='بسته شده').length} | کاربران ثبت‌شده: ${db.users.length}`;
-            document.getElementById('ai-solution-box').textContent = `🔴 [فوری] تکمیل گام‌های باقی‌مانده پروتکل «${pb.title}» و پایش تله‌متری CAS/SSR.\n🟠 [کوتاه‌مدت] بستن CAPAهای معوق و کنترل ماتریس مهارت پیمانکاران.`;
+            const pb = getActivePb();
+            const q = document.getElementById('ai-custom-issue').value.trim();
+            const openCapas = db.capas.filter(c => c.status !== 'بسته شده').length;
+            const expSk = db.trainings.filter(t => getSkillStatus(t.expiry).code === 'expired').length;
+            const ccmAvg = db.ccm.length ? Math.round(db.ccm.reduce((a,b)=>a+b.pct,0)/db.ccm.length) : 100;
+            const locked = ['ptw','anomalies','capas','incidents'].reduce((a,m)=>a+(db[m]||[]).filter(x=>x.is_locked).length,0);
+            const curScore = calcRiskScore({ l:lerp(pb.inherent.l,pb.residual.l,getPbRatio(pb)), i:lerp(pb.inherent.i,pb.residual.i,getPbRatio(pb)), v:lerp(pb.inherent.v,pb.residual.v,getPbRatio(pb)) });
+
+            if (mode === 'ceo') {
+                document.getElementById('ai-output-box').textContent =
+                    `📑 گزارش تحلیلی اجرایی مدیرعامل — ${db.settings.subName || 'معدن'}\n` +
+                    `• وضعیت کلان عملیات: سلامت کنترل‌های بحرانی (CCM) معادل ${toFa(ccmAvg)}٪ و شاخص ریسک پروتکل فعال (${pb.code}) برابر ${toFa(curScore)} است.\n` +
+                    `• تله‌متری و پایداری: رادار SSR پله شرقی روی 2.4 mm/h و سامانه ضدبرخورد ناوگان (CAS) با ۱ هشدار فعال در رمپ ۴.\n` +
+                    `• حاکمیت داده و انطباق: ${toFa(locked)} رکورد کلیدی قفل و تایید شده، ${toFa(openCapas)} اقدام اصلاحی CAPA باز و ${toFa(expSk)} کارت صلاحیت منقضی وجود دارد.`;
+                document.getElementById('ai-solution-box').textContent =
+                    `📌 اولویت‌های تصمیم‌گیری مدیریت ارشد:\n` +
+                    `۱. [فوری] تخصیص منابع جهت تکمیل گام‌های باقی‌مانده پروتکل «${pb.title}» و تثبیت دیواره پله شرقی.\n` +
+                    `۲. [پیمانکاران] الزام تمدید کارت‌های صلاحیت منقضی و کنترل سیستمی پرمیت کار در کارگاه‌های پیمانکاری.\n` +
+                    `۳. [بهره‌وری و ایمنی] پیگیری بسته‌شدن ${toFa(openCapas)} CAPA باز در کمیته حفاظت فنی هفته آینده.`;
+                logAudit('AI_SKILL', 'CEO_REPORT', 'تولید گزارش تحلیلی مدیرعامل');
+                return;
+            }
+
+            document.getElementById('ai-output-box').textContent =
+                `📡 تحلیل هوشمند (${mode === 'predict' ? 'پیش‌بینی ۷۲ ساعته' : mode === 'prevent' ? 'تحلیل CCM و مهارت‌ها' : 'ممیزی حاکمیت داده'}) | موضوع: ${q || pb.title}\n` +
+                `• پروتکل فعال: ${pb.code} | امتیاز ریسک فعلی: ${toFa(curScore)}\n` +
+                `• کل آنومالی‌ها: ${toFa(db.anomalies.length)} | CAPA باز: ${toFa(openCapas)} | کاربران ثبت‌شده: ${toFa(db.users.length)}`;
+            document.getElementById('ai-solution-box').textContent =
+                `🔴 [فوری] تکمیل گام‌های باقی‌مانده پروتکل «${pb.title}» و پایش تله‌متری CAS/SSR.\n` +
+                `🟠 [کوتاه‌مدت] بستن CAPAهای معوق و کنترل ماتریس مهارت پیمانکاران.`;
+            logAudit('AI_SKILL', mode.toUpperCase(), 'اجرای مهارت تحلیلی AI');
         }
 
         // 3D 15-BENCH MINE
