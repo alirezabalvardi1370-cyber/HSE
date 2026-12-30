@@ -33,7 +33,7 @@
             --iso-safe: #059669; --iso-info: #0284c7; --iso-warn: #d97706; --iso-danger: #dc2626; --iso-purple: #7c3aed;
             --shadow: 0 2px 12px rgba(15,23,42,0.07);
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', Tahoma, sans-serif; }
         body { background: var(--bg-void); color: var(--text-primary); display: flex; min-height: 100vh; font-size: 12.5px; overflow-x: hidden; transition: background 0.25s, color 0.2s; }
         [data-theme="deep-control"] body {
             background-image:
@@ -465,7 +465,7 @@
                     <div class="kpi-card safe"><div class="kpi-lbl"><span>شاخص بلوغ HSE</span><span>Maturity</span></div><div class="kpi-val" id="kpi-maturity" style="color:var(--iso-safe);">88%</div><div class="kpi-sub">ترکیب CCM، CAPA و مهارت</div></div>
                     <div class="kpi-card"><div class="kpi-lbl"><span>انطباق ماتریس مهارت</span><span>Skill Matrix</span></div><div class="kpi-val" id="kpi-skill" style="color:var(--iso-info);">100%</div><div class="kpi-sub" id="kpi-skill-sub">0 کارت منقضی</div></div>
                     <div class="kpi-card warn"><div class="kpi-lbl"><span>نرخ بسته‌شدن CAPA</span><span>Closure</span></div><div class="kpi-val" id="kpi-closure" style="color:var(--iso-warn);">0%</div><div class="kpi-sub" id="kpi-capa-sub"></div></div>
-                    <div class="kpi-card danger"><div class="kpi-lbl"><span>ریسک‌های غیرقابل‌پذیرش</span><span>Smart 3D</span></div><div class="kpi-val" id="kpi-unacc-cnt" style="color:var(--iso-danger);">0</div><div class="kpi-sub" id="kpi-ccm-sub">سلامت CCM: <span id="kpi-ccm-score">88%</span></div></div>
+                    <div class="kpi-card danger"><div class="kpi-lbl"><span>ریسک‌های غیرقابل‌پذیرش</span><span>Smart 3D</span></div><div class="kpi-val" id="kpi-unacc-cnt" style="color:var(--iso-danger);">0</div><div class="kpi-sub">سلامت CCM: <span id="kpi-ccm-score">88%</span></div></div>
                 </div>
                 <div class="grid-3">
                     <div class="panel" style="margin-bottom:0;"><div class="panel-hdr"><span class="panel-title">📡 رادار شیب (mm/h)</span></div><canvas id="slopeChart" height="170"></canvas></div>
@@ -819,7 +819,9 @@
         const SUPABASE_URL = 'https://kymqhixelmknhpzffkdh.supabase.co';
         const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt5bXFoaXhlbG1rbmhwemZma2RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0OTcwODIsImV4cCI6MjExMzA3MzA4Mn0.rMoFgYQcXKHaj-zOjlRu-kH7T28YJqQxkumt5xBakFA';
         const DEFAULT_EDGE_URL = 'https://kymqhixelmknhpzffkdh.supabase.co/functions/v1/gemini-proxy';
-        const hseDb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+        let hseDb = null;
+        try { if (window.supabase && typeof window.supabase.createClient === 'function') hseDb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) {}
+
         const CLOUD_MODULES = ['mapPins','ccm','ptw','bowtie','checklists','inspections','committee','mineOps','anomalies','capas','incidents','bbs','trainings','health','emergency','esg','handovers','smart3d'];
 
         const RAW_JOBS = [
@@ -895,7 +897,7 @@
         };
 
         let db;
-        try { db = JSON.parse(localStorage.getItem('hse_oc_full_rbac_v9')) || defaultDB; } catch { db = defaultDB; }
+        try { db = JSON.parse(localStorage.getItem('hse_oc_full_rbac_v10')) || defaultDB; } catch { db = defaultDB; }
         if (!Array.isArray(db.users) || !db.users.length) db.users = defaultDB.users;
         if (!Array.isArray(db.playbooks) || !db.playbooks.length) db.playbooks = defaultPlaybooks;
         if (!Array.isArray(db.smart3d)) db.smart3d = [];
@@ -905,32 +907,75 @@
         let s3dState = { inhScore:22, resScore:14, tol:10, eff:'unverified', acceptable:false, is:5, ip:4, rs:4, rp:2 };
         let selectedBench = 1, pAngle = 0.65, pTilt = 0.58, pZoom = 1.0, pSpin = true;
         let rYaw = -0.58, rPitch = 0.45, rDrag = false, rLastX = 0, rLastY = 0;
-        let cR, cS, cL;
+        let cR = null, cS = null, cL = null, pitTimerStarted = false;
         const sigState = {};
 
         const escapeHtml = s => String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
         const toFa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
         const evalRisk5x5 = (s,p) => { const score=(RISK_MATRIX_5X5[s]&&RISK_MATRIX_5X5[s][p])||1; if(score>=17)return{score,level:'HI RISK',bg:'#dc2626',fg:'#fff',knot:'hi'}; if(score>=7)return{score,level:'MID RISK',bg:'#facc15',fg:'#0f172a',knot:''}; return{score,level:'LOW RISK',bg:'#84cc16',fg:'#0f172a',knot:'low'}; };
-        function toast(m, err=false){const t=document.getElementById('toast');t.style.borderColor=err?'#ef4444':'#10b981';t.textContent=m;t.style.display='block';clearTimeout(window._t);window._t=setTimeout(()=>t.style.display='none',3500);}
+        function toast(m, err=false){const t=document.getElementById('toast');if(!t)return;t.style.borderColor=err?'#ef4444':'#10b981';t.textContent=m;t.style.display='block';clearTimeout(window._t);window._t=setTimeout(()=>t.style.display='none',3500);}
         function toShamsi(iso){if(!iso)return'-';try{return new Intl.DateTimeFormat('fa-IR',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(iso));}catch{return iso;}}
         function readFileDataURL(file){return new Promise(res=>{if(!file)return res(null);const r=new FileReader();r.onload=e=>res({name:file.name,url:e.target.result});r.readAsDataURL(file);});}
 
-        // INIT STATIC UI
         document.querySelectorAll('.zone-select').forEach(sel => sel.innerHTML = ZONES_HTML);
         document.getElementById('usr-perm-grid').innerHTML = ALL_MODULES.map(m => `<label class="perm-item"><input type="checkbox" class="usr-perm-chk" value="${m.id}" checked> ${m.label}</label>`).join('');
 
         // STORAGE & CLOUD
-        function saveDB(){try{localStorage.setItem('hse_oc_full_rbac_v9',JSON.stringify(db));}catch{}renderAll();pushPendingToCloud();}
+        function saveDB(){try{localStorage.setItem('hse_oc_full_rbac_v10',JSON.stringify(db));}catch{}renderAll();pushPendingToCloud();}
         function logAudit(m,a,d){db.auditLogs.unshift({time:new Date().toISOString(),user_email:currentUser?.email||'local',module:m,action:a,details:d});saveDB();}
         let _pushing = false;
         async function pushPendingToCloud(){if(!hseDb||!currentUser||currentUser.email==='offline@hse-oc.mine'||!navigator.onLine||_pushing)return;_pushing=true;try{for(const mod of CLOUD_MODULES){if(!Array.isArray(db[mod]))continue;for(const item of db[mod]){if(!item._cloudId){const{data}=await hseDb.from('hse_records').insert([{module:mod,payload:item,created_by:currentUser.email,is_locked:!!item.is_locked}]).select('id').single();if(data?.id)item._cloudId=data.id;}}}}catch{}_pushing=false;}
-        async function syncAllFromCloud(){if(!hseDb||!currentUser||currentUser.email==='offline@hse-oc.mine'){toast('📴 حالت آفلاین فعال است.');return;}try{await pushPendingToCloud();const{data:rows,error}=await hseDb.from('hse_records').select('*').order('created_at',{ascending:false});if(error)throw error;if(Array.isArray(rows)){const g={};CLOUD_MODULES.forEach(m=>g[m]=[]);rows.forEach(r=>{if(g[r.module])g[r.module].push({...r.payload,_cloudId:r.id,is_locked:r.is_locked??false});});CLOUD_MODULES.forEach(m=>{if(g[m].length)db[m]=g[m];});}saveDB();toast('☁️ همگام‌سازی ابری انجام شد');}catch{toast('⚠️ خطا در همگام‌سازی ابری',true);}}
+        async function syncAllFromCloud(){if(!hseDb||!currentUser||currentUser.email==='offline@hse-oc.mine'){toast('📴 حالت آفلاین فعال است.');return;}try{await pushPendingToCloud();const{data:rows,error}=await hseDb.from('hse_records').select('*').order('created_at',{ascending:false});if(error)throw error;if(Array.isArray(rows)){const g={};CLOUD_MODULES.forEach(m=>g[m]=[]);rows.forEach(r=>{if(g[r.module])g[r.module].push({...r.payload,_cloudId:r.id,is_locked:r.is_locked??false});});CLOUD_MODULES.forEach(m=>{if(g[m].length)db[m]=g[m];});}saveDB();toast('☁️ همگام‌سازی ابری انجام شد');}catch{toast('⚠️ خطا در همگام‌سازی ابری (اتصال اینترنت شرکت یا VPN را بررسی کنید)',true);}}
 
-        // AUTH & RBAC
-        async function handleSecureLogin(e){e.preventDefault();const err=document.getElementById('login-err');err.style.display='none';if(!hseDb){enterOfflineMode();return;}const{data,error}=await hseDb.auth.signInWithPassword({email:document.getElementById('login-email').value.trim(),password:document.getElementById('login-pass').value});if(error){err.textContent='خطای ورود: '+error.message;err.style.display='block';return;}applySession(data.session);}
-        function enterOfflineMode(){currentUser={email:'offline@hse-oc.mine'};currentRole='admin';document.getElementById('login-screen').style.display='none';document.getElementById('auth-user-pill').textContent='📴 حالت آفلاین';document.getElementById('auth-role-pill').textContent='role: admin';renderAll();init3DMine();}
-        function applySession(s){if(!s?.user)return;currentUser=s.user;const f=db.users.find(u=>u.email.toLowerCase()===currentUser.email.toLowerCase());currentRole=currentUser.email.toLowerCase()==='alireza.balvardi1370@gmail.com'?'admin':(f?.role||'hse_officer');document.getElementById('login-screen').style.display='none';document.getElementById('auth-user-pill').textContent='🔒 '+currentUser.email;document.getElementById('auth-role-pill').textContent='role: '+currentRole;renderAll();init3DMine();syncAllFromCloud();}
-        async function handleLogout(){if(hseDb)await hseDb.auth.signOut().catch(()=>{});currentUser=null;document.getElementById('login-screen').style.display='flex';}
+        // SAFE AUTH & RBAC
+        async function handleSecureLogin(e){
+            e.preventDefault();
+            const err = document.getElementById('login-err');
+            err.style.display = 'none';
+            if (!hseDb) {
+                err.textContent = 'اتصال به سرور ابری برقرار نیست. لطفاً از دکمه‌ی «ورود در حالت آفلاین» استفاده کنید.';
+                err.style.display = 'block';
+                return;
+            }
+            try {
+                const { data, error } = await hseDb.auth.signInWithPassword({
+                    email: document.getElementById('login-email').value.trim(),
+                    password: document.getElementById('login-pass').value
+                });
+                if (error) {
+                    err.textContent = 'خطای ورود: ' + (error.message === 'Failed to fetch' ? 'ارتباط با سرور Supabase مسدود است (اینترنت شرکت/فایروال). از دکمه‌ی «ورود در حالت آفلاین» استفاده کنید.' : error.message);
+                    err.style.display = 'block';
+                    return;
+                }
+                applySession(data.session);
+            } catch (ex) {
+                err.textContent = 'عدم دسترسی به سرور ورود؛ روی دکمه‌ی «ورود در حالت آفلاین» کلیک کنید.';
+                err.style.display = 'block';
+            }
+        }
+        function enterOfflineMode(){
+            currentUser = { email: 'offline@hse-oc.mine' };
+            currentRole = 'admin';
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('auth-user-pill').textContent = '📴 حالت آفلاین';
+            document.getElementById('auth-role-pill').textContent = 'role: admin';
+            try { renderAll(); } catch (e) {}
+            try { init3DMine(); } catch (e) {}
+            toast('⚡ ورود در حالت آفلاین انجام شد');
+        }
+        function applySession(s){
+            if(!s?.user) return;
+            currentUser = s.user;
+            const f = db.users.find(u => u.email.toLowerCase() === currentUser.email.toLowerCase());
+            currentRole = currentUser.email.toLowerCase() === 'alireza.balvardi1370@gmail.com' ? 'admin' : (f?.role || 'hse_officer');
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('auth-user-pill').textContent = '🔒 ' + currentUser.email;
+            document.getElementById('auth-role-pill').textContent = 'role: ' + currentRole;
+            try { renderAll(); } catch (e) {}
+            try { init3DMine(); } catch (e) {}
+            syncAllFromCloud();
+        }
+        async function handleLogout(){try{if(hseDb)await hseDb.auth.signOut();}catch{}currentUser=null;document.getElementById('login-screen').style.display='flex';}
         function getUserAllowedModules(email,role){if(role==='admin')return ALL_MODULE_IDS;const f=db.users.find(u=>u.email.toLowerCase()===String(email||'').toLowerCase());return(f&&Array.isArray(f.allowedModules))?f.allowedModules:ALL_MODULE_IDS;}
         function canAccessModule(id){return!currentUser||currentRole==='admin'||getUserAllowedModules(currentUser.email,currentRole).includes(id);}
         function applyAccessControlUI(){const a=currentUser?getUserAllowedModules(currentUser.email,currentRole):ALL_MODULE_IDS;document.querySelectorAll('.nav-item[data-mod],.hub-tile[data-mod]').forEach(el=>el.classList.toggle('locked',!a.includes(el.getAttribute('data-mod'))));}
@@ -944,7 +989,7 @@
         function toggleCrisisMode(){document.body.classList.toggle('crisis-mode');}
         function toggleCmdPalette(o){document.getElementById('cmd-palette').classList.toggle('open',o);if(o)renderCmdList();}
         function renderCmdList(){const q=(document.getElementById('cmd-input').value||'').toLowerCase();document.getElementById('cmd-list').innerHTML=ALL_MODULES.filter(m=>canAccessModule(m.id)&&(!q||m.label.toLowerCase().includes(q))).map(m=>`<div class="cmd-item" onclick="switchTab('${m.id}');toggleCmdPalette(false);"><span>${m.label}</span><small>${m.id}</small></div>`).join('');}
-        function switchTab(id,el){if(!canAccessModule(id)){toast('⛔ عدم دسترسی به این ماژول.',true);return;}document.querySelectorAll('.module').forEach(m=>m.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));const n=el||document.querySelector(`.nav-item[data-mod="${id}"]`);if(n){n.classList.add('active');document.getElementById('header-title').textContent=n.innerText.trim();}toggleMobileMenu(false);if(id==='pit-3d')setTimeout(draw3DMine,50);if(id==='handover'){initSigCanvas('sig-from');initSigCanvas('sig-to');}}
+        function switchTab(id,el){if(!canAccessModule(id)){toast('⛔ عدم دسترسی به این ماژول.',true);return;}document.querySelectorAll('.module').forEach(m=>m.classList.remove('active'));const target=document.getElementById(id);if(target)target.classList.add('active');document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));const n=el||document.querySelector(`.nav-item[data-mod="${id}"]`);if(n){n.classList.add('active');document.getElementById('header-title').textContent=n.innerText.trim();}toggleMobileMenu(false);if(id==='pit-3d')setTimeout(draw3DMine,50);if(id==='handover'){initSigCanvas('sig-from');initSigCanvas('sig-to');}}
         function toggleDualTheme(){db.settings.theme=db.settings.theme==='deep-control'?'light-command':'deep-control';document.getElementById('theme-toggle-btn').textContent=db.settings.theme==='deep-control'?'☀️ تم روشن':'🌙 تم تیره';saveDB();}
         function startVoiceInput(id,btn){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('مرورگر از ثبت صوتی پشتیبانی نمی‌کند.',true);return;}const r=new SR();r.lang='fa-IR';btn.classList.add('listening');r.onresult=e=>{const el=document.getElementById(id);el.value=(el.value?el.value+' ':'')+e.results[0][0].transcript;};r.onend=()=>btn.classList.remove('listening');r.start();}
 
@@ -975,17 +1020,17 @@
         // OFFICIAL EXCEL (FO 00-00-00)
         function buildOfficialRiskExcelHTML(title,jobName,rows){const today=new Date().toLocaleDateString('fa-IR');const body=rows.map((b,i)=>{const s=Number(b.sev||3),p=Number(b.prob||3),r=evalRisk5x5(s,p);const lc=r.level==='HI RISK'?'H':r.level==='MID RISK'?'M':'L';const bg=r.level==='HI RISK'?'#dc2626':r.level==='MID RISK'?'#facc15':'#84cc16';const fg=r.level==='HI RISK'?'#fff':'#0f172a';return`<tr><td>S-NM-${25+i}</td><td>${escapeHtml(b.job||jobName)}</td><td>روتین</td><td>${escapeHtml(b.hazard||'-')}</td><td>پرسنل معدن</td><td>${escapeHtml(b.event||'-')}</td><td>${escapeHtml(b.threats||'-')}</td><td>${escapeHtml(b.conseq||'-')}</td><td>${escapeHtml(b.prev||'-')}</td><td>نقص کنترل</td><td>دارد</td><td>${s}</td><td>${p}</td><td>${r.score}</td><td style="background:${bg};color:${fg};font-weight:bold;">${lc}</td><td>${escapeHtml(b.actionProp||b.mit||'-')}</td><td>ACT-${101+i}</td><td>-</td><td>✓</td><td>${Math.max(1,s-1)}×${Math.max(1,p-1)}</td></tr>`;}).join('');return`<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"><style>table{border-collapse:collapse;font-family:Tahoma;font-size:11px;direction:rtl;}th,td{border:1px solid #334155;padding:6px;text-align:center;}th{background:#0f172a;color:#fef08a;}</style></head><body><table><tr><td colspan="3">کد فرم: FO 00-00-00 | ${today}</td><td colspan="14" style="background:#1e3a8a;color:#fff;font-weight:bold;">${title}</td><td colspan="4">معدن شماره ۲</td></tr><tr><th>کد</th><th>شغل</th><th>نوع</th><th>خطر</th><th>گروه</th><th>رویداد</th><th>تهدیدها</th><th>پیامد</th><th>کنترل</th><th>علت شکست</th><th>قانون</th><th>S</th><th>P</th><th>عدد</th><th>سطح</th><th>پیشنهاد</th><th>طرح</th><th>اضطراری</th><th>MUE</th><th>باقیمانده</th></tr>${body}</table></body></html>`;}
         function downloadExcel(html,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+html],{type:'application/vnd.ms-excel;charset=utf-8;'}));a.download=name;a.click();}
-        function exportActiveJobExcel(){const job=document.getElementById('bt-job').value||activeSelectedJob;if(!job){toast('ابتدا شغلی انتخاب کنید.',true);return;}const s=Number(document.getElementById('bt-sev').value),p=Number(document.getElementById('bt-prob').value),r=evalRisk5x5(s,p);downloadExcel(buildOfficialRiskExcelHTML('فرم ارزیابی ریسک شغل',job,[{job,hazard:document.getElementById('bt-hazard').value,event:document.getElementById('bt-event').value,threats:document.getElementById('bt-threats').value,prev:document.getElementById('bt-prev').value,mit:document.getElementById('bt-mit').value,conseq:document.getElementById('bt-conseq').value,sev:s,prob:p,actionProp:document.getElementById('bt-action-prop').value}]),`FO_00-00-00_${job.replace(/\s+/g,'_')}.xls`);}
+        function exportActiveJobExcel(){const job=document.getElementById('bt-job').value||activeSelectedJob;if(!job){toast('ابتدا شغلی انتخاب کنید.',true);return;}const s=Number(document.getElementById('bt-sev').value),p=Number(document.getElementById('bt-prob').value);downloadExcel(buildOfficialRiskExcelHTML('فرم ارزیابی ریسک شغل',job,[{job,hazard:document.getElementById('bt-hazard').value,event:document.getElementById('bt-event').value,threats:document.getElementById('bt-threats').value,prev:document.getElementById('bt-prev').value,mit:document.getElementById('bt-mit').value,conseq:document.getElementById('bt-conseq').value,sev:s,prob:p,actionProp:document.getElementById('bt-action-prop').value}]),`FO_00-00-00_${job.replace(/\s+/g,'_')}.xls`);}
         function exportAllBowTieExcel(){const rows=db.bowtie.length?db.bowtie:MINE_JOBS_UNIQUE.map(j=>{const d=generateSHE10(j).safety;return{job:j,hazard:d.hazard,event:d.event,threats:d.threats.join('؛ '),prev:d.prev.join('؛ '),mit:d.mit.join('؛ '),conseq:d.conseq,sev:d.sev,prob:d.prob,actionProp:d.mit[0]};});downloadExcel(buildOfficialRiskExcelHTML('فرم ارزیابی ریسک کل بانک مشاغل','همه مشاغل',rows),'FO_00-00-00_All_Jobs.xls');}
 
         // SMART 3D RISK MATRIX
         function renderSmart3DFocusBar(){document.getElementById('smart3d-focus-bar').innerHTML=SMART3D_FOCUS_AREAS.map(a=>`<button type="button" class="focus-chip ${activeFocusId===a.id?'active':''}" onclick="selectSmart3DFocus('${a.id}')">${a.name}</button>`).join('');}
-        function selectSmart3DFocus(id){activeFocusId=id;const a=SMART3D_FOCUS_AREAS.find(x=>x.id===id);document.getElementById('s3d-inh-s').value=a.inhS;document.getElementById('s3d-inh-p').value=a.inhP;document.getElementById('s3d-res-s').value=a.resS;document.getElementById('s3d-res-p').value=a.resP;document.getElementById('s3d-tol').value=a.tol;document.getElementById('s3d-ctrl-eff').value=a.eff;document.getElementById('s3d-ctrl-desc').value=a.ctrl;renderSmart3DFocusBar();updateSmart3D();}
+        function selectSmart3DFocus(id){activeFocusId=id;const a=SMART3D_FOCUS_AREAS.find(x=>x.id===id)||SMART3D_FOCUS_AREAS[0];document.getElementById('s3d-inh-s').value=a.inhS;document.getElementById('s3d-inh-p').value=a.inhP;document.getElementById('s3d-res-s').value=a.resS;document.getElementById('s3d-res-p').value=a.resP;document.getElementById('s3d-tol').value=a.tol;document.getElementById('s3d-ctrl-eff').value=a.eff;document.getElementById('s3d-ctrl-desc').value=a.ctrl;renderSmart3DFocusBar();updateSmart3D();}
         function updateSmart3D(){const is=Number(document.getElementById('s3d-inh-s').value),ip=Number(document.getElementById('s3d-inh-p').value),rs=Number(document.getElementById('s3d-res-s').value),rp=Number(document.getElementById('s3d-res-p').value),tol=Number(document.getElementById('s3d-tol').value),eff=document.getElementById('s3d-ctrl-eff').value;document.getElementById('s3d-is-lbl').textContent=toFa(is);document.getElementById('s3d-ip-lbl').textContent=toFa(ip);document.getElementById('s3d-rs-lbl').textContent=toFa(rs);document.getElementById('s3d-rp-lbl').textContent=toFa(rp);document.getElementById('s3d-tol-lbl').textContent=toFa(tol);const inh=evalRisk5x5(is,ip),res=evalRisk5x5(rs,rp),withinTol=res.score<=tol,closed=withinTol&&eff==='verified';s3dState={inhScore:inh.score,resScore:res.score,tol,eff,acceptable:withinTol,is,ip,rs,rp};const dec=!withinTol?'توقف / محدودیت فوری عملیات':(eff==='verified'?'مجاز به ادامه عملیات':'ادامه مشروط تا تایید کنترل');const badge=document.getElementById('smart3d-decision-badge');badge.textContent=dec;badge.className='badge '+(!withinTol?'badge-high':(eff==='verified'?'badge-low':'badge-med'));const banner=document.getElementById('smart3d-alert-banner');if(!withinTol){banner.className='smart-alert-banner unacc';banner.innerHTML=`<span>🚨 هشدار مدیریتی: ریسک باقیمانده (${toFa(res.score)}) از مرز طلایی (${toFa(tol)}) عبور کرده است! اقدام باز می‌ماند.</span><span class="badge badge-high">غیرقابل‌پذیرش</span>`;}else if(eff!=='verified'){banner.className='smart-alert-banner unacc';banner.innerHTML=`<span>⚠️ اثربخشی کنترل‌ها هنوز تایید نشده؛ وضعیت اقدام «باز» است.</span><span class="badge badge-med">در انتظار تایید</span>`;}else{banner.className='smart-alert-banner acc';banner.innerHTML=`<span>✅ ریسک باقیمانده زیر مرز طلایی است و کنترل‌ها تایید شده‌اند.</span><span class="badge badge-low">قابل‌قبول</span>`;}document.getElementById('smart3d-logic-summary').innerHTML=`• <strong>ذاتی:</strong> ${toFa(is)}×${toFa(ip)}=<strong>${toFa(inh.score)}</strong> | <strong>باقیمانده:</strong> ${toFa(rs)}×${toFa(rp)}=<strong>${toFa(res.score)}</strong> | <strong>مرز طلایی:</strong> ${toFa(tol)}<br>• <strong>وضعیت اقدام:</strong> <strong>${closed?'بسته شده':'باز'}</strong>`;document.getElementById('smart3d-hud').innerHTML=`🔴 ذاتی: ${toFa(inh.score)} | 🟢 باقیمانده: ${toFa(res.score)} | 🟡 مرز طلایی: ${toFa(tol)}`;}
         function saveSmart3DRecord(){const area=SMART3D_FOCUS_AREAS.find(x=>x.id===activeFocusId);const closed=s3dState.resScore<=s3dState.tol&&s3dState.eff==='verified';const dec=s3dState.resScore>s3dState.tol?'توقف / محدودیت':(s3dState.eff==='verified'?'ادامه عملیات':'ادامه مشروط');db.smart3d.unshift({area:area.name,inh:`${s3dState.is}×${s3dState.ip}=${s3dState.inhScore}`,res:`${s3dState.rs}×${s3dState.rp}=${s3dState.resScore}`,resScore:s3dState.resScore,tol:s3dState.tol,ctrl:document.getElementById('s3d-ctrl-desc').value||area.ctrl,eff:s3dState.eff==='verified'?'تاییدشده':s3dState.eff==='ineffective'?'ناکارآمد':'تاییدنشده',decision:dec,status:closed?'بسته شده':'باز'});logAudit('SMART_3D','SAVE',area.name);toast('💾 در کارتابل ثبت شد');}
 
         function drawRiskMatrix3D(){const c=document.getElementById('riskMatrix3dCanvas');if(c){const r=c.getBoundingClientRect();if(r.width>0){const ctx=c.getContext('2d');c.width=r.width;c.height=r.height;ctx.clearRect(0,0,c.width,c.height);const cx=c.width/2,cy=c.height/2,s=Math.min(c.width,c.height)*0.28;const proj=(x,y,z)=>{const cyaw=Math.cos(rYaw),syaw=Math.sin(rYaw),cp=Math.cos(rPitch),sp=Math.sin(rPitch),x1=x*cyaw-z*syaw,z1=x*syaw+z*cyaw,y2=y*cp-z1*sp,z2=y*sp+z1*cp,p=4.6/(4.6+z2+2.1);return[cx+x1*s*p,cy-y2*s*p];};const cr=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(v=>proj(...v));ctx.strokeStyle='rgba(56,189,248,0.32)';[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(...cr[a]);ctx.lineTo(...cr[b]);ctx.stroke();});const tolY=-0.8+(s3dState.tol/25)*1.6;ctx.beginPath();for(let i=0;i<=40;i++){const ang=(i/40)*Math.PI*2;const p=proj(Math.cos(ang)*0.78,tolY,Math.sin(ang)*0.78);if(i===0)ctx.moveTo(...p);else ctx.lineTo(...p);}ctx.strokeStyle='#eab308';ctx.lineWidth=2.6;ctx.stroke();const inhP=proj(0.45,-0.8+(s3dState.inhScore/25)*1.6,0.35),resP=proj(-0.3,-0.8+(s3dState.resScore/25)*1.6,-0.25);ctx.beginPath();ctx.arc(...inhP,9,0,Math.PI*2);ctx.fillStyle='#ef4444';ctx.fill();ctx.beginPath();ctx.arc(...resP,11,0,Math.PI*2);ctx.strokeStyle='#10b981';ctx.lineWidth=3.2;ctx.stroke();}}requestAnimationFrame(drawRiskMatrix3D);}
-        (function(){const c=document.getElementById('riskMatrix3dCanvas');c.addEventListener('pointerdown',e=>{rDrag=true;rLastX=e.clientX;rLastY=e.clientY;c.setPointerCapture(e.pointerId);});c.addEventListener('pointermove',e=>{if(!rDrag)return;rYaw+=(e.clientX-rLastX)*0.008;rPitch=Math.max(0.08,Math.min(1.45,rPitch+(e.clientY-rLastY)*0.007));rLastX=e.clientX;rLastY=e.clientY;});c.addEventListener('pointerup',()=>rDrag=false);})();
+        (function(){const c=document.getElementById('riskMatrix3dCanvas');if(!c)return;c.addEventListener('pointerdown',e=>{rDrag=true;rLastX=e.clientX;rLastY=e.clientY;c.setPointerCapture(e.pointerId);});c.addEventListener('pointermove',e=>{if(!rDrag)return;rYaw+=(e.clientX-rLastX)*0.008;rPitch=Math.max(0.08,Math.min(1.45,rPitch+(e.clientY-rLastY)*0.007));rLastX=e.clientX;rLastY=e.clientY;});c.addEventListener('pointerup',()=>rDrag=false);})();
 
         // PIT 3D
         function renderBenchList(){document.getElementById('pit-bench-list').innerHTML=Array.from({length:15},(_,i)=>{const b=i+1,elev=-(i*15);return`<div class="bench-item ${selectedBench===b?'active':''}" onclick="selectedBench=${b};renderBenchList();draw3DMine();"><span>پله ${toFa(b)}</span><strong>${toFa(elev)}m</strong></div>`;}).join('');document.getElementById('pit-active-bench-badge').textContent=`پله ${toFa(selectedBench)} · تراز ${toFa(-((selectedBench-1)*15))}m`;document.getElementById('pit-hud-text').textContent=`پله فعال: ${toFa(selectedBench)} از ۱۵ | تراز ${toFa(-((selectedBench-1)*15))}m`;document.getElementById('pit-bench-detail').innerHTML=`<strong>پله ${toFa(selectedBench)}</strong><br>رادار SSR: <strong>${toFa((1.1+selectedBench*0.09).toFixed(1))} mm/h</strong>`;}
@@ -993,7 +1038,7 @@
         function pit3dToggleSpin(){pSpin=!pSpin;}
         function pit3dReset(){pAngle=0.65;pTilt=0.58;pZoom=1.0;draw3DMine();}
         function draw3DMine(){const c=document.getElementById('mine3dCanvas');if(!c)return;const r=c.getBoundingClientRect();if(!r.width)return;c.width=r.width;c.height=r.height;const ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);const pr=(x,y,z)=>{const ca=Math.cos(pAngle),sa=Math.sin(pAngle),rx=x*ca-z*sa,rz=x*sa+z*ca,sy=rz*Math.sin(pTilt)-y*Math.cos(pTilt),p=680/(680+rz*0.45),s=pZoom*p*(Math.min(w,h)/470);return[w/2+rx*s,h/2+sy*s+14];};for(let b=0;b<15;b++){const t=b/14,rx=220*(1-t*0.76),rz=175*(1-t*0.76),y=95-b*14.8;ctx.beginPath();for(let i=0;i<=48;i++){const a=(i/48)*Math.PI*2;const[px,py]=pr(Math.cos(a)*rx,y,Math.sin(a)*rz);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}ctx.strokeStyle=(b+1)===selectedBench?'#eab308':'rgba(56,189,248,0.35)';ctx.lineWidth=(b+1)===selectedBench?3.2:1.2;ctx.stroke();}}
-        function init3DMine(){renderBenchList();setInterval(()=>{if(document.getElementById('pit-3d').classList.contains('active')){if(pSpin)pAngle+=0.004;draw3DMine();}},55);}
+        function init3DMine(){renderBenchList();if(!pitTimerStarted){pitTimerStarted=true;setInterval(()=>{if(document.getElementById('pit-3d').classList.contains('active')){if(pSpin)pAngle+=0.004;draw3DMine();}},55);}}
 
         // BPMN
         const BPMN_DATA={ptw:{steps:['درخواست','چک مهارت','تایید HSE','اجرا','Audit'],owner:'پیمانکار + HSE',sla:'≤ ۳۰ دقیقه',output:'پرمیت قفل‌شده',audit:'مسدودسازی کارت منقضی'},anom:{steps:['ثبت','مالک','اقدام','تایید','Close ≤ ۷۲h'],owner:'گزارش‌دهنده ➔ HSE',sla:'۷۲ ساعت',output:'آرشیو قفل‌شده',audit:'هشدار تاخیر'},risk:{steps:['انتخاب شغل','SHE','۵×۵','بهبود','اکسل'],owner:'HSE',sla:'فصلی',output:'FO 00-00-00',audit:'Audit Log'},emerg:{steps:['هشدار SSR','کد','Playbook','دیسپچ','گلدن تایم'],owner:'فرمانده شیفت',sla:'≤ ۵ دقیقه',output:'لاگ رادیویی',audit:'SLA'},shift:{steps:['KPI','نکات','امضا ۱','امضا ۲','قفل'],owner:'سرپرست شیفت',sla:'پایان شیفت',output:'صورت‌جلسه',audit:'غیرقابل ویرایش'}};
@@ -1002,7 +1047,7 @@
 
         // SIGNATURES & HANDOVER
         function initSigCanvas(id){const c=document.getElementById(id);if(!c)return;const ctx=c.getContext('2d');const r=c.getBoundingClientRect();if(r.width>0){c.width=r.width;c.height=r.height;ctx.strokeStyle='#0f172a';ctx.lineWidth=2.2;}let d=false;c.onpointerdown=e=>{d=true;sigState[id]=true;ctx.beginPath();ctx.moveTo(e.offsetX,e.offsetY);};c.onpointermove=e=>{if(d){ctx.lineTo(e.offsetX,e.offsetY);ctx.stroke();}};c.onpointerup=()=>d=false;}
-        function clearSig(id){const c=document.getElementById(id);c.getContext('2d').clearRect(0,0,c.width,c.height);sigState[id]=false;}
+        function clearSig(id){const c=document.getElementById(id);if(c)c.getContext('2d').clearRect(0,0,c.width,c.height);sigState[id]=false;}
         function submitHandover(e){e.preventDefault();db.handovers.unshift({time:new Date().toISOString(),shift:document.getElementById('ho-shift').value,from:document.getElementById('ho-from').value,to:document.getElementById('ho-to').value,notes:document.getElementById('ho-notes').value,sigFrom:sigState['sig-from']?document.getElementById('sig-from').toDataURL('image/png'):'',is_locked:true});logAudit('HANDOVER','LOCK','تحویل شیفت');e.target.reset();clearSig('sig-from');clearSig('sig-to');}
 
         // FORMS & HELPERS
@@ -1036,7 +1081,7 @@
         function runWhatIfSim(){const ssr=Number(document.getElementById('sim-ssr').value),rain=Number(document.getElementById('sim-rain').value),wind=Number(document.getElementById('sim-wind').value),blast=Number(document.getElementById('sim-blast').value);document.getElementById('sim-ssr-val').textContent=ssr.toFixed(1)+' mm/h';document.getElementById('sim-rain-val').textContent=rain+' mm/h';document.getElementById('sim-wind-val').textContent=wind+' km/h';document.getElementById('sim-blast-val').textContent=blast+' kg';const b=document.getElementById('sim-alert-badge');if(ssr>=5||rain>=30||wind>=65){b.textContent='کد قرمز';b.className='badge badge-high';}else if(ssr>=2.5||rain>=15||wind>=40){b.textContent='کد زرد';b.className='badge badge-med';}else{b.textContent='کد سبز';b.className='badge badge-low';}document.getElementById('sim-results-box').innerHTML=`• شعاع ایمن نفرات: <strong>${toFa(Math.round(300+Math.sqrt(blast)*14))} متر</strong><br>• شعاع ایمن ماشین‌آلات: <strong>${toFa(Math.round(150+Math.sqrt(blast)*8))} متر</strong>`;}
         function refreshTelemetry(){renderTelemetry();toast('📡 تله‌متری به‌روز شد');}
         function renderTelemetry(){document.getElementById('telemetry-fleet-body').innerHTML=`<tr><td>DT-101</td><td>پله شرقی</td><td>22</td><td>86°C</td><td>ایمن</td><td>هوشیار</td><td>فعال</td></tr><tr><td>DT-104</td><td>رمپ ۴</td><td>18</td><td>91°C</td><td>هشدار</td><td>هوشیار</td><td>محدودیت</td></tr>`;document.getElementById('telemetry-sensors-list').innerHTML=`<div class="sensor-row"><span>رادار SSR-02</span><span class="sensor-val warn">2.4 mm/h</span></div><div class="sensor-row"><span>پیزومتر P-08</span><span class="sensor-val warn">+14%</span></div>`;}
-        function getActivePb=()=>db.playbooks.find(p=>p.id===activePbId)||db.playbooks[0];
+        function getActivePb(){return db.playbooks.find(p=>p.id===activePbId)||db.playbooks[0];}
         function selectPlaybook(id){activePbId=id;renderAll();}
         function togglePbStep(id){const s=getActivePb().steps.find(x=>x.id===id);if(s){s.done=!s.done;saveDB();}}
         function addPbNote(e){e.preventDefault();const inp=document.getElementById('pb-note-input');if(!inp.value.trim())return;getActivePb().timeline.unshift({time:'الان',actor:'رادیو',text:inp.value});inp.value='';saveDB();}
@@ -1109,12 +1154,16 @@
             document.getElementById('bbs-neg').textContent=db.bbs.filter(b=>b.type==='رفتار ناایمن').length;
             document.getElementById('bbs-swa').textContent=db.bbs.filter(b=>b.type.includes('Stop Work')).length;
 
-            if(cR)cR.destroy();cR=new Chart(document.getElementById('slopeChart'),{type:'line',data:{labels:['هفته ۱','هفته ۲','هفته ۳','هفته ۴'],datasets:[{label:'mm/h',data:[0.8,1.3,1.9,2.4],borderColor:'#f59e0b',tension:0.4}]}});
-            if(cS)cS.destroy();cS=new Chart(document.getElementById('severityChart'),{type:'bar',data:{labels:['H','M','L'],datasets:[{data:[db.bowtie.filter(b=>b.level==='HI RISK').length,db.bowtie.filter(b=>b.level==='MID RISK').length,db.bowtie.filter(b=>b.level==='LOW RISK').length],backgroundColor:['#dc2626','#facc15','#84cc16']}]}});
-            if(cL)cL.destroy();cL=new Chart(document.getElementById('ltifrChart'),{type:'line',data:{labels:['فروردین','اردیبهشت','خرداد','تیر'],datasets:[{label:'LTIFR',data:[1.04,0.92,0.85,0.69],borderColor:'#38bdf8',tension:0.4}]}});
+            if (typeof Chart !== 'undefined') {
+                try {
+                    if(cR)cR.destroy();cR=new Chart(document.getElementById('slopeChart'),{type:'line',data:{labels:['هفته ۱','هفته ۲','هفته ۳','هفته ۴'],datasets:[{label:'mm/h',data:[0.8,1.3,1.9,2.4],borderColor:'#f59e0b',tension:0.4}]}});
+                    if(cS)cS.destroy();cS=new Chart(document.getElementById('severityChart'),{type:'bar',data:{labels:['H','M','L'],datasets:[{data:[db.bowtie.filter(b=>b.level==='HI RISK').length,db.bowtie.filter(b=>b.level==='MID RISK').length,db.bowtie.filter(b=>b.level==='LOW RISK').length],backgroundColor:['#dc2626','#facc15','#84cc16']}]}});
+                    if(cL)cL.destroy();cL=new Chart(document.getElementById('ltifrChart'),{type:'line',data:{labels:['فروردین','اردیبهشت','خرداد','تیر'],datasets:[{label:'LTIFR',data:[1.04,0.92,0.85,0.69],borderColor:'#38bdf8',tension:0.4}]}});
+                } catch (e) {}
+            }
         }
 
-        setInterval(()=>{document.getElementById('tk-clock').textContent=new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date());document.getElementById('tk-net').textContent=navigator.onLine?'آنلاین':'آفلاین';const pb=getActivePb();if(pb.sla>0)pb.sla--;const el=document.getElementById('pb-sla-timer');if(el)el.textContent=toFa(`${String(Math.floor(pb.sla/60)).padStart(2,'0')}:${String(pb.sla%60).padStart(2,'0')}`);},1000);
+        setInterval(()=>{document.getElementById('tk-clock').textContent=new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date());document.getElementById('tk-net').textContent=navigator.onLine?'آنلاین':'آفلاین';const pb=getActivePb();if(pb&&pb.sla>0)pb.sla--;const el=document.getElementById('pb-sla-timer');if(el&&pb)el.textContent=toFa(`${String(Math.floor(pb.sla/60)).padStart(2,'0')}:${String(pb.sla%60).padStart(2,'0')}`);},1000);
         let deferredPrompt=null;
         if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
         window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('pwa-install-btn').style.display='inline-flex';});
@@ -1122,8 +1171,14 @@
 
         const todayIso=new Date().toISOString().split('T')[0];
         ['anom-reg-date','anom-date','chk-date','capa-due','inc-date','bbs-date','hl-date','em-date','esg-date','ins-date','cm-date','tr-expiry'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=todayIso;});
-        renderAnomalyCatGrid(); renderChecklistQuestions(); updateBowTiePreview(); selectSmart3DFocus('dump'); renderAll(); init3DMine(); requestAnimationFrame(drawRiskMatrix3D);
-        if(hseDb) hseDb.auth.getSession().then(({data})=>{if(data?.session)applySession(data.session);});
+        try { renderAnomalyCatGrid(); } catch (e) {}
+        try { renderChecklistQuestions(); } catch (e) {}
+        try { updateBowTiePreview(); } catch (e) {}
+        try { selectSmart3DFocus('dump'); } catch (e) {}
+        try { renderAll(); } catch (e) {}
+        try { init3DMine(); } catch (e) {}
+        try { requestAnimationFrame(drawRiskMatrix3D); } catch (e) {}
+        if (hseDb) { hseDb.auth.getSession().then(({data})=>{if(data?.session)applySession(data.session);}).catch(()=>{}); }
     </script>
 </body>
 </html>
